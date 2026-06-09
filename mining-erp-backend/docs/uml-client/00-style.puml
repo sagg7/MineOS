@@ -1,0 +1,56 @@
+skinparam backgroundColor #0B1220
+skinparam defaultFontName Inter
+skinparam defaultFontColor #E5EEF7
+skinparam shadowing false
+skinparam ArrowColor #F97316
+skinparam ArrowThickness 1
+skinparam PackageStyle rectangle
+skinparam RoundCorner 18
+skinparam NoteBackgroundColor #132033
+skinparam NoteBorderColor #35506C
+skinparam NoteFontColor #D8E4F0
+skinparam LegendBackgroundColor #0F1A2B
+skinparam LegendBorderColor #314A63
+skinparam TitleFontColor #F8FAFC
+skinparam TitleFontSize 22
+skinparam Activity {
+  BackgroundColor #102033
+  BorderColor #35506C
+  FontColor #EAF2F9
+  DiamondBackgroundColor #17314C
+  DiamondBorderColor #4E6F8F
+  DiamondFontColor #F8FAFC
+  StartColor #F97316
+  EndColor #F97316
+  BarColor #FB923C
+}
+skinparam Usecase {
+  BackgroundColor #102033
+  BorderColor #35506C
+  FontColor #F8FAFC
+  ArrowColor #F97316
+  ActorBorderColor #FB923C
+  ActorFontColor #F8FAFC
+  ActorBackgroundColor #0F1A2B
+}
+skinparam Sequence {
+  ArrowColor #F97316
+  LifeLineBorderColor #4E6F8F
+  LifeLineBackgroundColor #0F1A2B
+  ParticipantBorderColor #35506C
+  ParticipantBackgroundColor #102033
+  ParticipantFontColor #F8FAFC
+  ActorBorderColor #FB923C
+  ActorBackgroundColor #0F1A2B
+  ActorFontColor #F8FAFC
+  GroupBorderColor #35506C
+  GroupBackgroundColor #0F1A2B
+  GroupHeaderFontColor #F8FAFC
+}
+skinparam State {
+  BackgroundColor #102033
+  BorderColor #35506C
+  FontColor #F8FAFC
+  StartColor #F97316
+  EndColor #F97316
+}

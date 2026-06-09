@@ -1,0 +1,35 @@
+@startuml
+!include 00-style.puml
+title MineOS - Conciliacion topografica
+
+start
+
+partition "Topografia" {
+  :Selecciona turno o frente;
+  :Captura fecha de medicion;
+  :Registra volumen medido;
+  :Confirma volumen reportado;
+  :Adjunta referencia de levantamiento;
+}
+
+partition "Backend" {
+  :Relaciona conciliacion con turno;
+  :Calcula diferencia automaticamente;
+}
+
+partition "Topografia" {
+  if (Diferencia aceptable?) then (Si)
+    :Marca conciliado;
+  else (No)
+    :Describe motivo y evidencia;
+    :Marca no conciliado;
+  endif
+}
+
+partition "Sistema" {
+  :Expone diferencia, responsable y estatus;
+  :Hace visible el dato para revision\noperativa y reporting;
+}
+
+stop
+@enduml

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "surface": "#f4fbf4",
+                    "on-primary-container": "#00422b",
+                    "surface-tint": "#006c49",
+                    "on-tertiary-container": "#711419",
+                    "inverse-surface": "#2b322d",
+                    "on-surface-variant": "#3c4a42",
+                    "surface-container-highest": "#dde4dd",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "background": "#f4fbf4",
+                    "primary-container": "#10b981",
+                    "on-tertiary-fixed": "#410005",
+                    "on-secondary-fixed": "#111c2d",
+                    "primary": "#006c49",
+                    "on-background": "#161d19",
+                    "inverse-on-surface": "#ebf3eb",
+                    "on-tertiary-fixed-variant": "#842225",
+                    "surface-container-low": "#eef6ee",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#002113",
+                    "secondary": "#545f73",
+                    "inverse-primary": "#4edea3",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#6ffbbe",
+                    "secondary-fixed": "#d8e3fb",
+                    "tertiary-fixed-dim": "#ffb3af",
+                    "tertiary-fixed": "#ffdad7",
+                    "surface-container-high": "#e3eae3",
+                    "on-secondary-container": "#586377",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "surface-bright": "#f4fbf4",
+                    "on-primary-fixed-variant": "#005236",
+                    "surface-dim": "#d4dcd5",
+                    "outline": "#6c7a71",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#4edea3",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#d5e0f8",
+                    "tertiary-container": "#fc7c78",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#a43a3a",
+                    "surface-variant": "#dde4dd",
+                    "surface-container": "#e8f0e9",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bbcabf",
+                    "on-surface": "#161d19"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "margin": "24px"
+            },
+            "fontFamily": {
+                    "h1": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Inter"],
+                    "display": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h3": ["16px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h2": ["20px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #F1F5F9;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-slate-200 bg-slate-50 flex items-center justify-between px-4 h-14">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-900 hover:bg-slate-100 p-2 rounded transition-colors active:scale-95 duration-100">menu</button>
+<h1 class="font-inter text-sm font-black tracking-tighter uppercase text-slate-900">Mining Operations</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-inter text-sm font-bold tracking-tight uppercase text-emerald-600">Supervisor Dashboard</span>
+<button class="material-symbols-outlined text-slate-900 hover:bg-slate-100 p-2 rounded transition-colors active:scale-95 duration-100">sync</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-7xl mx-auto space-y-6">
+<!-- Current Shift Summary Section -->
+<section class="bg-white border border-[#CBD5E1] p-4 rounded-lg shadow-none">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+<div>
+<h2 class="font-h2 text-h2 text-slate-900">Current Shift: Morning Alpha</h2>
+<p class="font-body-sm text-body-sm text-slate-500 uppercase tracking-widest font-semibold">Started 06:00 AM • Tunnels 4-B, 5-A</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-emerald-600">Running Normal</span>
+<div class="w-3 h-3 bg-emerald-500 rounded-sm"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-caps text-label-caps text-slate-600">
+<span>Task Progress</span>
+<span>4 / 6 Tasks Completed</span>
+</div>
+<div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full w-[66%] border-r border-white"></div>
+<div class="bg-slate-200 h-full w-[34%]"></div>
+</div>
+</div>
+</section>
+<!-- Live Telemetry Bento Grid -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-emerald-600" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<h3 class="font-h3 text-h3 text-slate-800 uppercase tracking-tight">Live Telemetry</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Oxygen -->
+<div class="bg-white border border-[#CBD5E1] p-4 flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-slate-500">OXYGEN (O2)</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-slate-900">20.9</span>
+<span class="font-body-sm text-body-sm text-slate-500">%</span>
+</div>
+<span class="text-emerald-600 font-bold text-[10px]">NOMINAL</span>
+</div>
+<!-- Temp -->
+<div class="bg-white border border-[#CBD5E1] p-4 flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-slate-500">TUNNEL TEMP</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-slate-900">24.2</span>
+<span class="font-body-sm text-body-sm text-slate-500">°C</span>
+</div>
+<span class="text-emerald-600 font-bold text-[10px]">STABLE</span>
+</div>
+<!-- Methane -->
+<div class="bg-white border border-[#CBD5E1] p-4 flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-slate-500">METHANE (CH4)</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-slate-900">0.02</span>
+<span class="font-body-sm text-body-sm text-slate-500">%</span>
+</div>
+<span class="text-amber-500 font-bold text-[10px]">WATCH LIST</span>
+</div>
+<!-- Personnel -->
+<div class="bg-white border border-[#CBD5E1] p-4 flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-slate-500">PERSONNEL</span>
+<div class="flex items-baseline gap-1">
+<span class="font-display text-display text-slate-900">12</span>
+<span class="font-body-sm text-body-sm text-slate-500">ACTV</span>
+</div>
+<span class="text-emerald-600 font-bold text-[10px]">ALL ACCOUNTED</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<h3 class="font-h3 text-h3 text-slate-800 uppercase tracking-tight mb-4">Operational Controls</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<button class="flex items-center justify-between p-4 bg-primary text-white hover:bg-on-primary-fixed-variant transition-colors active:scale-[0.98] duration-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-inter text-sm font-bold uppercase">Log Production</span>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-secondary text-white hover:bg-slate-700 transition-colors active:scale-[0.98] duration-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">construction</span>
+<span class="font-inter text-sm font-bold uppercase">Equipment Usage</span>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-secondary text-white hover:bg-slate-700 transition-colors active:scale-[0.98] duration-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">security</span>
+<span class="font-inter text-sm font-bold uppercase">Safety Talk</span>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="flex items-center justify-between p-4 bg-white border border-[#CBD5E1] text-slate-900 hover:bg-slate-50 transition-colors active:scale-[0.98] duration-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600">add_a_photo</span>
+<span class="font-inter text-sm font-bold uppercase">Add Photo</span>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Previous Shift Summary Card -->
+<section class="bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg overflow-hidden">
+<div class="bg-white border-b border-[#F1F5F9] px-4 py-3 flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-slate-900">Previous Shift Summary</h3>
+<span class="font-body-sm text-body-sm text-slate-500">Night Shift • 22:00 - 06:00</span>
+</div>
+<div class="p-4 grid md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<img alt="Shift Supervisor" class="w-12 h-12 rounded-full object-cover grayscale" data-alt="Close-up portrait of a tired but focused industrial mining supervisor in a hard hat and high-visibility vest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgghZbD7624_0LixMgoAQGGrAlO48ppqwqTrr3NPgnx0hnbAMWfHxx2K7o2NSAeREw5dW73xCkBsfOBsz6tIemWEhSbeeLxxfLEUp4cN6dw8lZQPVpADscErZhrUmznhOkxXQMsfzJP-bhB5mG1UB2mqgqDJzBP3QdmpTuMQj0qNozJ_CvG63hkhh6omUXnOLcegSRn8bfVzXm-xRyAS-sIEmJUQl0e8VS20Thzs8BP3FKrj2fNIIgry9FB-6QGGFfxuseeuvJQ0fu"/>
+<div>
+<p class="font-body-md font-bold text-slate-900">James Henderson</p>
+<p class="font-body-sm text-slate-500">Head Supervisor</p>
+</div>
+</div>
+<blockquote class="border-l-4 border-slate-300 pl-4 py-1 italic text-slate-600 font-body-md">
+                        "Section 4-B maintenance completed. Drill bit replaced at 04:30. No incidents reported. Dust levels slightly elevated near conveyor 2."
+                    </blockquote>
+</div>
+<div class="bg-white border border-[#CBD5E1] rounded p-4">
+<span class="font-label-caps text-label-caps text-slate-500 block mb-3">KEY PERFORMANCE DATA</span>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-slate-600">Total Extraction</span>
+<span class="font-mono-data text-mono-data text-slate-900">1,240 TONS</span>
+</div>
+<hr class="border-slate-100"/>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-slate-600">Efficiency Rate</span>
+<span class="font-mono-data text-mono-data text-emerald-600">94.2%</span>
+</div>
+<hr class="border-slate-100"/>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-slate-600">Safety Incidents</span>
+<span class="font-mono-data text-mono-data text-slate-900">0</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-white border-t border-slate-200 px-2 pb-safe">
+<button class="flex flex-col items-center gap-1 text-emerald-600 bg-emerald-50 rounded-sm py-1 px-3 active:translate-y-0.5 duration-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 py-1 px-3 hover:text-emerald-500 transition-all active:translate-y-0.5 duration-75">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Shifts</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 py-1 px-3 hover:text-emerald-500 transition-all active:translate-y-0.5 duration-75">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Reports</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 py-1 px-3 hover:text-emerald-500 transition-all active:translate-y-0.5 duration-75">
+<span class="material-symbols-outlined">security</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest">Safety</span>
+</button>
+</nav>
+</body></html>

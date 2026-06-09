@@ -1,0 +1,43 @@
+@startuml
+!include 00-style.puml
+title MineOS - Secuencia de captura, cierre y validacion
+
+actor "Capturista" as User
+participant "Mobile App" as Mobile
+participant "API Laravel" as API
+participant "Reglas de turno" as Domain
+database "PostgreSQL" as DB
+participant "Validation Board" as Web
+participant "Conflict Center" as Conflict
+participant "Reporting" as Reporting
+
+User -> Mobile : Crear turno y capturar datos
+Mobile -> API : POST /shifts + incidencias + produccion + evidencias
+API -> Domain : Validar permisos y estado abierto
+Domain -> DB : Guardar turno y operaciones
+DB --> Domain : OK
+Domain --> API : Respuesta operativa
+API --> Mobile : Turno actualizado
+
+User -> Mobile : Cerrar turno
+Mobile -> API : POST /shifts/{id}/close
+API -> Domain : Validar estado abierto
+Domain -> DB : Cambiar turno a closed
+DB --> Domain : OK
+Domain --> API : Turno cerrado
+API --> Mobile : Cierre confirmado
+
+Web -> API : PUT /shifts/{id}/validation
+API -> Domain : Persistir decision y notas
+Domain -> DB : Guardar validacion
+DB --> Domain : OK
+Domain -> Reporting : Datos listos para agregado
+
+alt Captura local quedo obsoleta
+  Domain -> Conflict : Registrar conflicto de revision
+  Conflict --> Mobile : Mostrar recaptura sugerida
+else Revision vigente
+  Reporting --> Web : Mostrar KPIs y detalle validado
+end
+
+@enduml

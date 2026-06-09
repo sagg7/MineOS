@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MineOS - Paquete de Revision Cliente</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #101a2b;
+      --panel-soft: #132033;
+      --card: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #d9e2ec;
+      --accent: #f97316;
+      --accent-soft: #fff1e8;
+      --success: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #edf2f7 0%, #f8fafc 100%);
+      line-height: 1.55;
+    }
+
+    .cover {
+      min-height: 100vh;
+      padding: 72px 64px 56px;
+      background:
+        linear-gradient(180deg, rgba(11, 18, 32, 0.88), rgba(11, 18, 32, 0.96)),
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.22), transparent 32%),
+        var(--bg);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      margin: 18px 0 12px;
+      font-size: 54px;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+
+    .cover p.lead {
+      max-width: 860px;
+      margin: 0;
+      font-size: 21px;
+      color: rgba(248, 250, 252, 0.86);
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .cover-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cover-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 48px;
+      color: rgba(248, 250, 252, 0.74);
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .toc,
+    .intro,
+    .review-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);
+    }
+
+    .toc h2,
+    .intro h2,
+    .review-box h2,
+    .section-header h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .toc-card {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .toc-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .section {
+      margin-top: 36px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 860px;
+    }
+
+    .diagram-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+      page-break-inside: avoid;
+    }
+
+    .diagram-meta {
+      padding: 22px 24px 14px;
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+      border-bottom: 1px solid #fde7d7;
+    }
+
+    .diagram-meta .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .diagram-meta h3 {
+      margin: 12px 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+    }
+
+    .diagram-meta p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .diagram-image {
+      padding: 18px;
+      background: #eef2f7;
+      text-align: center;
+    }
+
+    .diagram-image img {
+      max-width: 100%;
+      border-radius: 18px;
+      border: 1px solid #d6deea;
+      background: white;
+    }
+
+    .diagram-notes {
+      padding: 22px 24px 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    .note-block {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fbfdff;
+      border: 1px solid var(--line);
+    }
+
+    .note-block h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--success);
+      letter-spacing: -0.01em;
+    }
+
+    .note-block p,
+    .note-block ul {
+      margin: 0;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .note-block ul {
+      padding-left: 18px;
+    }
+
+    .note-block li + li {
+      margin-top: 8px;
+    }
+
+    .review-box {
+      margin-top: 38px;
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+      border-color: #f7d7bf;
+    }
+
+    .review-box ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .review-box li + li {
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      padding: 18px 0 0;
+      border-top: 1px solid #dbe3ec;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .cover {
+        min-height: auto;
+        padding: 52px 48px 44px;
+      }
+
+      main {
+        max-width: none;
+        padding: 18px 0 0;
+      }
+
+      .section {
+        page-break-before: auto;
+      }
+
+      .diagram-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <span class="eyebrow">Paquete de revision funcional</span>
+      <h1>MineOS</h1>
+      <p class="lead">
+        Documento visual para entender, validar y corregir los procesos ya desarrollados del sistema sin necesidad de leer codigo ni conocer detalles tecnicos.
+      </p>
+      <div class="cover-grid">
+        <div class="cover-card">
+          <strong>Que contiene</strong>
+          Diagramas UML, explicacion funcional y puntos concretos de validacion por modulo.
+        </div>
+        <div class="cover-card">
+          <strong>Para quien esta pensado</strong>
+          Cliente, operacion, coordinacion, administracion y responsables del proceso.
+        </div>
+        <div class="cover-card">
+          <strong>Como usarlo</strong>
+          Revisar cada imagen, confirmar si el proceso refleja la realidad y anotar ajustes o reglas faltantes.
+        </div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>Fecha de corte: 2026-05-18</span>
+      <span>Fuente: modulos y flujos actualmente desarrollados en MineOS</span>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro">
+      <h2>Como leer este paquete</h2>
+      <p>
+        Cada diagrama se acompana de dos bloques: una explicacion simple de lo que se esta viendo y una lista de puntos concretos para su revision.
+        La idea es que cada imagen permita responder: de donde nace la informacion, quien la mete, como se transforma y que otros procesos alimenta.
+      </p>
+    </section>
+
+    <section class="toc section">
+      <h2>Orden recomendado de revision</h2>
+      <div class="toc-grid">
+        <div class="toc-card"><strong>1. Contexto general</strong> Entender actores, modulos y alcance del sistema.</div>
+        <div class="toc-card"><strong>2. Procesos criticos</strong> Revisar operacion, validacion, topografia, pagos, abasto y cumplimiento.</div>
+        <div class="toc-card"><strong>3. Gobierno y soporte</strong> Revisar seguridad, notificaciones, catalogos, observabilidad y reporting.</div>
+        <div class="toc-card"><strong>4. CRUDs especificos</strong> Aterrizar como se usa cada recurso y quien deberia operarlo.</div>
+        <div class="toc-card"><strong>5. Observaciones</strong> Identificar reglas faltantes, datos obligatorios y estados no deseados.</div>
+        <div class="toc-card"><strong>6. Decisiones</strong> Salir con cambios concretos por modulo y prioridad.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Bloque A. Vista general del sistema</h2>
+        <p>Este bloque sirve para alinear alcance, actores y responsabilidades antes de entrar a detalle operativo.</p>
+      </div>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Use Case Diagram</span>
+          <h3>01. Contexto general de casos de uso</h3>
+          <p>Muestra quienes participan en MineOS y con que modulos o capacidades interactua cada actor.</p>
+        </div>
+        <div class="diagram-image">
+          <img src="../rendered/png/01-system-context-use-cases.png" alt="Contexto general de casos de uso" />
+        </div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>Los actores estan afuera y los modulos del sistema adentro. Las lineas muestran que area del negocio usa cada capacidad y donde hay dependencias entre procesos.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si estos actores son los correctos o falta alguno.</li>
+              <li>Si cada actor realmente debe tener acceso a esos modulos.</li>
+              <li>Si hay un proceso que hoy no aparezca en el alcance general.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Bloque B. Procesos criticos del negocio</h2>
+        <p>Estos diagramas representan la columna vertebral del sistema: captura operativa, validacion, conciliacion, pre-nomina, abasto y cumplimiento.</p>
+      </div>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Activity Diagram</span>
+          <h3>02. Flujo operativo de turno</h3>
+          <p>Explica el recorrido principal desde que se abre el turno hasta que se valida y alimenta reporting, auditoria o conflictos.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/02-shift-operations-activity.png" alt="Flujo operativo de turno" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>El turno es el contenedor principal. A partir de ahi nacen incidencias, produccion y evidencias. Luego el turno se cierra, se valida y sus datos alimentan otros modulos.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si asi nace realmente la captura diaria.</li>
+              <li>Si falta algun dato obligatorio al abrir o cerrar turno.</li>
+              <li>Si el momento de validacion es el correcto.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Sequence Diagram</span>
+          <h3>03. Secuencia de captura, cierre y validacion</h3>
+          <p>Muestra como interactuan el usuario, mobile, API, reglas de negocio, base de datos, conflictos y reporting.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/03-shift-validation-sequence.png" alt="Secuencia de captura, cierre y validacion" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>Este diagrama no se centra en modulos sino en la conversacion entre capas. Sirve para explicar por que una captura puede terminar en conflicto si el turno ya cambio en el servidor.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si el manejo de conflicto es aceptable para la operacion.</li>
+              <li>Si el sistema debe permitir mas recaptura o menos.</li>
+              <li>Si la validacion debe disparar otras acciones adicionales.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Activity Diagram</span>
+          <h3>04. Conciliacion topografica</h3>
+          <p>Describe como Topografia compara lo medido contra lo reportado y deja trazabilidad de la diferencia.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/04-topography-conciliation-activity.png" alt="Conciliacion topografica" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>La conciliacion nace de una medicion real y la pone frente al volumen reportado por operacion. El sistema calcula la diferencia y conserva responsable, referencia y estatus.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si la diferencia debe calcularse asi o con otra formula.</li>
+              <li>Si falta evidencia obligatoria cuando la diferencia es alta.</li>
+              <li>Si el estatus conciliado/no conciliado es suficiente.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Activity Diagram</span>
+          <h3>05. Calculo de pre-nomina operativa</h3>
+          <p>Explica como los datos de turno y produccion se convierten en pagos preliminares y donde intervienen las reglas de tarifa.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/05-operational-payroll-activity.png" alt="Calculo de pre-nomina operativa" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>El sistema toma producciones, busca reglas de tarifa, calcula base, aplica ajustes y deja un monto final que aun puede requerir aprobacion administrativa.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si el origen del calculo es el correcto.</li>
+              <li>Si las reglas de tarifa actuales reflejan la realidad.</li>
+              <li>Si debe existir una etapa adicional antes de aprobar.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Activity Diagram</span>
+          <h3>06. Requisicion, compra y recepcion</h3>
+          <p>Resume el flujo de abastecimiento desde que nace la necesidad hasta que el material se recibe y queda reflejado en reportes.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/06-supply-chain-activity.png" alt="Requisicion, compra y recepcion" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>Una requisicion de almacen alimenta compras. Cuando compras ordena, el sistema avisa a almacen. Para despachar o recibir hay evidencia obligatoria en puntos sensibles.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si esta secuencia refleja el proceso real de abasto.</li>
+              <li>Si la aprobacion ocurre en el momento correcto.</li>
+              <li>Si la evidencia obligatoria esta bien definida.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="diagram-card">
+        <div class="diagram-meta">
+          <span class="tag">Activity Diagram</span>
+          <h3>07. Hallazgo ambiental y cumplimiento</h3>
+          <p>Describe como se crea, atiende y cierra un hallazgo, especialmente cuando la severidad es critica.</p>
+        </div>
+        <div class="diagram-image"><img src="../rendered/png/07-environmental-compliance-activity.png" alt="Hallazgo ambiental y cumplimiento" /></div>
+        <div class="diagram-notes">
+          <div class="note-block">
+            <h4>Como entender esta imagen</h4>
+            <p>El hallazgo puede detonar alertas, pedir accion correctiva y exigir evidencia antes de cerrarse. Es el flujo base del modulo de cumplimiento ambiental.</p>
+          </div>
+          <div class="note-block">
+            <h4>Puntos para su revision</h4>
+            <ul>
+              <li>Si el criterio de criticidad es suficiente.</li>
+              <li>Si el cierre debe exigir algo mas que evidencia y accion correctiva.</li>
+              <li>Si hay plazos o aprobaciones que no esten reflejados.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Bloque C. Gobierno, control y soporte</h2>
+        <p>Este bloque ayuda a revisar seguridad, preferencias, observabilidad, notificaciones y lectura ejecutiva del sistema.</p>
+      </div>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">State Diagram</span><h3>08. Estados clave del dominio</h3><p>Muestra los estados permitidos de las entidades mas sensibles del sistema.</p></div><div class="diagram-image"><img src="../rendered/png/08-core-state-models.png" alt="Estados clave del dominio" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Aqui no se ve un flujo de personas, sino el ciclo de vida permitido para turnos, pagos, requisiciones, compras y hallazgos.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si falta algun estado intermedio.</li><li>Si hay estados que no deberian existir.</li><li>Si las transiciones permitidas son las correctas.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>09. Autenticacion y perfil</h3><p>Explica como se autentica un usuario y como se aplican preferencias de idioma, tema y alertas.</p></div><div class="diagram-image"><img src="../rendered/png/09-auth-profile-activity.png" alt="Autenticacion y perfil" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>El acceso no solo valida credenciales: tambien aplica estatus activo, permisos, idioma, tema y configuracion de alertas por usuario.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si estas preferencias son suficientes.</li><li>Si deben existir politicas distintas para usuarios inactivos o temporales.</li><li>Si mobile y web deben comportarse igual en autenticacion.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>10. Catalogos operativos</h3><p>Muestra como se administran los datos maestros que luego utilizan otros modulos.</p></div><div class="diagram-image"><img src="../rendered/png/10-catalogs-activity.png" alt="Catalogos operativos" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Los catalogos no son un modulo aislado: son la base comun que usan turnos, incidencias, topografia, pagos y otros procesos.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si estos catalogos son suficientes.</li><li>Si falta algun dato maestro adicional.</li><li>Si deben administrarse solo en web o tambien en mobile.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Use Case Diagram</span><h3>11. Reporting y monitoreo</h3><p>Resume quienes consumen reporting operativo, pre-nomina, abasto, cumplimiento y colas accionables.</p></div><div class="diagram-image"><img src="../rendered/png/11-reporting-use-cases.png" alt="Reporting y monitoreo" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este diagrama ayuda a ver que tipo de lectura ejecutiva espera cada actor y si el sistema esta mostrando la informacion correcta a la persona correcta.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si las vistas ejecutivas son las necesarias.</li><li>Si algun actor esta viendo demasiado o muy poco.</li><li>Si hay reportes faltantes para gerencia o coordinacion.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Sequence Diagram</span><h3>12. Notificaciones y action center</h3><p>Explica como nacen las alertas, como se distribuyen por permisos y como las consume el usuario.</p></div><div class="diagram-image"><img src="../rendered/png/12-notifications-sequence.png" alt="Notificaciones y action center" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Las notificaciones no se mandan “a todos”: se generan por modulo, se asignan por permisos y pueden vivir en inbox interno o correo segun preferencia del usuario.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si los destinatarios son correctos.</li><li>Si la severidad actual de las alertas tiene sentido.</li><li>Si se necesita otro canal adicional en el futuro.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>13. Seguridad, roles y permisos</h3><p>Describe como se gobierna el acceso a modulos, CRUDs y acciones sensibles.</p></div><div class="diagram-image"><img src="../rendered/png/13-security-iam-activity.png" alt="Seguridad, roles y permisos" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>El administrador define usuarios, roles y permisos. A partir de ahi el sistema decide que modulos y acciones ve cada persona.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si la matriz de permisos refleja la segregacion real de funciones.</li><li>Si existen roles faltantes.</li><li>Si alguna accion sensible deberia limitarse mas.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>14. Equipo y consumos</h3><p>Muestra el registro base de consumo operativo de equipo e insumos.</p></div><div class="diagram-image"><img src="../rendered/png/14-equipment-consumption-activity.png" alt="Equipo y consumos" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este proceso busca dejar trazabilidad de que equipo o insumo se uso, en que cantidad y ligado a que actividad o turno.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si los campos actuales bastan para costo y control.</li><li>Si debe ser capturable desde mobile.</li><li>Si requiere aprobacion o solo registro.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>15. Auditoria, logs y trazabilidad</h3><p>Resume como el sistema conserva evidencia tecnica y operativa de lo que ocurre dentro de MineOS.</p></div><div class="diagram-image"><img src="../rendered/png/15-observability-activity.png" alt="Auditoria, logs y trazabilidad" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este flujo explica como una accion de usuario termina convertida en rastro auditable: request id, evento, log y consulta posterior.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si este nivel de rastreo cubre necesidades de control.</li><li>Si falta auditoria en algun modulo sensible.</li><li>Si hay eventos que deberian resaltarse mas.</li></ul></div></div></article>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Bloque D. CRUDs especificos</h2>
+        <p>Esta seccion baja el proceso a nivel recurso para que usted y su equipo puedan revisar pantalla por pantalla si el comportamiento esperado coincide con la realidad operativa.</p>
+      </div>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Use Case Diagram</span><h3>16. CRUD de usuarios, roles y permisos</h3><p>Visualiza el bloque de gobierno IAM y como se traduce en acceso real para el usuario final.</p></div><div class="diagram-image"><img src="../rendered/png/16-users-roles-permissions-use-cases.png" alt="CRUD de usuarios, roles y permisos" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Muestra el trabajo del administrador sobre usuarios, roles, matriz CRUD y permisos adicionales, y como eso termina determinando la visibilidad real del sistema.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si la administracion del acceso esta completa.</li><li>Si la matriz CRUD se entiende facil.</li><li>Si faltan permisos especiales fuera del CRUD basico.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>17. CRUD de turnos</h3><p>Explica la operacion principal del recurso de turnos: crear, consultar, editar y cerrar.</p></div><div class="diagram-image"><img src="../rendered/png/17-shifts-crud-activity.png" alt="CRUD de turnos" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este CRUD es el punto de entrada del negocio. Todo lo demas depende de que el turno quede bien definido desde el principio y cambie de estado en el momento correcto.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si el turno necesita mas campos base.</li><li>Si la edicion debe bloquearse antes o despues.</li><li>Si el cierre se hace por el actor correcto.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>18. CRUD de produccion</h3><p>Describe como se registra, consulta y ajusta la produccion ligada a un turno.</p></div><div class="diagram-image"><img src="../rendered/png/18-productions-crud-activity.png" alt="CRUD de produccion" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>La produccion es una captura cuantitativa que luego se reutiliza en reporting, topografia y pre-nomina.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si la metrica y unidad actuales son suficientes.</li><li>Si la produccion debe tener mas controles antes de guardarse.</li><li>Si se puede ajustar o borrar bajo ciertas condiciones.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>19. CRUD de incidencias y evidencias</h3><p>Relaciona el registro de eventos de campo con su soporte fotografico o documental.</p></div><div class="diagram-image"><img src="../rendered/png/19-incidents-evidence-crud-activity.png" alt="CRUD de incidencias y evidencias" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Incidencia y evidencia son dos recursos diferentes, pero en la practica forman un solo flujo porque la evidencia soporta la revision del evento.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si toda incidencia deberia tener evidencia obligatoria.</li><li>Si la re-vinculacion actual es suficiente.</li><li>Si faltan categorias o niveles de sensibilidad.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>20. CRUD de conciliaciones topograficas</h3><p>Detalle del recurso de topografia para crear, editar y consultar diferencias entre medicion y reporte operativo.</p></div><div class="diagram-image"><img src="../rendered/png/20-topography-crud-activity.png" alt="CRUD de conciliaciones topograficas" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este CRUD sirve para documentar la diferencia, su causa y el responsable, no solo para guardar un numero.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si falta un flujo de aprobacion topografica.</li><li>Si el motivo de diferencia debe catalogarse.</li><li>Si se requiere versionado de mediciones.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>21. CRUD de pagos y reglas</h3><p>Describe juntos el mantenimiento de reglas de tarifa y la operacion de pagos operativos.</p></div><div class="diagram-image"><img src="../rendered/png/21-payments-rates-crud-activity.png" alt="CRUD de pagos y reglas" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Las reglas de tarifa alimentan el calculo y los pagos operativos muestran el resultado. Ambos recursos deben revisarse juntos para validar negocio.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si los parametros de tarifa reflejan la realidad.</li><li>Si el pago necesita mas etapas de aprobacion.</li><li>Si los ajustes manuales deben tener un control adicional.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>22. CRUD de almacen y compras</h3><p>Describe el detalle operativo de ambos recursos y como se conectan entre si.</p></div><div class="diagram-image"><img src="../rendered/png/22-warehouse-purchases-crud-activity.png" alt="CRUD de almacen y compras" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Almacen genera la necesidad y compras la persigue hasta el pedido. La revision aqui busca confirmar responsables, estatus y evidencia obligatoria.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si la frontera entre almacen y compras es correcta.</li><li>Si falta algun estado administrativo.</li><li>Si la recepcion y despacho tienen la evidencia correcta.</li></ul></div></div></article>
+
+      <article class="diagram-card"><div class="diagram-meta"><span class="tag">Activity Diagram</span><h3>23. CRUD de hallazgos ambientales</h3><p>Explica la vida del registro ambiental desde alta hasta cierre o reapertura.</p></div><div class="diagram-image"><img src="../rendered/png/23-environment-crud-activity.png" alt="CRUD de hallazgos ambientales" /></div><div class="diagram-notes"><div class="note-block"><h4>Como entender esta imagen</h4><p>Este CRUD no solo guarda hallazgos: tambien conecta alertas, action center y reporte de cumplimiento.</p></div><div class="note-block"><h4>Puntos para su revision</h4><ul><li>Si la severidad y estatus son suficientes.</li><li>Si el cierre exige la evidencia adecuada.</li><li>Si faltan actores de aprobacion o seguimiento.</li></ul></div></div></article>
+    </section>
+
+    <section class="review-box">
+      <h2>Como registrar sus observaciones</h2>
+      <ol>
+        <li>Confirme si el proceso descrito corresponde a su realidad operativa.</li>
+        <li>Marque si falta un actor, un estado, un dato obligatorio o una evidencia requerida.</li>
+        <li>Indique que parte debe cambiar: origen del dato, captura, aprobacion, salida o reporte.</li>
+        <li>Priorice cada ajuste como: critico, importante o mejora deseable.</li>
+      </ol>
+      <div class="footer-note">
+        Este documento resume el comportamiento actualmente desarrollado en MineOS y esta pensado para revision funcional, no para documentacion tecnica interna.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

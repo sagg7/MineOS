@@ -1,0 +1,27 @@
+@startuml
+!include 00-style.puml
+title MineOS - Catalogos operativos
+
+start
+
+partition "Administrador o usuario autorizado" {
+  :Abre catalogos operativos;
+  :Crea o edita frente,\ncuadrilla o categoria;
+}
+
+partition "Backend" {
+  :Valida permiso operations.catalogs.manage;
+  :Persiste catalogo;
+}
+
+partition "Sistema" {
+  :Expone catalogo actualizado;
+  :Habilita su uso en turnos,\nincidencias y modulos extendidos;
+}
+
+partition "Captura operativa" {
+  :Selecciona catalogo en formularios web/mobile;
+}
+
+stop
+@enduml

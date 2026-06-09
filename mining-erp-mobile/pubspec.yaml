@@ -1,0 +1,27 @@
+name: mining_erp_mobile_blueprint
+description: Blueprint Flutter para ERP Minero
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  file_picker: ^10.3.2
+  flutter_secure_storage: ^9.2.2
+  http: ^1.2.2
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/login_mining_bg.jpeg

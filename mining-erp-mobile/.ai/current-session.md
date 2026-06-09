@@ -1,0 +1,118 @@
+# Current Session
+
+- Fecha: 2026-04-24 America/Denver
+- Fase: Decisiones operativas cerradas
+- Objetivo actual: dejar resueltos los criterios base de IAM cross-platform, retencion de conflictos/logs y merge parcial offline
+- Plan global: `../PROJECT_STATUS_AND_PLAN.md`
+- Alcance tocado:
+  - `lib/src/core/theme/app_theme.dart`
+  - `lib/src/shared/widgets/operational_panels.dart`
+  - `lib/src/features/admin/data/admin_catalog_repository.dart`
+  - `lib/src/features/admin/data/api_admin_catalog_repository.dart`
+  - `lib/src/features/admin/presentation/mobile_admin_screen.dart`
+  - `lib/src/features/dashboard/presentation/dashboard_screen.dart`
+  - `lib/src/features/reporting/data/api_operations_reporting_repository.dart`
+  - `lib/src/features/reporting/data/operations_report_cache_store.dart`
+  - `lib/src/features/reporting/data/operations_reporting_repository.dart`
+  - `lib/src/features/reporting/domain/operations_report.dart`
+  - `lib/src/features/reporting/presentation/mobile_reporting_screen.dart`
+  - `lib/src/features/shift_capture/application/shift_conflict_center_controller.dart`
+  - `lib/src/features/shift_capture/application/shift_detail_controller.dart`
+  - `lib/src/features/shift_capture/presentation/shift_detail_screen.dart`
+  - `lib/src/features/shift_capture/presentation/shift_conflict_center_screen.dart`
+  - `lib/src/features/shift_capture/presentation/shift_conflict_filters.dart`
+  - `lib/src/features/shift_capture/presentation/shift_sync_conflict_copy.dart`
+  - `lib/src/features/shift_capture/domain/shift_evidence.dart`
+  - `lib/src/features/shift_capture/domain/shift_summary.dart`
+  - `lib/src/features/shift_capture/domain/shift_sync_conflict.dart`
+  - `lib/src/features/shift_capture/domain/shift_sync_status.dart`
+  - `lib/src/features/shift_capture/data/api_shift_repository.dart`
+  - `lib/src/features/shift_capture/data/offline_shift_repository.dart`
+  - `lib/src/features/shift_capture/data/shift_local_store.dart`
+  - `lib/src/features/shift_capture/data/shift_operation_queue.dart`
+  - `lib/src/features/shift_capture/data/evidence_file_store.dart`
+  - `test/features/shift_capture/data/offline_shift_repository_test.dart`
+  - `test/features/shift_capture/data/shift_operation_queue_test.dart`
+  - `test/features/reporting/data/api_operations_reporting_repository_test.dart`
+  - `test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `test/features/shift_capture/presentation/shift_conflict_filters_test.dart`
+  - `../mining-erp-backend/app/Shared/Application/EnsureShiftRevisionMatches.php`
+  - `../mining-erp-backend/app/Shared/Application/ShiftSyncConflict.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/OperationsReportingController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/OperationsProductivityReportingController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/ShiftCatalogAdminController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Web/CatalogConsoleController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Web/ConflictConsoleController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Web/AuditConsoleController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Web/ShiftCaptureController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Web/ReportingConsoleController.php`
+  - `../mining-erp-backend/app/Modules/Operations/Support/OperationsReportingAggregator.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/ShiftController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/ShiftValidationController.php`
+  - `../mining-erp-backend/app/Http/Controllers/Api/Concerns/InteractsWithShiftRevisionConflicts.php`
+  - `../mining-erp-backend/app/Shared/Support/Web/ForgeNavigation.php`
+  - `../mining-erp-backend/app/Shared/Support/Web/OperationalLogReader.php`
+  - `../mining-erp-backend/resources/views/reporting/executive/pdf.blade.php`
+  - `../mining-erp-backend/routes/api.php`
+  - `../mining-erp-backend/.env.example`
+  - `../mining-erp-backend/composer.json`
+  - `../mining-erp-backend/composer.lock`
+  - `../mining-erp-backend/database/seeders/DatabaseSeeder.php`
+  - `../mining-erp-backend/routes/web.php`
+  - `../RELEASE_CHECKLIST.md`
+  - `../OPERATIONS_DECISIONS.md`
+  - `../mining-erp-backend/README.md`
+  - `README.md`
+  - `android/app/build.gradle.kts`
+  - `android/app/src/main/AndroidManifest.xml`
+  - `android/key.properties.example`
+  - `android/app/src/main/kotlin/com/mineos/mobile/MainActivity.kt`
+  - `tools/scripts/run-android-preview.sh`
+  - `test/features/shift_capture/presentation/shift_detail_evidence_test.dart`
+  - `../mining-erp-backend/tests/Feature/Operations/OperationsReportingTest.php`
+  - `../mining-erp-backend/tests/Feature/Operations/ShiftCatalogAdminTest.php`
+  - `../mining-erp-backend/tests/Feature/Web/CatalogConsoleTest.php`
+  - `../mining-erp-backend/tests/Feature/Web/ConflictConsoleTest.php`
+  - `../mining-erp-backend/tests/Feature/Web/AuditConsoleTest.php`
+  - `../mining-erp-backend/tests/Feature/Web/ShiftEvidenceWebTest.php`
+  - `../mining-erp-backend/tests/Feature/Web/ReportingConsoleTest.php`
+  - `../mining-erp-backend/tests/Feature/Operations/ShiftProductionStoreTest.php`
+  - `../mining-erp-backend/tests/Feature/Operations/ShiftCloseTest.php`
+  - `../mining-erp-backend/tests/Feature/Operations/ShiftEvidenceStoreTest.php`
+  - `../mining-erp-backend/tests/Feature/Operations/ShiftValidationReviewTest.php`
+  - `docs/continuity-protocol.md`
+  - `.ai/current-session.md`
+- Ultimo cambio concreto: decisiones operativas aterrizadas en codigo y docs; mobile retiene conflictos 30 dias/200 items, `close` offline se reintenta una vez con revision actual si el turno sigue abierto, y web audit/conflicts ya leen logs rotados `laravel*.log`
+- Validacion corrida:
+  - `php artisan test tests/Feature/Operations/OperationsReportingTest.php tests/Feature/Operations/ShiftIndexTest.php`
+  - `php artisan test tests/Feature/Operations`
+  - `php artisan test tests/Feature/Web tests/Feature/Operations`
+  - `php artisan test tests/Feature/Web/ConflictConsoleTest.php tests/Feature/Web tests/Feature/Operations`
+  - `php artisan test tests/Feature/Web/AuditConsoleTest.php tests/Feature/Web/ConflictConsoleTest.php tests/Feature/Web tests/Feature/Operations`
+  - `php artisan test tests/Feature/Operations/ShiftEvidenceStoreTest.php tests/Feature/Web/ShiftEvidenceWebTest.php tests/Feature/Web/ShiftDetailWebTest.php`
+  - `php artisan test tests/Feature/Web/ReportingConsoleTest.php tests/Feature/Web`
+  - `php artisan test tests/Feature/Web/ReportingConsoleTest.php tests/Feature/Operations/OperationsReportingTest.php`
+  - `php artisan test tests/Feature/Web tests/Feature/Operations`
+  - `php artisan route:list --path=api/v1/reporting/operations`
+  - `php artisan test tests/Feature/Operations/OperationsReportingTest.php tests/Feature/Operations/ShiftCatalogAdminTest.php`
+  - `php artisan db:seed --force`
+  - `flutter analyze`
+  - `flutter test test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `flutter test test/features/reporting/data/api_operations_reporting_repository_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `flutter test test/features/shift_capture/presentation/shift_conflict_filters_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `flutter test test/features/shift_capture/presentation/shift_sync_widgets_test.dart test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/presentation/shift_conflict_filters_test.dart test/features/reporting/data/api_operations_reporting_repository_test.dart`
+  - `flutter test test/features/shift_capture/presentation/shift_sync_widgets_test.dart test/features/reporting/data/api_operations_reporting_repository_test.dart`
+  - `flutter test test/features/shift_capture/presentation/shift_detail_evidence_test.dart`
+  - `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/data/shift_operation_queue_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
+  - `flutter build apk --release`
+  - `php artisan test tests/Feature/Web/AuditConsoleTest.php tests/Feature/Web/ConflictConsoleTest.php`
+  - Preview Android con screenshots en `.ai/screenshots/validation-04-after-login-submit.png` a `.ai/screenshots/validation-26-shift-detail.png`
+  - Logcat reciente sin crash, `Segmentation fault`, `fatal` u overflow Flutter despues de la correccion visual
+- Riesgos o bloqueos:
+  - el centro de conflictos web depende hoy de `storage/logs/laravel*.log`; falta persistencia/historial estructurado de largo plazo en BD
+  - el centro de conflictos no tuvo conflicto real sembrado para abrirse desde UI durante esta corrida; web se cubre por feature test y mobile por widget test base
+  - la auditoria web depende hoy de `storage/logs/laravel*.log`; aun no hay almacenamiento estructurado ni retencion consultable por BD
+  - el preview mobile es inline solo para imagenes; PDF y otros binarios se descargan a archivo temporal local, pero aun no hay visor nativo embebido
+  - falta revisar adjuntos descartados/no sincronizados y politica de limpieza de binarios offline
+- Siguiente paso exacto: si se continua, mover el foco a persistencia estructurada de auditoria/conflictos y a la politica de binarios offline descartados

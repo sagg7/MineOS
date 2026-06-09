@@ -1,0 +1,53 @@
+@startuml
+!include 00-style.puml
+title MineOS - Requisicion, compra y recepcion
+
+start
+
+partition "Operacion / almacen" {
+  :Solicita material;
+  :Captura item, cantidad,\nunidad y fecha requerida;
+}
+
+partition "Backend" {
+  :Crea requisicion de almacen;
+}
+
+partition "Aprobador" {
+  :Aprueba requisicion;
+}
+
+partition "Sistema" {
+  :Notifica a compras;
+}
+
+partition "Compras" {
+  :Genera solicitud de compra;
+  :Define proveedor y seguimiento;
+  if (Solicitud aprobada?) then (Si)
+    :Ordena compra;
+  else (No)
+    :Mantiene pendiente o cancela;
+  endif
+}
+
+partition "Sistema" {
+  :Notifica a almacen que la compra fue ordenada;
+}
+
+partition "Almacen" {
+  :Despacha o recibe material;
+  if (Hay evidencia?) then (Si)
+    :Confirma recepcion;
+  else (No)
+    :Bloquea avance;
+  endif
+}
+
+partition "Reporting / Action Center" {
+  :Actualiza cola de abastecimiento;
+  :Muestra pendientes por estado;
+}
+
+stop
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de almacen y compras
+
+start
+
+partition "Operacion / almacen" {
+  :Crear requisicion;
+  :Definir item, cantidad,\nunidad y fecha requerida;
+}
+
+partition "Aprobador" {
+  :Aprobar requisicion;
+}
+
+partition "Compras" {
+  :Crear solicitud de compra ligada;
+  :Editar proveedor y seguimiento;
+  :Aprobar, ordenar,\nrecibir o cancelar;
+}
+
+partition "Almacen" {
+  :Despachar o recibir material;
+  :Adjuntar evidencia requerida;
+}
+
+partition "Sistema" {
+  :Muestra ambos CRUDs,\nrelaciones y reportes de abasto;
+}
+
+stop
+@enduml

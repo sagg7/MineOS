@@ -1,0 +1,23 @@
+@startuml
+!include 00-style.puml
+title MineOS - Equipo y consumos
+
+start
+
+partition "Supervisor / capturista" {
+  :Selecciona turno o frente;
+  :Captura equipo, insumo,\ncantidad, unidad y actividad;
+}
+
+partition "Backend" {
+  :Persiste consumo;
+  :Relaciona creador y turno si aplica;
+}
+
+partition "Sistema" {
+  :Muestra bitacora de consumo;
+  :Deja trazabilidad por frente,\nactividad y contexto operativo;
+}
+
+stop
+@enduml

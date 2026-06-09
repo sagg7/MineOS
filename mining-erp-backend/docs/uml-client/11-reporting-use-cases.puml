@@ -1,0 +1,49 @@
+@startuml
+!include 00-style.puml
+title MineOS - Casos de uso de reporting y monitoreo
+
+left to right direction
+
+actor "Supervisor" as Supervisor
+actor "Coordinacion" as Coordination
+actor "Gerencia" as Management
+actor "Nomina" as Payroll
+actor "Seguridad / ambiente" as Compliance
+
+rectangle "Reporting y monitoreo" {
+  usecase "Consultar reporting operativo" as UCOperations
+  usecase "Consultar pre-nomina" as UCPayroll
+  usecase "Consultar abasto" as UCSupply
+  usecase "Consultar cumplimiento" as UCCompliance
+  usecase "Consultar action center" as UCAction
+  usecase "Consultar notificaciones" as UCNotifications
+  usecase "Revisar auditoria y logs" as UCAudit
+}
+
+Supervisor --> UCOperations
+Supervisor --> UCAction
+
+Coordination --> UCOperations
+Coordination --> UCCompliance
+Coordination --> UCAction
+Coordination --> UCNotifications
+
+Management --> UCOperations
+Management --> UCPayroll
+Management --> UCSupply
+Management --> UCCompliance
+Management --> UCAction
+Management --> UCAudit
+
+Payroll --> UCPayroll
+
+Compliance --> UCCompliance
+Compliance --> UCAction
+Compliance --> UCNotifications
+
+UCAction ..> UCNotifications : <<includes alerts>>
+UCOperations ..> UCAudit : <<supports review>>
+UCSupply ..> UCNotifications : <<depends on workflow>>
+UCCompliance ..> UCNotifications : <<depends on workflow>>
+
+@enduml

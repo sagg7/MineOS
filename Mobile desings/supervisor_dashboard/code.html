@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#006c49",
+            "on-tertiary-container": "#363940",
+            "secondary-container": "#47494e",
+            "surface-dim": "#121416",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed": "#181c22",
+            "on-error": "#690005",
+            "surface": "#121416",
+            "on-secondary": "#2e3035",
+            "surface-container-highest": "#333537",
+            "secondary-fixed": "#e2e2e8",
+            "on-secondary-fixed-variant": "#45474c",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#333537",
+            "on-surface-variant": "#bbcabf",
+            "outline-variant": "#3c4a42",
+            "primary-container": "#10b981",
+            "secondary-fixed-dim": "#c5c6cc",
+            "surface-container-lowest": "#0c0e10",
+            "inverse-on-surface": "#2f3133",
+            "outline": "#86948a",
+            "surface-container": "#1e2022",
+            "secondary": "#c5c6cc",
+            "surface-container-low": "#1a1c1e",
+            "surface-bright": "#37393b",
+            "tertiary-fixed-dim": "#c4c6cf",
+            "on-primary-fixed-variant": "#005236",
+            "on-tertiary": "#2d3037",
+            "on-primary-container": "#00422b",
+            "tertiary": "#c4c6cf",
+            "primary-fixed-dim": "#4edea3",
+            "on-primary-fixed": "#002113",
+            "on-background": "#e2e2e5",
+            "on-secondary-fixed": "#191c20",
+            "error": "#ffb4ab",
+            "on-primary": "#003824",
+            "error-container": "#93000a",
+            "primary": "#4edea3",
+            "on-secondary-container": "#b7b8be",
+            "surface-tint": "#4edea3",
+            "tertiary-container": "#a0a2aa",
+            "tertiary-fixed": "#e0e2eb",
+            "surface-container-high": "#282a2c",
+            "on-tertiary-fixed-variant": "#44474e",
+            "on-surface": "#e2e2e5",
+            "inverse-surface": "#e2e2e5",
+            "background": "#121416"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-desktop": "32px",
+            "unit": "4px",
+            "md": "16px",
+            "lg": "24px",
+            "gutter": "16px",
+            "xl": "40px",
+            "sm": "8px",
+            "margin-mobile": "16px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "label-caps": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "mono-data": ["monospace"],
+            "display-xl": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+            "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "1.5", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+            "headline-md": ["18px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "mono-data": ["13px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "500"}],
+            "display-xl": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#121416] dark:bg-[#121416] flex justify-between items-center w-full px-4 h-16 fixed top-0 z-50 border-b border-[#3D4047]">
+<div class="flex items-center gap-4">
+<button class="text-[#10B981] hover:bg-[#2C2E33] transition-colors p-2 rounded-sm active:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-inter font-bold tracking-tight uppercase text-sm text-[#10B981]">Mining Operations</h1>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low border border-[#3D4047] rounded-sm">
+<div class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+</div>
+<span class="font-label-caps text-xs text-[#10B981]">Syncing...</span>
+<button class="text-[#A0AEC0] hover:text-[#10B981] transition-colors ml-1">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-4 md:px-margin-desktop max-w-5xl mx-auto space-y-gutter">
+<!-- Hero / Active Context -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Current Shift Card -->
+<div class="md:col-span-2 bg-surface-container-low border border-[#3D4047] p-md flex flex-col justify-between min-h-[160px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div>
+<span class="font-label-caps text-primary-container mb-2 block">Current Shift</span>
+<h2 class="font-headline-lg text-on-surface">Sector 7-G</h2>
+<p class="font-body-md text-on-surface-variant">Shift Alpha • Operations Lead</p>
+</div>
+<div class="mt-lg">
+<div class="flex justify-between items-end mb-sm">
+<span class="font-mono-data text-xl text-primary">4/6 <span class="text-on-surface-variant text-sm">tasks completed</span></span>
+<span class="font-label-caps text-on-surface-variant">66%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[66%]"></div>
+</div>
+</div>
+</div>
+<!-- Quick Stats / Telemetry -->
+<div class="bg-surface-container-low border border-[#3D4047] p-md space-y-md">
+<span class="font-label-caps text-on-tertiary-container">Live Telemetry</span>
+<div class="grid grid-cols-2 gap-md">
+<div class="border-l-2 border-primary-container pl-sm">
+<p class="text-[10px] font-label-caps text-on-surface-variant">Oxygen Levels</p>
+<p class="font-mono-data text-lg">20.8%</p>
+</div>
+<div class="border-l-2 border-primary-container pl-sm">
+<p class="text-[10px] font-label-caps text-on-surface-variant">Temp</p>
+<p class="font-mono-data text-lg">24°C</p>
+</div>
+<div class="border-l-2 border-primary-container pl-sm">
+<p class="text-[10px] font-label-caps text-on-surface-variant">Methane</p>
+<p class="font-mono-data text-lg">0.02%</p>
+</div>
+<div class="border-l-2 border-primary-container pl-sm">
+<p class="text-[10px] font-label-caps text-on-surface-variant">Personnel</p>
+<p class="font-mono-data text-lg">14</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<h3 class="font-label-caps text-on-surface-variant mb-md px-1">Quick Actions</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<button class="flex flex-col items-center justify-center gap-2 p-lg bg-surface-container border border-[#3D4047] hover:bg-[#2C2E33] active:scale-95 transition-all h-32 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="edit_note">edit_note</span>
+<span class="font-label-caps text-on-surface text-center">Log Production</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-lg bg-surface-container border border-[#3D4047] hover:bg-[#2C2E33] active:scale-95 transition-all h-32 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="construction">construction</span>
+<span class="font-label-caps text-on-surface text-center">Equipment usage</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-lg bg-surface-container border border-[#3D4047] hover:bg-[#2C2E33] active:scale-95 transition-all h-32 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="record_voice_over">record_voice_over</span>
+<span class="font-label-caps text-on-surface text-center">Safety Talk</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-lg bg-surface-container border border-[#3D4047] hover:bg-[#2C2E33] active:scale-95 transition-all h-32 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="add_a_photo">add_a_photo</span>
+<span class="font-label-caps text-on-surface text-center">Add Photo</span>
+</button>
+</div>
+</section>
+<!-- Previous Shift Summary -->
+<section class="bg-surface-container-low border border-[#3D4047]">
+<div class="px-md py-sm bg-surface-container-highest border-b border-[#3D4047] flex justify-between items-center">
+<h3 class="font-label-caps text-on-surface-variant">Previous Shift Summary</h3>
+<span class="font-label-caps text-primary px-2 py-0.5 bg-primary/10 rounded-sm">Validated</span>
+</div>
+<div class="p-md grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="flex flex-col">
+<span class="text-[10px] font-label-caps text-on-surface-variant">Shift Name</span>
+<span class="font-headline-md">Shift Omega</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-label-caps text-on-surface-variant">Production</span>
+<span class="font-mono-data text-lg text-on-surface">1,240 tons</span>
+</div>
+<div class="flex items-center justify-end">
+<button class="flex items-center gap-2 text-[#A0AEC0] hover:text-white transition-colors py-2 px-4 border border-[#3D4047] rounded-sm bg-surface">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+<span class="font-label-caps">View Report</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Visual Anchor / Industrial Context -->
+<section class="mt-xl">
+<div class="w-full h-48 bg-surface-container-low border border-[#3D4047] rounded-sm relative overflow-hidden grayscale contrast-125 opacity-50">
+<img class="w-full h-full object-cover" data-alt="dramatic wide shot of a massive underground mining machine in a dark tunnel with industrial spotlights and dusty air" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlw71PTdFsDwL9gAL8u5jNwmFH7J2odKtKg9tC3vVm_maumcIelSn6zz8ckpQtfAqjO3cnBRNbwdxLNHF4z1nVZyNqIdqFwZy6cHg9-yR3_q-pC7LzBrRGMu4fqQaklol6QUkXhjKObjWMJGctOu3XIn7lH_mW7-We6P3qlZYpfNZx0wtfHlTI_8maSmzHQ4UUgATfSew2z459hN6gLJeik_9GpjnzbT_z8QMOKe4KCj8iWRikoWHfIrKLrgnwDn46QhBZJeqPSK8b"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-on-surface bg-surface-container-lowest px-2 py-1 border border-[#3D4047]">Asset ID: EX-2940-ALPHA</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-[#1A1C1E] dark:bg-[#1A1C1E] border-t border-[#3D4047]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center text-[#10B981] bg-[#2C2E33] rounded-sm py-1 w-full transition-all active:bg-[#10B981]/10" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-inter font-semibold text-[10px] uppercase tracking-tighter">Dashboard</span>
+</a>
+<!-- Shifts -->
+<a class="flex flex-col items-center justify-center text-[#A0AEC0] py-1 w-full hover:bg-[#2C2E33] transition-all active:bg-[#10B981]/10" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-inter font-semibold text-[10px] uppercase tracking-tighter">Shifts</span>
+</a>
+<!-- Reports -->
+<a class="flex flex-col items-center justify-center text-[#A0AEC0] py-1 w-full hover:bg-[#2C2E33] transition-all active:bg-[#10B981]/10" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-inter font-semibold text-[10px] uppercase tracking-tighter">Reports</span>
+</a>
+<!-- Safety -->
+<a class="flex flex-col items-center justify-center text-[#A0AEC0] py-1 w-full hover:bg-[#2C2E33] transition-all active:bg-[#10B981]/10" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-inter font-semibold text-[10px] uppercase tracking-tighter">Safety</span>
+</a>
+</nav>
+</body></html>

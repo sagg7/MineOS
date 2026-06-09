@@ -1,0 +1,29 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de conciliaciones topograficas
+
+start
+
+partition "Topografia" {
+  :Crear conciliacion;
+  :Seleccionar turno o frente;
+  :Registrar medicion y referencia;
+}
+
+partition "Backend" {
+  :Calcula diferencia automatica;
+  :Persiste responsable y estatus;
+}
+
+partition "Topografia / coordinacion" {
+  :Consultar conciliaciones;
+  :Editar motivo, evidencia y estatus;
+  :Eliminar si la politica lo permite;
+}
+
+partition "Sistema" {
+  :Expone diferencias para revision\noperativa y reporting;
+}
+
+stop
+@enduml

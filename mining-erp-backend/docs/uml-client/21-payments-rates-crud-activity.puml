@@ -1,0 +1,32 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de pagos operativos y reglas de tarifa
+
+start
+
+partition "Administrador / nomina" {
+  :Crear o editar regla de tarifa;
+  :Crear o consultar pago operativo;
+}
+
+partition "Backend" {
+  :Busca regla por frente,\ncuadrilla, metrica y unidad;
+  :Calcula monto base;
+  :Aplica ajuste y total;
+}
+
+partition "Nomina / operaciones adm." {
+  :Revisar pago;
+  if (Pago correcto?) then (Si)
+    :Aprobar;
+  else (No)
+    :Editar ajuste o solicitar\ncorreccion de captura fuente;
+  endif
+}
+
+partition "Sistema" {
+  :Muestra pago, trazabilidad\ny reporte de pre-nomina;
+}
+
+stop
+@enduml

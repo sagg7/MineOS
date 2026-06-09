@@ -1,0 +1,39 @@
+@startuml
+!include 00-style.puml
+title MineOS - Hallazgo ambiental y cumplimiento
+
+start
+
+partition "Seguridad / medio ambiente" {
+  :Registra hallazgo;
+  :Define severidad,\nfecha y descripcion;
+}
+
+partition "Backend" {
+  :Persiste hallazgo;
+  if (Es critico y sigue abierto?) then (Si)
+    :Genera alerta de cumplimiento;
+  else (No)
+    :Continua sin alerta critica;
+  endif
+}
+
+partition "Coordinacion" {
+  :Consulta action center\ny reporte de cumplimiento;
+  :Define accion correctiva;
+}
+
+partition "Seguridad / medio ambiente" {
+  if (Existe evidencia y accion correctiva?) then (Si)
+    :Cierra hallazgo;
+  else (No)
+    :Mantiene abierto o en progreso;
+  endif
+}
+
+partition "Sistema" {
+  :Actualiza estatus, fecha de cierre\ny trazabilidad;
+}
+
+stop
+@enduml

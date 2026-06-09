@@ -1,0 +1,33 @@
+@startuml
+!include 00-style.puml
+title MineOS - Secuencia de notificaciones y action center
+
+participant "Modulo origen" as Source
+participant "WorkflowNotifier" as Notifier
+database "WorkflowNotification" as Table
+participant "Correo" as Mail
+actor "Usuario destino" as User
+participant "Notifications Inbox" as Inbox
+participant "Action Center" as ActionCenter
+
+Source -> Notifier : notifyUsersWithPermissions(...)
+Notifier -> Notifier : Resolver usuarios activos\npor permisos o system.admin
+loop por cada receptor
+  Notifier -> Table : Crear notificacion interna
+  alt Usuario quiere correo para esa severidad
+    Notifier -> Mail : Enviar WorkflowEmailNotification
+  else Solo inbox interno
+    Notifier --> Notifier : No envia correo
+  end
+end
+
+User -> Inbox : Abrir bandeja
+Inbox -> Table : Consultar pendientes por severidad
+Table --> Inbox : Notificaciones ordenadas
+Inbox --> User : Mostrar filtros,\naccion y marcar como leida
+
+User -> ActionCenter : Abrir centro de accion
+ActionCenter -> Table : Tomar no leidas prioritarias
+ActionCenter --> User : Mostrar colas y enlaces accionables
+
+@enduml

@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'locale' => [
+        'es' => 'ES',
+        'en' => 'EN',
+        'switch_to_es' => 'Cambiar a espanol',
+        'switch_to_en' => 'Cambiar a ingles',
+    ],
+    'layout' => [
+        'brand_mark' => 'Core Command',
+        'brand_copy' => 'Operacion minera Forge / superficie Laravel',
+        'global_search' => 'Busqueda global',
+        'global_search_input' => 'Campo de busqueda global',
+        'search_placeholder' => 'auth, turnos, producciones...',
+        'sign_out' => 'Cerrar sesion',
+        'sign_in' => 'Iniciar sesion',
+        'toggle_theme' => 'Cambiar tema de color',
+        'dark_mode' => 'Modo oscuro',
+        'light_mode' => 'Modo claro',
+        'operations' => 'Operacion',
+        'system_status' => 'Estado del sistema',
+        'stable' => 'estable',
+    ],
+    'nav' => [
+        'overview' => 'Resumen',
+        'shift_capture' => 'Captura de turnos',
+        'validation' => 'Validacion',
+        'conflicts' => 'Conflictos',
+        'audit' => 'Auditoria',
+        'catalogs' => 'Catalogos',
+        'reporting' => 'Reporting',
+        'security' => 'Seguridad',
+        'system_logs' => 'Logs del sistema',
+    ],
+    'auth' => [
+        'web_login' => 'Acceso web',
+        'web_login_title' => 'Inicia sesion para revisar validaciones',
+        'web_login_subtitle' => 'Esta consola web usa sesion de Laravel para habilitar revision manual de conciliaciones sin depender de llamadas API externas.',
+        'session_login' => 'Inicio de sesion',
+        'session_login_subtitle' => 'Usa las credenciales sembradas o un usuario activo con permisos de revision',
+        'email' => 'Correo',
+        'password' => 'Contrasena',
+        'sign_in' => 'Iniciar sesion',
+        'invalid_credentials' => 'Credenciales invalidas.',
+        'inactive_user' => 'El usuario esta inactivo.',
+    ],
+];

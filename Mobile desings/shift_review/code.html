@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#006c49",
+            "on-tertiary-container": "#363940",
+            "secondary-container": "#47494e",
+            "surface-dim": "#121416",
+            "primary-fixed": "#6ffbbe",
+            "on-tertiary-fixed": "#181c22",
+            "on-error": "#690005",
+            "surface": "#121416",
+            "on-secondary": "#2e3035",
+            "surface-container-highest": "#333537",
+            "secondary-fixed": "#e2e2e8",
+            "on-secondary-fixed-variant": "#45474c",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#333537",
+            "on-surface-variant": "#bbcabf",
+            "outline-variant": "#3c4a42",
+            "primary-container": "#10b981",
+            "secondary-fixed-dim": "#c5c6cc",
+            "surface-container-lowest": "#0c0e10",
+            "inverse-on-surface": "#2f3133",
+            "outline": "#86948a",
+            "surface-container": "#1e2022",
+            "secondary": "#c5c6cc",
+            "surface-container-low": "#1a1c1e",
+            "surface-bright": "#37393b",
+            "tertiary-fixed-dim": "#c4c6cf",
+            "on-primary-fixed-variant": "#005236",
+            "on-tertiary": "#2d3037",
+            "on-primary-container": "#00422b",
+            "tertiary": "#c4c6cf",
+            "primary-fixed-dim": "#4edea3",
+            "on-primary-fixed": "#002113",
+            "on-background": "#e2e2e5",
+            "on-secondary-fixed": "#191c20",
+            "error": "#ffb4ab",
+            "on-primary": "#003824",
+            "error-container": "#93000a",
+            "primary": "#4edea3",
+            "on-secondary-container": "#b7b8be",
+            "surface-tint": "#4edea3",
+            "tertiary-container": "#a0a2aa",
+            "tertiary-fixed": "#e0e2eb",
+            "surface-container-high": "#282a2c",
+            "on-tertiary-fixed-variant": "#44474e",
+            "on-surface": "#e2e2e5",
+            "inverse-surface": "#e2e2e5",
+            "background": "#121416"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-desktop": "32px",
+            "unit": "4px",
+            "md": "16px",
+            "lg": "24px",
+            "gutter": "16px",
+            "xl": "40px",
+            "sm": "8px",
+            "margin-mobile": "16px",
+            "xs": "4px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "label-caps": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "mono-data": ["monospace"],
+            "display-xl": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+            "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "1.5", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+            "headline-md": ["18px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "mono-data": ["13px", {"lineHeight": "1", "letterSpacing": "0", "fontWeight": "500"}],
+            "display-xl": ["36px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #121416;
+      color: #e2e2e5;
+    }
+    /* Tonal layering per guidelines */
+    .surface-level-1 { background-color: #1A1C1E; border: 1px solid #3D4047; }
+    .surface-level-2 { background-color: #2C2E33; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar Execution -->
+<header class="flex justify-between items-center w-full px-4 h-16 bg-[#121416] dark:bg-[#121416] border-b border-[#3D4047] sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-100 p-2 text-[#10B981] hover:bg-[#2C2E33] transition-colors rounded-sm">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-inter font-bold tracking-tight uppercase text-sm text-[#10B981]">Review: Shift Omega</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#10B981] text-lg">sync</span>
+<span class="font-label-caps text-on-surface-variant uppercase text-[10px]">Sync Active</span>
+</div>
+</header>
+<main class="flex-1 max-w-4xl mx-auto w-full p-margin-mobile md:p-margin-desktop space-y-md">
+<!-- Shift Identity Card -->
+<section class="surface-level-1 p-lg rounded-sm space-y-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-caps text-on-surface-variant">PRIOR SHIFT SUMMARY</p>
+<h2 class="font-headline-lg text-primary">Shift Omega</h2>
+</div>
+<div class="text-right">
+<p class="font-mono-data text-on-surface-variant">24 OCT 2023</p>
+<p class="font-label-caps text-on-tertiary-container">19:00 - 07:00</p>
+</div>
+</div>
+<div class="flex gap-4 pt-sm">
+<div class="px-2 py-1 bg-surface-container-high border border-outline-variant rounded-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">person</span>
+<span class="font-label-caps">LEAD: J. VANCE</span>
+</div>
+<div class="px-2 py-1 bg-surface-container-high border border-outline-variant rounded-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="font-label-caps">SECTOR 7-G</span>
+</div>
+</div>
+</section>
+<!-- High-Density Data Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Total Production Card -->
+<div class="surface-level-1 p-md flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-caps text-on-surface-variant">TOTAL PRODUCTION</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="mt-auto">
+<span class="font-display-xl text-primary font-bold">1,240</span>
+<span class="font-headline-md text-on-surface-variant ml-xs">TONS</span>
+</div>
+<div class="h-1 bg-surface-container-highest mt-sm w-full">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+<!-- Drilling & Blast Holes Card -->
+<div class="surface-level-1 p-md flex flex-col min-h-[140px] space-y-sm">
+<span class="font-label-caps text-on-surface-variant">DRILLING &amp; BLASTING</span>
+<div class="flex justify-between items-end border-b border-outline-variant pb-xs">
+<span class="font-body-md text-on-surface">Drilling</span>
+<span class="font-mono-data text-headline-md">450<span class="text-xs text-on-surface-variant ml-1">M</span></span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-body-md text-on-surface">Blast Holes</span>
+<div class="text-right">
+<span class="font-mono-data text-headline-md">12 <span class="text-xs text-on-surface-variant">DRILLED</span></span>
+<span class="mx-1 text-outline">/</span>
+<span class="font-mono-data text-headline-md text-primary">10 <span class="text-xs text-on-surface-variant">FIRED</span></span>
+</div>
+</div>
+</div>
+<!-- Consumables Card -->
+<div class="surface-level-1 p-md flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-caps text-on-surface-variant">CONSUMABLES</span>
+<span class="material-symbols-outlined text-on-surface-variant">local_gas_station</span>
+</div>
+<div class="mt-auto">
+<span class="font-display-xl text-on-surface font-bold">2,400</span>
+<span class="font-headline-md text-on-surface-variant ml-xs">L DIESEL</span>
+</div>
+<p class="font-label-caps text-on-tertiary-container mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span>
+          4% ABOVE AVG
+        </p>
+</div>
+<!-- Equipment Details Card (Wide) -->
+<div class="md:col-span-2 surface-level-1 rounded-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">EQUIPMENT UTILIZATION</span>
+<span class="font-label-caps bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface">1 ACTIVE UNIT</span>
+</div>
+<div class="flex flex-col md:flex-row items-center p-md gap-lg">
+<div class="w-full md:w-32 h-24 bg-surface-container-highest rounded-sm flex items-center justify-center relative overflow-hidden">
+<img alt="mining vehicle" class="object-cover w-full h-full opacity-60" data-alt="Heavy duty Load-Haul-Dump LHD vehicle in a dark underground mine shaft with spotlights highlighting the industrial texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUo17-1aeSgOrJwAe9v0XLFka0ToFsQ33bJjfUxVzGgYALbXiHlAeC-68J2Rpr_uSW1gtkZBmRb6vmW20JFsAZ8xxnfYF_20KOANKSE0SWCw6EE3SkeNmWmHYlh5bf1qcsuN-NV0-WKOHhdT3CjtM0buJ9k2hGes7i5aPsjp5vWydntPhg3x2j8EVWblvzRN3KENuiRiUUav33AZ95OnpGMD6kuEXCNX05jfaGNVY1LTcWT-a_VrWrkxvrbdgQzKjCLc75C8NjY7w3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-level-1 to-transparent"></div>
+</div>
+<div class="flex-1 w-full space-y-sm">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-primary">LHD 102</h3>
+<span class="font-mono-data text-on-surface-variant">ID: #MS-7742</span>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-low p-sm border-l-2 border-primary">
+<p class="font-label-caps text-[9px] text-on-tertiary-container">TOTAL TRIPS</p>
+<p class="font-headline-md text-on-surface">12 Trips</p>
+</div>
+<div class="bg-surface-container-low p-sm border-l-2 border-outline">
+<p class="font-label-caps text-[9px] text-on-tertiary-container">OPERATING HRS</p>
+<p class="font-headline-md text-on-surface">10.4 hrs</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Safety Snapshot -->
+<div class="surface-level-1 p-md flex flex-col justify-between min-h-[140px] border-l-4 border-primary">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">SAFETY &amp; COMPLIANCE</span>
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div class="space-y-1">
+<p class="font-body-md text-on-surface">Incidents: <span class="font-mono-data text-primary">0</span></p>
+<p class="font-body-md text-on-surface">Hazards: <span class="font-mono-data text-primary">0</span></p>
+</div>
+<div class="mt-xs text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-sm w-fit">
+          CLEAN SHIFT
+        </div>
+</div>
+</div>
+<!-- Supervisor Notes / Remarks -->
+<section class="surface-level-1 p-md space-y-xs">
+<h3 class="font-label-caps text-on-surface-variant">SHIFT HANDOVER NOTES</h3>
+<div class="bg-surface-container-low p-md border border-outline-variant italic text-on-surface-variant">
+        "Ventilation fan in sublevel 4 reported intermittent vibration at 0400hrs. Maintenance notified for upcoming morning shift. Production targets exceeded due to high-grade vein access at face 12."
+      </div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="sticky bottom-0 w-full bg-[#1A1C1E] border-t border-[#3D4047] p-4 z-50">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-4 items-center">
+<div class="hidden md:flex flex-col flex-1">
+<span class="font-label-caps text-on-surface-variant">CURRENT OPERATOR</span>
+<span class="font-body-md font-semibold text-primary">Supervisor Alpha - Sector 7-G</span>
+</div>
+<button class="w-full md:w-auto px-12 h-14 bg-[#10B981] hover:bg-[#10B981]/90 text-[#002113] font-inter font-bold uppercase tracking-widest text-sm rounded-sm transition-all active:scale-95 flex items-center justify-center gap-2">
+<span>Confirm Review</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Background Texture Layer -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[-1]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSCHLPl4MJqgxNMoGdO9fDHhG78zvMTUmBuf5XrCDWCDCKpXcLFFUW-W-ZIe3NQFdmWqAhoXqSigqurqiK_IWIFKCcL_Up-d-704zerFcFneLy7gQEmYJe6b_ueyBkPeoj1iovc4zZ9kIcyrE1oRNoiNKD5UyGj4BPGoA54VluscemiK3fKytGJCtDxABSYDctGlwQMxI-wNsKnnEnViSX-b1lki-88RGalHe77S3Y5mN-to7AsKGGTuMNx17eTRUYqsv9ufC2q_LR');"></div>
+</body></html>

@@ -1,0 +1,39 @@
+@startuml
+!include 00-style.puml
+title MineOS - Autenticacion y perfil de usuario
+
+start
+
+partition "Usuario" {
+  :Abre login web o mobile;
+  :Ingresa correo y contrasena;
+}
+
+partition "Backend" {
+  :Busca usuario por correo;
+  if (Credenciales validas?) then (Si)
+    if (Usuario activo?) then (Si)
+      :Emite token o sesion;
+      :Carga roles y permisos;
+      :Lee idioma, tema y alertas;
+    else (No)
+      :Responde usuario inactivo;
+    endif
+  else (No)
+    :Responde credenciales invalidas;
+  endif
+}
+
+partition "Sistema" {
+  :Filtra modulos visibles segun permiso;
+  :Aplica locale y tema;
+  :Usa preferencias de alertas por correo;
+}
+
+partition "Usuario autenticado" {
+  :Actualiza perfil y preferencias;
+  :Guarda idioma, tema y alertas;
+}
+
+stop
+@enduml

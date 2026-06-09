@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forge Mining | Executive Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "on-primary": "#003824",
+                        "inverse-on-surface": "#313030",
+                        "background": "#131313",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error": "#690005",
+                        "inverse-primary": "#006c49",
+                        "tertiary-fixed": "#ffdad6",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "primary-container": "#10b981",
+                        "surface-container-low": "#1c1b1b",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#790009",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#4edea3",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-tertiary-fixed": "#410002",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#00422b",
+                        "tertiary": "#ffb4ac",
+                        "outline": "#86948a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#ee9800",
+                        "on-secondary": "#472a00",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#002113",
+                        "primary": "#4edea3",
+                        "surface-tint": "#4edea3",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary": "#690007",
+                        "outline-variant": "#3c4a42",
+                        "primary-fixed": "#6ffbbe",
+                        "secondary": "#ffb95f",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#ff7a6f",
+                        "on-secondary-container": "#5b3800",
+                        "surface-container": "#201f1f",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#8e1214",
+                        "on-surface-variant": "#bbcabf",
+                        "surface": "#131313",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "48px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "margin": "24px",
+                        "sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "mono-data": ["monospace"],
+                        "body-lg": ["Inter"],
+                        "display": ["Space Grotesk"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Space Grotesk"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #121212; color: #e5e2e1; }
+        .border-subtle { border-color: #3c4a42; }
+        .bg-charcoal { background-color: #181818; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full h-14 z-50 bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<span class="text-lg font-black text-emerald-500 tracking-tighter">CORE_COMMAND</span>
+<div class="h-6 w-[1px] bg-zinc-800 mx-2"></div>
+<span class="font-['Space_Grotesk'] uppercase tracking-widest text-xs text-emerald-500">FORGE MINING OPERATIONS</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-zinc-800/50 rounded px-3 py-1 gap-2">
+<span class="material-symbols-outlined text-zinc-500 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs text-zinc-300 w-48 font-mono-data" placeholder="GLOBAL_SEARCH" type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-zinc-500 cursor-pointer hover:text-emerald-400 transition-colors">notifications</span>
+<span class="material-symbols-outlined text-zinc-500 cursor-pointer hover:text-emerald-400 transition-colors">sensors</span>
+<span class="material-symbols-outlined text-zinc-500 cursor-pointer hover:text-emerald-400 transition-colors">settings</span>
+<div class="w-8 h-8 rounded bg-zinc-800 border border-zinc-700 flex items-center justify-center overflow-hidden">
+<img alt="Operator Profile" data-alt="close-up profile of a mining operations supervisor in a dark tech-focused environment with subtle green lighting reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw-TtICWOTd6ZzWYeuoO4hX6DsYvykEIpIknNR9Hv7av5M89YFhoT9bfX6y3gR0PVtp0ZENitS7RmnBSDTqQSVQtr426xdjgAVHn8mDQfXyWdHyImian6vKNWqOMJTk1sHKyv48aa_0atXhLX2Mf1viIDeG4P8ac3hxpPR5sp8LY6VwchQRi4UveDqz-AXy4jJI32dsaZT2RAVgPymcuVhaia2dpA2PjCw3ARpnMdxleHCdGoqa17h2fxvlp_oJOiYAJzXoIMnQwE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-14 flex flex-col h-[calc(100vh-3.5rem)] w-64 border-r border-zinc-800 bg-[#121212] z-40">
+<div class="p-6">
+<h2 class="text-emerald-500 font-bold text-sm tracking-widest">OPERATIONS</h2>
+<p class="text-[10px] text-zinc-500 font-mono-data">NODE_STABLE_01</p>
+</div>
+<nav class="flex-1">
+<a class="flex items-center gap-3 px-6 py-4 w-full text-emerald-500 bg-emerald-500/5 border-l-2 border-emerald-500 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Space_Grotesk'] text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 w-full text-zinc-500 grayscale opacity-70 hover:text-emerald-400 hover:grayscale-0 hover:opacity-100 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Space_Grotesk'] text-sm font-medium">Telemetry</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 w-full text-zinc-500 grayscale opacity-70 hover:text-emerald-400 hover:grayscale-0 hover:opacity-100 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-['Space_Grotesk'] text-sm font-medium">Asset Fleet</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 w-full text-zinc-500 grayscale opacity-70 hover:text-emerald-400 hover:grayscale-0 hover:opacity-100 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-['Space_Grotesk'] text-sm font-medium">Security Ops</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-4 w-full text-zinc-500 grayscale opacity-70 hover:text-emerald-400 hover:grayscale-0 hover:opacity-100 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-['Space_Grotesk'] text-sm font-medium">System Logs</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-zinc-800/40 border border-zinc-700 p-3 rounded flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<div class="flex-1">
+<p class="text-[10px] text-zinc-400 font-bold uppercase tracking-tighter">System Status</p>
+<p class="text-[12px] text-emerald-400 font-mono-data">LINK_ACTIVE</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 pt-14 p-6 min-h-screen bg-[#121212]">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display text-headline-lg text-on-surface uppercase tracking-tight">Executive Dashboard</h1>
+<p class="text-zinc-500 font-mono-data text-xs mt-1">REAL-TIME TELEMETRY FEED // LATENCY: 24ms</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-emerald-500 text-on-primary px-4 py-2 font-label-caps rounded flex items-center gap-2 hover:bg-emerald-400 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                    EXPORT_REPORT
+                </button>
+<button class="bg-zinc-800 border border-zinc-700 text-on-surface px-4 py-2 font-label-caps rounded flex items-center gap-2 hover:bg-zinc-700 transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                    RECALIBRATE
+                </button>
+</div>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<!-- Production KPI -->
+<div class="bg-charcoal border border-zinc-800 p-5 rounded relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-zinc-500 uppercase">Total Production</span>
+<span class="material-symbols-outlined text-emerald-500/50">layers</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface">1.28</span>
+<span class="font-headline-md text-zinc-400">M Tons</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-emerald-400 font-mono-data text-xs">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+4.2% VS PREV_PERIOD</span>
+</div>
+</div>
+<!-- Safety KPI -->
+<div class="bg-charcoal border border-zinc-800 p-5 rounded relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-zinc-500 uppercase">Safety Incidents</span>
+<span class="material-symbols-outlined text-emerald-500/50">health_and_safety</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface">0</span>
+<span class="font-headline-md text-zinc-400">LTI</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-emerald-400 font-mono-data text-xs">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>NOMINAL OPERATIONS</span>
+</div>
+</div>
+<!-- Equipment KPI -->
+<div class="bg-charcoal border border-zinc-800 p-5 rounded relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-zinc-500 uppercase">Eq. Availability</span>
+<span class="material-symbols-outlined text-secondary/50">settings_suggest</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface">94.8</span>
+<span class="font-headline-md text-zinc-400">%</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-secondary font-mono-data text-xs">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>EXCAVATOR_09 MAINTENANCE REQUIRED</span>
+</div>
+</div>
+<!-- Spares KPI -->
+<div class="bg-charcoal border border-zinc-800 p-5 rounded relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-zinc-500 uppercase">Critical Spares</span>
+<span class="material-symbols-outlined text-emerald-500/50">inventory_2</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface">82</span>
+<span class="font-headline-md text-zinc-400">Items</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-emerald-400 font-mono-data text-xs">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>SUPPLY_CHAIN_STABLE</span>
+</div>
+</div>
+</div>
+<!-- Charts & Logs Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 30-Day Production Trend -->
+<div class="lg:col-span-2 bg-charcoal border border-zinc-800 rounded p-6">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-on-surface uppercase text-sm tracking-wide">30-Day Production Trend</h3>
+<p class="text-zinc-500 text-xs font-mono-data">METRIC: OUTPUT_TONNAGE_DAILY</p>
+</div>
+<div class="flex gap-4 text-xs font-label-caps">
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 bg-emerald-500"></div>
+<span class="text-zinc-400">ACTUAL</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-1 bg-zinc-700"></div>
+<span class="text-zinc-400">TARGET</span>
+</div>
+</div>
+</div>
+<!-- Mockup Graph Canvas -->
+<div class="h-64 flex items-end gap-1 w-full relative">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="w-full border-t border-zinc-500"></div>
+<div class="w-full border-t border-zinc-500"></div>
+<div class="w-full border-t border-zinc-500"></div>
+<div class="w-full border-t border-zinc-500"></div>
+</div>
+<!-- Simulated Bars -->
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[60%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[75%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[65%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[85%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[70%]"></div>
+<div class="flex-1 bg-emerald-500/60 hover:bg-emerald-500 transition-colors h-[90%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[55%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[68%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[72%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[88%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[92%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[78%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[65%]"></div>
+<div class="flex-1 bg-emerald-500/60 hover:bg-emerald-500 transition-colors h-[98%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[82%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[84%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[76%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[88%]"></div>
+<div class="flex-1 bg-zinc-800 hover:bg-emerald-500/40 transition-colors h-[91%]"></div>
+<div class="flex-1 bg-emerald-500/60 hover:bg-emerald-500 transition-colors h-[95%]"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] font-mono-data text-zinc-600">
+<span>T-30D</span>
+<span>T-15D</span>
+<span>PRESENT</span>
+</div>
+</div>
+<!-- Side Card: Active Alerts -->
+<div class="bg-charcoal border border-zinc-800 rounded p-6">
+<h3 class="font-headline-md text-on-surface uppercase text-sm tracking-wide mb-6">Asset Health Monitor</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 border-b border-zinc-800/50">
+<div class="p-2 bg-emerald-500/10 rounded">
+<span class="material-symbols-outlined text-emerald-500 text-lg">precision_manufacturing</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">LOADER_B_42</p>
+<p class="text-xs text-zinc-500 font-mono-data">HYDRAULIC_PRESSURE: NOMINAL</p>
+</div>
+<span class="text-xs font-mono-data text-emerald-500">ONLINE</span>
+</div>
+<div class="flex items-center gap-4 p-3 border-b border-zinc-800/50">
+<div class="p-2 bg-secondary/10 rounded">
+<span class="material-symbols-outlined text-secondary text-lg">construction</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">CRUSHER_MAIN</p>
+<p class="text-xs text-zinc-500 font-mono-data">BELT_WEAR: 84%</p>
+</div>
+<span class="text-xs font-mono-data text-secondary">WARN</span>
+</div>
+<div class="flex items-center gap-4 p-3 border-b border-zinc-800/50">
+<div class="p-2 bg-emerald-500/10 rounded">
+<span class="material-symbols-outlined text-emerald-500 text-lg">local_shipping</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">HAUL_TRUCK_12</p>
+<p class="text-xs text-zinc-500 font-mono-data">FUEL_LEVEL: 62%</p>
+</div>
+<span class="text-xs font-mono-data text-emerald-500">ONLINE</span>
+</div>
+<div class="flex items-center gap-4 p-3">
+<div class="p-2 bg-error/10 rounded">
+<span class="material-symbols-outlined text-error text-lg">emergency_home</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-on-surface">VENT_FAN_03</p>
+<p class="text-xs text-zinc-500 font-mono-data">SENSOR_FAULT: AXIS_Z</p>
+</div>
+<span class="text-xs font-mono-data text-error">FAIL</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-zinc-800 text-xs font-label-caps text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/50 transition-all">
+                    VIEW_ALL_ASSETS
+                </button>
+</div>
+</div>
+<!-- Supervisor Sync Log Table -->
+<div class="mt-6 bg-charcoal border border-zinc-800 rounded overflow-hidden">
+<div class="p-6 border-b border-zinc-800 flex justify-between items-center">
+<h3 class="font-headline-md text-on-surface uppercase text-sm tracking-wide">Supervisor Sync Log</h3>
+<span class="text-xs font-mono-data text-zinc-500">LAST_UPDATE: 14:02:44</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-zinc-900/50 text-zinc-500 font-label-caps text-[10px]">
+<th class="px-6 py-3 border-b border-zinc-800 uppercase">Supervisor</th>
+<th class="px-6 py-3 border-b border-zinc-800 uppercase">Sector/Node</th>
+<th class="px-6 py-3 border-b border-zinc-800 uppercase">Current Task</th>
+<th class="px-6 py-3 border-b border-zinc-800 uppercase">Operational Status</th>
+<th class="px-6 py-3 border-b border-zinc-800 uppercase text-right">Last Sync</th>
+</tr>
+</thead>
+<tbody class="text-sm font-mono-data">
+<tr class="border-b border-zinc-800/50 hover:bg-zinc-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-[10px] text-emerald-500 font-bold">RM</div>
+<span class="text-on-surface font-body-md">Marcus, R.</span>
+</td>
+<td class="px-6 py-4 text-zinc-400">PIT_NORTH_ALPHA</td>
+<td class="px-6 py-4 text-on-surface">OVERBURDEN_REMOVAL</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                                    ACTIVE
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-zinc-500">02m AGO</td>
+</tr>
+<tr class="border-b border-zinc-800/50 hover:bg-zinc-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center text-[10px] text-secondary font-bold">SJ</div>
+<span class="text-on-surface font-body-md">Jenkins, S.</span>
+</td>
+<td class="px-6 py-4 text-zinc-400">REFINERY_B</td>
+<td class="px-6 py-4 text-on-surface">LEACH_TANK_CALIBRATION</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-secondary/10 text-secondary text-[10px] font-bold">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+                                    MAINTENANCE
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-zinc-500">08m AGO</td>
+</tr>
+<tr class="border-b border-zinc-800/50 hover:bg-zinc-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-zinc-700/20 flex items-center justify-center text-[10px] text-zinc-400 font-bold">TK</div>
+<span class="text-on-surface font-body-md">Kovaks, T.</span>
+</td>
+<td class="px-6 py-4 text-zinc-400">HAULAGE_LOGISTICS</td>
+<td class="px-6 py-4 text-on-surface">FLEET_ROUTING_OPT</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-800 text-zinc-500 text-[10px] font-bold">
+<div class="w-1.5 h-1.5 rounded-full bg-zinc-600"></div>
+                                    STANDBY
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-zinc-500">14m AGO</td>
+</tr>
+<tr class="hover:bg-zinc-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-[10px] text-emerald-500 font-bold">LB</div>
+<span class="text-on-surface font-body-md">Bancroft, L.</span>
+</td>
+<td class="px-6 py-4 text-zinc-400">EXPLORATION_EXT</td>
+<td class="px-6 py-4 text-on-surface">CORE_SAMPLE_EXTRACTION</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                                    ACTIVE
+                                </span>
+</td>
+<td class="px-6 py-4 text-right text-zinc-500">01m AGO</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed as per rules for high-density dashboard focus, but could be added if intent aligned) -->
+</body></html>

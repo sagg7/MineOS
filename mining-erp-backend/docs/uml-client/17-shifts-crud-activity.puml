@@ -1,0 +1,32 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de turnos
+
+start
+
+partition "Supervisor / capturista" {
+  :Crear turno;
+  :Definir frente,\ncuadrilla y supervisor;
+}
+
+partition "Backend" {
+  :Persiste turno abierto;
+  :Relaciona usuario creador;
+}
+
+partition "Operacion" {
+  :Consultar listado y detalle;
+  if (Turno sigue abierto?) then (Si)
+    :Editar datos permitidos;
+    :Cerrar turno cuando aplique;
+  else (No)
+    :Consultar historico cerrado;
+  endif
+}
+
+partition "Sistema" {
+  :Muestra turno en dashboard,\nlistado, detalle y validacion;
+}
+
+stop
+@enduml

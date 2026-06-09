@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Laravel / PHP
+**/storage/phpstan/
+**/storage/framework/cache/
+**/storage/framework/sessions/
+**/storage/framework/views/
+**/storage/logs/
+**/bootstrap/cache/
+.env
+.env.*
+!.env.example
+
+# Mobile (React Native / Expo)
+.expo/
+dist/
+build/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp / lock files
+*.~lock.*

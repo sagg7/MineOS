@@ -1,0 +1,45 @@
+@startuml
+!include 00-style.puml
+title MineOS - Estados clave del dominio
+
+state "Turno" as Shift {
+  [*] --> Open
+  Open --> Closed : cierre de turno
+  Closed --> [*]
+}
+
+state "Pago operativo" as Payment {
+  [*] --> Draft
+  Draft --> Approved : aprobar
+  Approved --> [*]
+}
+
+state "Requisicion de almacen" as Warehouse {
+  [*] --> DraftReq
+  DraftReq --> ApprovedReq : aprobar
+  ApprovedReq --> DispatchedReq : despachar\nrequiere evidencia
+  DispatchedReq --> ReceivedReq : recibir\nrequiere evidencia
+  ReceivedReq --> [*]
+}
+
+state "Solicitud de compra" as Purchase {
+  [*] --> PendingPO
+  PendingPO --> ApprovedPO : aprobar
+  ApprovedPO --> OrderedPO : ordenar
+  OrderedPO --> ReceivedPO : recibir
+  PendingPO --> CancelledPO : cancelar
+  ApprovedPO --> CancelledPO : cancelar
+  OrderedPO --> CancelledPO : cancelar
+  ReceivedPO --> [*]
+  CancelledPO --> [*]
+}
+
+state "Hallazgo ambiental" as Finding {
+  [*] --> OpenFinding
+  OpenFinding --> InProgressFinding : atender
+  InProgressFinding --> ClosedFinding : cerrar\nrequiere evidencia y accion
+  ClosedFinding --> InProgressFinding : reabrir
+  ClosedFinding --> [*]
+}
+
+@enduml

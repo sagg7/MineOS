@@ -1,0 +1,28 @@
+@startuml
+!include 00-style.puml
+title MineOS - Auditoria, logs y trazabilidad
+
+start
+
+partition "Usuario o sistema" {
+  :Ejecuta accion operativa o administrativa;
+}
+
+partition "Backend" {
+  :Agrega request id,\nmetodo, path y contexto;
+  :Registra evento operativo estructurado;
+  :Escribe log de sistema;
+}
+
+partition "Observabilidad" {
+  :Expone Audit Trail;
+  :Expone System Log Board;
+}
+
+partition "Administrador / coordinacion" {
+  :Filtra por actor, modulo,\nevento o fecha;
+  :Investiga trazabilidad o error;
+}
+
+stop
+@enduml

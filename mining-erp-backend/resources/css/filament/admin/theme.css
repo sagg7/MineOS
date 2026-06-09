@@ -1,0 +1,1013 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../views/filament/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter Variable', ui-sans-serif, sans-serif;
+}
+
+:root {
+    color-scheme: light;
+    --mineos-canvas: #f3f7fb;
+    --mineos-canvas-2: #e9eef7;
+    --mineos-surface: rgba(255, 255, 255, 0.88);
+    --mineos-surface-strong: #ffffff;
+    --mineos-surface-soft: rgba(236, 242, 249, 0.92);
+    --mineos-sidebar: rgba(245, 248, 252, 0.9);
+    --mineos-topbar: rgba(255, 255, 255, 0.84);
+    --mineos-border: rgba(15, 23, 42, 0.09);
+    --mineos-border-strong: rgba(15, 23, 42, 0.16);
+    --mineos-text: #172033;
+    --mineos-text-muted: #52627c;
+    --mineos-text-faint: #7b8ca4;
+    --mineos-heading: #0f172a;
+    --mineos-accent: #d97706;
+    --mineos-info: #0284c7;
+    --mineos-success: #059669;
+    --mineos-danger: #e11d48;
+    --mineos-shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+    --mineos-glow-amber: rgba(217, 119, 6, 0.15);
+    --mineos-glow-sky: rgba(2, 132, 199, 0.12);
+    --mineos-chip-bg: rgba(255, 255, 255, 0.65);
+    --mineos-input-bg: rgba(255, 255, 255, 0.9);
+    --mineos-input-focus-bg: #ffffff;
+    --mineos-empty-bg: rgba(255, 255, 255, 0.72);
+    --mineos-table-head: rgba(248, 250, 252, 0.96);
+    --mineos-table-hover: rgba(217, 119, 6, 0.06);
+    --mineos-code-bg: rgba(241, 245, 249, 0.95);
+    --mineos-code-text: #1e293b;
+    --mineos-json-bg: rgba(248, 250, 252, 0.94);
+    --mineos-json-border: rgba(2, 132, 199, 0.15);
+    --mineos-json-text: #0f172a;
+    --mineos-metric-bg: rgba(255, 255, 255, 0.96);
+}
+
+:root.dark {
+    color-scheme: dark;
+    --mineos-canvas: #0b0f17;
+    --mineos-canvas-2: #111826;
+    --mineos-surface: rgba(16, 24, 38, 0.86);
+    --mineos-surface-strong: #182235;
+    --mineos-surface-soft: rgba(24, 34, 53, 0.7);
+    --mineos-sidebar: rgba(8, 12, 20, 0.82);
+    --mineos-topbar: rgba(9, 13, 21, 0.8);
+    --mineos-border: rgba(148, 163, 184, 0.18);
+    --mineos-border-strong: rgba(148, 163, 184, 0.3);
+    --mineos-text: #e6eef8;
+    --mineos-text-muted: #9db0ca;
+    --mineos-text-faint: #6f819a;
+    --mineos-heading: #ffffff;
+    --mineos-accent: #f59e0b;
+    --mineos-info: #38bdf8;
+    --mineos-success: #34d399;
+    --mineos-danger: #fb7185;
+    --mineos-shadow: 0 30px 80px rgba(3, 7, 18, 0.45);
+    --mineos-glow-amber: rgba(245, 158, 11, 0.14);
+    --mineos-glow-sky: rgba(56, 189, 248, 0.12);
+    --mineos-chip-bg: rgba(255, 255, 255, 0.03);
+    --mineos-input-bg: rgba(8, 12, 20, 0.72);
+    --mineos-input-focus-bg: rgba(11, 17, 28, 0.92);
+    --mineos-empty-bg: rgba(10, 15, 24, 0.5);
+    --mineos-table-head: rgba(18, 27, 43, 0.96);
+    --mineos-table-hover: rgba(245, 158, 11, 0.05);
+    --mineos-code-bg: rgba(8, 12, 20, 0.68);
+    --mineos-code-text: #d8e6fb;
+    --mineos-json-bg: rgba(6, 10, 17, 0.88);
+    --mineos-json-border: rgba(56, 189, 248, 0.14);
+    --mineos-json-text: #d5e7ff;
+    --mineos-metric-bg: rgba(12, 18, 30, 0.88);
+}
+
+@layer base {
+    .fi-body {
+        background:
+            radial-gradient(circle at top left, var(--mineos-glow-amber), transparent 26%),
+            radial-gradient(circle at top right, var(--mineos-glow-sky), transparent 22%),
+            linear-gradient(180deg, var(--mineos-canvas) 0%, var(--mineos-canvas-2) 100%);
+        color: var(--mineos-text);
+    }
+
+    .fi-sidebar,
+    .fi-topbar {
+        backdrop-filter: blur(18px);
+    }
+
+    .fi-sidebar {
+        background: var(--mineos-sidebar);
+        border-inline-end: 1px solid var(--mineos-border);
+    }
+
+    .fi-topbar {
+        background: var(--mineos-topbar);
+        border-bottom: 1px solid var(--mineos-border);
+    }
+
+    .fi-main {
+        max-width: none !important;
+    }
+
+    .fi-page {
+        color: var(--mineos-text);
+    }
+
+    .fi-header-heading {
+        font-family: var(--font-display);
+        letter-spacing: -0.04em;
+        color: var(--mineos-heading);
+    }
+
+    .fi-logo,
+    .fi-sidebar-item-label,
+    .fi-sidebar-group-label,
+    .fi-topbar-item-btn,
+    .fi-breadcrumbs li,
+    .fi-ta-text,
+    .fi-section-header-heading,
+    .fi-wi-stats-overview-stat-label,
+    .fi-wi-stats-overview-stat-value {
+        color: var(--mineos-text);
+    }
+
+    .fi-simple-main,
+    .fi-dropdown-panel,
+    .fi-modal-window {
+        background: var(--mineos-surface);
+        border-color: var(--mineos-border);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .fi-input,
+    .fi-select-input,
+    .fi-textarea {
+        background: var(--mineos-input-bg);
+        color: var(--mineos-text);
+        border-color: var(--mineos-border);
+    }
+}
+
+@layer components {
+    .mineos-page {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .mineos-hero {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.75rem 1.75rem 1.5rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.5rem;
+        background:
+            linear-gradient(135deg, rgba(245, 158, 11, 0.12), transparent 32%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+            var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--mineos-accent);
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .mineos-title {
+        margin-top: 0.55rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        line-height: 0.96;
+    }
+
+    .mineos-copy {
+        max-width: 50rem;
+        margin-top: 0.75rem;
+        color: var(--mineos-text-muted);
+        font-size: 0.96rem;
+        line-height: 1.65;
+    }
+
+    .mineos-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: end;
+    }
+
+    .mineos-meta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 2.9rem;
+        padding: 0.75rem 0.95rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 999px;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text-muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .mineos-meta-chip strong {
+        color: var(--mineos-heading);
+        font-weight: 700;
+    }
+
+    .mineos-meta-chip-danger {
+        border-color: rgba(251, 113, 133, 0.24);
+        background: rgba(251, 113, 133, 0.12);
+        color: var(--mineos-danger);
+    }
+
+    .mineos-surface {
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.35rem;
+        background: var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-section {
+        padding: 1.35rem;
+    }
+
+    .mineos-section + .mineos-section {
+        border-top: 1px solid var(--mineos-border);
+    }
+
+    .mineos-section-header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .mineos-section-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    .mineos-section-copy {
+        color: var(--mineos-text-muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+
+    .mineos-filter-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .mineos-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .mineos-field-span-2 {
+        grid-column: span 2;
+    }
+
+    .mineos-label {
+        color: var(--mineos-text-faint);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .mineos-input,
+    .mineos-select {
+        min-height: 3rem;
+        width: 100%;
+        border: 1px solid var(--mineos-border);
+        border-radius: 0.95rem;
+        background: var(--mineos-input-bg);
+        color: var(--mineos-text);
+        padding: 0.8rem 0.95rem;
+        transition:
+            border-color 180ms ease,
+            box-shadow 180ms ease,
+            background 180ms ease;
+    }
+
+    .mineos-input::placeholder {
+        color: var(--mineos-text-faint);
+    }
+
+    .mineos-input:focus,
+    .mineos-select:focus {
+        outline: none;
+        border-color: rgba(245, 158, 11, 0.45);
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+        background: var(--mineos-input-focus-bg);
+    }
+
+    .mineos-metrics {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .mineos-metric {
+        position: relative;
+        overflow: hidden;
+        min-height: 9.5rem;
+        padding: 1.25rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.2rem;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent),
+            var(--mineos-metric-bg);
+    }
+
+    .mineos-metric::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        border-radius: 999px;
+        background: var(--mineos-tone, var(--mineos-accent));
+    }
+
+    .mineos-metric-label {
+        color: var(--mineos-text-faint);
+        font-size: 0.73rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .mineos-metric-value {
+        margin-top: 1rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+    }
+
+    .mineos-metric-copy {
+        margin-top: 0.9rem;
+        color: var(--mineos-tone, var(--mineos-text-muted));
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    .mineos-metric-info {
+        --mineos-tone: var(--mineos-info);
+    }
+
+    .mineos-metric-success {
+        --mineos-tone: var(--mineos-success);
+    }
+
+    .mineos-metric-warning {
+        --mineos-tone: var(--mineos-accent);
+    }
+
+    .mineos-metric-danger {
+        --mineos-tone: var(--mineos-danger);
+    }
+
+    .mineos-grid-2 {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mineos-filter-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.35rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.35rem;
+        background: var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-filter-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+    }
+
+    .mineos-check-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-height: 3rem;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1rem;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text);
+        font-size: 0.9rem;
+    }
+
+    .mineos-check-card input {
+        accent-color: var(--mineos-accent);
+    }
+
+    .mineos-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.9rem;
+        padding: 0.7rem 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.95rem;
+        background: var(--mineos-accent);
+        color: white;
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        transition:
+            transform 160ms ease,
+            background 160ms ease,
+            border-color 160ms ease,
+            box-shadow 160ms ease;
+    }
+
+    .mineos-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px rgba(217, 119, 6, 0.18);
+    }
+
+    .mineos-btn-secondary {
+        background: transparent;
+        border-color: var(--mineos-border-strong);
+        color: var(--mineos-text);
+    }
+
+    .mineos-btn-success {
+        background: var(--mineos-success);
+    }
+
+    .mineos-btn-warning {
+        background: var(--mineos-accent);
+    }
+
+    .mineos-btn-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .mineos-stat-card {
+        padding: 1.25rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.2rem;
+        background: var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-stat-card strong,
+    .mineos-stat-card .mineos-stat-value {
+        color: var(--mineos-heading);
+    }
+
+    .mineos-stat-label {
+        color: var(--mineos-text-muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    .mineos-stat-value {
+        margin-top: 0.55rem;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+    }
+
+    .mineos-stat-card-accent {
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent),
+            var(--mineos-surface);
+    }
+
+    .mineos-section-kicker {
+        color: var(--mineos-text-faint);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .mineos-empty {
+        padding: 2.75rem 1.25rem;
+        border: 1px dashed var(--mineos-border-strong);
+        border-radius: 1.1rem;
+        background: var(--mineos-empty-bg);
+        color: var(--mineos-text-muted);
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    .mineos-table-wrap {
+        overflow-x: auto;
+    }
+
+    .mineos-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .mineos-table th,
+    .mineos-table td {
+        padding: 1rem 1rem;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .mineos-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        border-bottom: 1px solid var(--mineos-border);
+        background: var(--mineos-table-head);
+        color: var(--mineos-text-faint);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+
+    .mineos-table tbody tr td {
+        border-top: 1px solid rgba(148, 163, 184, 0.08);
+        color: var(--mineos-text);
+    }
+
+    .mineos-table tbody tr:hover td {
+        background: var(--mineos-table-hover);
+    }
+
+    .mineos-row-title {
+        font-weight: 700;
+        color: var(--mineos-heading);
+    }
+
+    .mineos-row-meta {
+        margin-top: 0.35rem;
+        color: var(--mineos-text-faint);
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    .mineos-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 1.9rem;
+        padding: 0.35rem 0.65rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 999px;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text);
+        font-size: 0.71rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .mineos-badge-success {
+        border-color: rgba(52, 211, 153, 0.25);
+        background: rgba(52, 211, 153, 0.12);
+        color: #8ef0c7;
+    }
+
+    .mineos-badge-warning {
+        border-color: rgba(245, 158, 11, 0.25);
+        background: rgba(245, 158, 11, 0.12);
+        color: #ffd17b;
+    }
+
+    .mineos-badge-danger {
+        border-color: rgba(251, 113, 133, 0.25);
+        background: rgba(251, 113, 133, 0.12);
+        color: #ffb4c1;
+    }
+
+    .mineos-badge-info {
+        border-color: rgba(56, 189, 248, 0.24);
+        background: rgba(56, 189, 248, 0.12);
+        color: #9adfff;
+    }
+
+    .mineos-inline-code {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.45rem;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 0.45rem;
+        background: var(--mineos-code-bg);
+        color: var(--mineos-code-text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+    }
+
+    .mineos-json {
+        margin-top: 0.75rem;
+        padding: 0.95rem 1rem;
+        border: 1px solid var(--mineos-json-border);
+        border-radius: 1rem;
+        background: var(--mineos-json-bg);
+        color: var(--mineos-json-text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .mineos-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .mineos-module-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mineos-module-card {
+        padding: 1rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1rem;
+        background: var(--mineos-surface-soft);
+    }
+
+    .mineos-module-card h4 {
+        color: var(--mineos-info);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .mineos-permission-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        margin-top: 0.9rem;
+    }
+
+    .mineos-permission-item {
+        padding-top: 0.7rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .mineos-permission-item:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .mineos-permission-item strong {
+        display: block;
+        color: var(--mineos-heading);
+        font-size: 0.95rem;
+    }
+
+    .mineos-permission-item span {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--mineos-text-faint);
+        font-size: 0.78rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        overflow-wrap: anywhere;
+    }
+
+    .mineos-page-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .mineos-hero-title {
+        margin-top: 0.55rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        line-height: 0.98;
+        color: var(--mineos-heading);
+    }
+
+    .mineos-hero-copy {
+        max-width: 48rem;
+        margin-top: 0.7rem;
+        color: var(--mineos-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    .mineos-panel-card {
+        padding: 1.35rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.35rem;
+        background: var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-panel-card h2 {
+        margin-bottom: 0.95rem;
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--mineos-heading);
+    }
+
+    .mineos-metric-grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .mineos-metric-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.2rem;
+        background: var(--mineos-metric-bg);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-metric-card span {
+        color: var(--mineos-text-faint);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .mineos-metric-card strong {
+        color: var(--mineos-heading);
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+
+    .mineos-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+
+    .mineos-list li {
+        list-style: none;
+    }
+
+    .mineos-row-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1rem;
+        background: var(--mineos-surface-soft);
+        color: var(--mineos-text);
+        transition:
+            transform 160ms ease,
+            border-color 160ms ease,
+            background 160ms ease;
+    }
+
+    .mineos-row-link:hover {
+        transform: translateY(-1px);
+        border-color: var(--mineos-border-strong);
+        background: var(--mineos-table-hover);
+    }
+
+    .mineos-notification-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        padding: 1.2rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.1rem;
+        background: var(--mineos-surface-soft);
+    }
+
+    .mineos-notification-card h2 {
+        margin: 0;
+        color: var(--mineos-heading);
+        font-size: 1.02rem;
+        font-weight: 700;
+    }
+
+    .mineos-notification-card p {
+        color: var(--mineos-text-muted);
+        line-height: 1.6;
+    }
+
+    .mineos-notification-meta,
+    .mineos-notification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .mineos-notification-meta {
+        color: var(--mineos-text-faint);
+        font-size: 0.8rem;
+    }
+
+    .mineos-link-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.4rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid var(--mineos-border-strong);
+        border-radius: 0.85rem;
+        background: transparent;
+        color: var(--mineos-text);
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    .mineos-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .mineos-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .mineos-pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
+    .mineos-filter-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.4rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 999px;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text);
+        font-size: 0.8rem;
+        font-weight: 700;
+        transition:
+            border-color 160ms ease,
+            background 160ms ease,
+            transform 160ms ease;
+    }
+
+    .mineos-filter-pill:hover {
+        transform: translateY(-1px);
+        border-color: var(--mineos-border-strong);
+    }
+
+    .mineos-filter-pill.is-active {
+        border-color: rgba(245, 158, 11, 0.3);
+        background: rgba(245, 158, 11, 0.14);
+        color: var(--mineos-accent);
+    }
+
+    .mineos-alert-banner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        align-items: center;
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 1.1rem;
+        background: var(--mineos-surface);
+        box-shadow: var(--mineos-shadow);
+    }
+
+    .mineos-alert-banner strong {
+        color: var(--mineos-heading);
+        font-weight: 700;
+    }
+
+    .mineos-alert-banner span {
+        color: var(--mineos-text-muted);
+        line-height: 1.5;
+    }
+
+    .mineos-alert-banner-danger {
+        border-color: rgba(251, 113, 133, 0.24);
+        background: linear-gradient(180deg, rgba(251, 113, 133, 0.08), transparent), var(--mineos-surface);
+    }
+
+    .mineos-sound-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 2.4rem;
+        padding: 0.5rem 0.85rem;
+        border: 1px solid var(--mineos-border);
+        border-radius: 999px;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text);
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .mineos-sound-toggle input {
+        accent-color: var(--mineos-danger);
+    }
+
+    .mineos-muted {
+        color: var(--mineos-text-faint);
+        font-size: 0.82rem;
+    }
+
+    .mineos-empty-state {
+        padding: 2rem 1rem;
+        border: 1px dashed var(--mineos-border-strong);
+        border-radius: 1rem;
+        background: var(--mineos-empty-bg);
+        color: var(--mineos-text-muted);
+        text-align: center;
+    }
+}
+
+@media (max-width: 1100px) {
+    .mineos-filter-grid,
+    .mineos-metrics,
+    .mineos-grid-2,
+    .mineos-module-grid,
+    .mineos-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mineos-field-span-2 {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 720px) {
+    .mineos-hero,
+    .mineos-section {
+        padding: 1.1rem;
+    }
+
+    .mineos-hero {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .mineos-meta {
+        justify-content: start;
+    }
+
+    .mineos-filter-grid,
+    .mineos-metrics,
+    .mineos-grid-2,
+    .mineos-module-grid,
+    .mineos-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mineos-field-span-2 {
+        grid-column: auto;
+    }
+
+    .mineos-table th,
+    .mineos-table td {
+        padding: 0.85rem 0.8rem;
+    }
+}

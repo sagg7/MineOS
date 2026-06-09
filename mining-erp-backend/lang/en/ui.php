@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'locale' => [
+        'es' => 'ES',
+        'en' => 'EN',
+        'switch_to_es' => 'Cambiar a español',
+        'switch_to_en' => 'Switch to English',
+    ],
+    'layout' => [
+        'brand_mark' => 'Core Command',
+        'brand_copy' => 'Forge mining operations / Laravel backend surface',
+        'global_search' => 'Global search',
+        'global_search_input' => 'Global search input',
+        'search_placeholder' => 'auth, shifts, productions...',
+        'sign_out' => 'Sign out',
+        'sign_in' => 'Sign in',
+        'toggle_theme' => 'Toggle color theme',
+        'dark_mode' => 'Dark mode',
+        'light_mode' => 'Light mode',
+        'operations' => 'Operations',
+        'system_status' => 'System status',
+        'stable' => 'stable',
+    ],
+    'nav' => [
+        'overview' => 'Overview',
+        'shift_capture' => 'Shift capture',
+        'validation' => 'Validation',
+        'conflicts' => 'Conflicts',
+        'audit' => 'Audit',
+        'catalogs' => 'Catalogs',
+        'reporting' => 'Reporting',
+        'security' => 'Security',
+        'system_logs' => 'System logs',
+    ],
+    'auth' => [
+        'web_login' => 'Web access',
+        'web_login_title' => 'Sign in to review validations',
+        'web_login_subtitle' => 'This web console uses Laravel session auth to enable manual reconciliation review without depending on external API calls.',
+        'session_login' => 'Session login',
+        'session_login_subtitle' => 'Use seeded credentials or an active user with review permissions',
+        'email' => 'Email',
+        'password' => 'Password',
+        'sign_in' => 'Sign in',
+        'invalid_credentials' => 'Invalid credentials.',
+        'inactive_user' => 'The user is inactive.',
+    ],
+];

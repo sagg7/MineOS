@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#005236",
+                    "tertiary": "#5d5e64",
+                    "on-surface": "#1a1c1e",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1a1c1e",
+                    "secondary": "#5d5e61",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "tertiary-container": "#e2e2e8",
+                    "surface-container-high": "#e2e8f5",
+                    "outline": "#72777f",
+                    "inverse-surface": "#2e3133",
+                    "surface": "#fdfcff",
+                    "surface-bright": "#fdfcff",
+                    "surface-container": "#edf1f9",
+                    "on-error-container": "#410002",
+                    "on-primary-container": "#002114",
+                    "secondary-fixed-dim": "#c3c7cf",
+                    "surface-tint": "#006c49",
+                    "secondary-fixed": "#dfe3eb",
+                    "surface-container-highest": "#e1e2e5",
+                    "on-error": "#ffffff",
+                    "primary-container": "#9ef4ca",
+                    "secondary-container": "#dee3eb",
+                    "outline-variant": "#c2c7cf",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#006c4a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f0f0f3",
+                    "surface-container-low": "#f1f4f9",
+                    "on-tertiary-fixed": "#191c20",
+                    "surface-dim": "#d9dbde",
+                    "on-secondary-container": "#1a1c1e",
+                    "inverse-primary": "#82d7b0",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary-fixed-variant": "#45474c",
+                    "on-surface-variant": "#42474e",
+                    "on-primary-fixed": "#002114",
+                    "tertiary-fixed": "#e2e2e8",
+                    "background": "#fdfcff",
+                    "primary-fixed-dim": "#82d7b0",
+                    "primary-fixed": "#9ef4ca",
+                    "on-tertiary-container": "#191c20",
+                    "on-secondary-fixed-variant": "#45474e",
+                    "tertiary-fixed-dim": "#c5c6cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.375rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "4px",
+                    "stack-md": "12px",
+                    "container-margin": "24px",
+                    "base": "8px",
+                    "stack-lg": "24px",
+                    "gutter": "20px",
+                    "panel-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "display-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- SideNavBar Component (Forge Industrial Light Theme) -->
+<aside class="fixed left-0 h-screen w-64 border-r border-outline-variant bg-white flex flex-col z-50">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="text-primary font-black font-label-md text-sm leading-tight uppercase tracking-tight">Forge Management</h1>
+<p class="text-on-surface-variant font-label-sm text-[10px] uppercase tracking-widest">Operational Control</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="analytics">analytics</span>
+                Operations
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="fact_check">fact_check</span>
+                Validation
+            </a>
+<!-- Active State: Warehouse -->
+<a class="bg-primary/10 text-primary flex items-center px-4 py-3 rounded-lg font-inter text-[13px] font-semibold tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                Warehouse
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="payments">payments</span>
+                Payroll
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="engineering">engineering</span>
+                Safety
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="manage_search">manage_search</span>
+                Source Detail
+            </a>
+</nav>
+<div class="p-4 border-t border-outline-variant mt-auto">
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="help_outline">help_outline</span>
+                Support
+            </a>
+<a class="text-on-surface-variant hover:text-primary flex items-center px-4 py-3 hover:bg-surface-container transition-all duration-150 rounded-lg font-inter text-[13px] font-medium tracking-wide uppercase" href="#">
+<span class="material-symbols-outlined mr-3 text-lg" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col ml-64 overflow-x-hidden">
+<!-- TopAppBar Component (Forge Industrial Light Theme) -->
+<header class="flex justify-between items-center h-16 px-8 w-full sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-outline-variant font-inter text-sm antialiased">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black tracking-tight text-on-surface uppercase">Forge Platform</span>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-2 w-72 focus:ring-2 focus:ring-primary/20 text-label-md transition-all placeholder:text-on-surface-variant/60" placeholder="Search global inventory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<button class="p-2.5 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full relative">
+<span class="material-symbols-outlined text-[22px]" data-icon="sync">sync</span>
+</button>
+<button class="p-2.5 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full relative">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2.5 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</button>
+</div>
+<button class="bg-primary text-white px-5 py-2 rounded-lg font-bold hover:shadow-lg hover:shadow-primary/20 active:scale-95 transition-all text-sm tracking-wide">
+                    NEW REPORT
+                </button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant">
+<img alt="User profile" class="w-9 h-9 rounded-full border-2 border-primary/20 object-cover" data-alt="professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd_kMAWzVJMLaa1DkPbi9fb5uNz9f6wGyoYAyJxcL4BjtPiA9Bo5AtHww2_yUkTV_WekV2uluk7OnjdNa49PE0zM2gW5ixZ79wWuQzcJEq2hVJa037EngAH_j2TF8qgAna-XGsiBvYp4vuXOgh12rUi-Civ0Zei-VCt_6oMsdGyW7P-7tz7xHfYBVqBnansgmPC90-5hnyFyMs51M6I-EfOMc2WoDrNlpIdRtaI1H6QH-9BZosBt8B_pbh9hLQiX_DGTQ95NhIv70"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="p-8 flex-1 space-y-8 max-w-[1600px]">
+<!-- Hero Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<nav class="flex items-center gap-2 mb-2 text-primary font-label-sm uppercase tracking-widest">
+<span>Main</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>Warehouse</span>
+</nav>
+<h2 class="text-display-lg font-display-lg text-on-surface">Warehouse &amp; Purchasing Overview</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Live operational status across all global storage sectors and logistics pipelines.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-3 px-4 py-2 bg-white border border-outline-variant rounded-lg shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(0,108,74,0.5)]"></div>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant tracking-wider">System Sync: Live</span>
+</div>
+</div>
+</div>
+<!-- Inventory Health Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant tracking-widest">Total SKU Count</span>
+<div class="text-[36px] font-black mt-1 text-on-surface">12,842</div>
+</div>
+<div class="p-3 bg-primary/5 rounded-xl group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="inventory">inventory</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-sm bg-primary/5 px-3 py-1.5 rounded-lg w-fit">
+<span class="material-symbols-outlined text-lg" data-icon="trending_up">trending_up</span>
+<span>+4.2% vs last month</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant tracking-widest">Out of Stock</span>
+<div class="text-[36px] font-black mt-1 text-error">42</div>
+</div>
+<div class="p-3 bg-error/5 rounded-xl group-hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-error text-2xl" data-icon="block">block</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[84%] rounded-full shadow-[0_0_10px_rgba(186,26,26,0.3)]"></div>
+</div>
+<div class="flex justify-between text-label-sm font-bold text-on-surface-variant uppercase">
+<span>Status: CRITICAL</span>
+<span>Limit: 50</span>
+</div>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant tracking-widest">Avg Lead Time</span>
+<div class="text-[36px] font-black mt-1 text-on-surface">14.2<span class="text-lg font-medium ml-1">days</span></div>
+</div>
+<div class="p-3 bg-secondary/5 rounded-xl group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="schedule">schedule</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-amber-700 font-bold text-sm bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg w-fit">
+<span class="material-symbols-outlined text-lg" data-icon="warning">warning</span>
+<span>3 Vendors Delayed</span>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-6 rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant tracking-widest">Fulfillment Rate</span>
+<div class="text-[36px] font-black mt-1 text-on-surface">98.4%</div>
+</div>
+<div class="p-3 bg-primary/5 rounded-xl group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="verified">verified</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-sm bg-primary/5 px-3 py-1.5 rounded-lg w-fit">
+<span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span>
+<span>Above Target</span>
+</div>
+</div>
+</div>
+<!-- Lower Section Grid (High Density) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Procurement Pipeline (2/3 width) -->
+<div class="lg:col-span-2 bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm">
+<div class="px-6 py-5 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="local_shipping">local_shipping</span>
+</div>
+<h3 class="font-headline text-lg text-on-surface font-black uppercase tracking-tight">Active Procurement Pipeline</h3>
+</div>
+<button class="text-primary font-bold text-sm hover:bg-primary/5 px-4 py-2 rounded-lg transition-colors border border-primary/20 uppercase tracking-wide">View All Orders</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container text-on-surface-variant">
+<tr>
+<th class="px-6 py-4 font-bold text-[12px] uppercase tracking-widest border-b border-outline-variant">PO Number</th>
+<th class="px-6 py-4 font-bold text-[12px] uppercase tracking-widest border-b border-outline-variant">Asset/Part Description</th>
+<th class="px-6 py-4 font-bold text-[12px] uppercase tracking-widest border-b border-outline-variant">Vendor</th>
+<th class="px-6 py-4 font-bold text-[12px] uppercase tracking-widest border-b border-outline-variant">Status</th>
+<th class="px-6 py-4 font-bold text-[12px] uppercase tracking-widest border-b border-outline-variant text-right">ETA</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4 font-bold text-primary group-hover:underline">#PO-88219</td>
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Tire 40.00R57 (Haul Truck)</div>
+<div class="text-[11px] text-on-surface-variant font-medium">CAT 797F Series Compatible</div>
+</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">Bridgestone Mining</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> In Transit
+                                        </span>
+</td>
+<td class="px-6 py-4 font-bold text-on-surface text-right">Oct 12</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4 font-bold text-primary group-hover:underline">#PO-88301</td>
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Hydraulic Pump K3V112</div>
+<div class="text-[11px] text-on-surface-variant font-medium">Main System - Exc. Fleet</div>
+</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">Komatsu Parts Ltd</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span> Processing
+                                        </span>
+</td>
+<td class="px-6 py-4 font-bold text-on-surface text-right">Oct 18</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4 font-bold text-primary group-hover:underline">#PO-88412</td>
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Cylinder Head Gasket Kit</div>
+<div class="text-[11px] text-on-surface-variant font-medium">Engine Overhaul V16</div>
+</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">CAT Global Logistics</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-error text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Delayed
+                                        </span>
+</td>
+<td class="px-6 py-4 font-bold text-error text-right">Oct 05 <span class="block text-[10px] font-medium uppercase">Overdue</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="px-6 py-4 font-bold text-primary group-hover:underline">#PO-88455</td>
+<td class="px-6 py-4">
+<div class="font-bold text-on-surface">Bearing Set (Primary Crusher)</div>
+<div class="text-[11px] text-on-surface-variant font-medium">High Load Industrial Grade</div>
+</td>
+<td class="px-6 py-4 font-medium text-on-surface-variant">SKF Bearings Industrial</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> In Transit
+                                        </span>
+</td>
+<td class="px-6 py-4 font-bold text-on-surface text-right">Oct 15</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-outline-variant bg-white flex items-center justify-between">
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Displaying 4 / 28 Shipments</span>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-lg">chevron_left</span></button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-lg">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Critical Spares List (1/3 width) -->
+<div class="bg-white border border-outline-variant rounded-xl flex flex-col h-full shadow-sm">
+<div class="px-6 py-5 border-b border-outline-variant bg-surface-container-low flex items-center gap-3">
+<div class="p-2 bg-error-container rounded-lg">
+<span class="material-symbols-outlined text-error text-xl" data-icon="warning_amber" style="font-variation-settings: 'FILL' 1;">warning_amber</span>
+</div>
+<h3 class="font-headline text-lg text-on-surface font-black uppercase tracking-tight">Critical Spares</h3>
+</div>
+<div class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[480px] custom-scrollbar bg-surface-container-lowest">
+<!-- Spare Card 1 -->
+<div class="p-4 border-2 border-outline-variant rounded-xl flex flex-col gap-3 hover:border-error/40 hover:bg-error-container/5 transition-all group">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-black text-on-surface text-md block leading-tight">Air Filter AF25550</span>
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Cat Shovel 6060</span>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-error text-white text-[10px] font-black uppercase tracking-widest">Low Stock</span>
+</div>
+<div class="space-y-1.5 mt-2">
+<div class="flex justify-between items-center text-[12px] font-bold">
+<span class="text-on-surface-variant">Available: <span class="text-on-surface">2 Units</span></span>
+<span class="text-on-surface-variant">Target: <span class="text-on-surface">10</span></span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[20%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Spare Card 2 -->
+<div class="p-4 border border-outline-variant rounded-xl flex flex-col gap-3 hover:border-amber-500/40 hover:bg-amber-50/50 transition-all">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-black text-on-surface text-md block leading-tight">Excavator Bucket Teeth</span>
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">Fleet Maintenance</span>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-[10px] font-black uppercase tracking-widest border border-amber-200">Watchlist</span>
+</div>
+<div class="space-y-1.5 mt-2">
+<div class="flex justify-between items-center text-[12px] font-bold">
+<span class="text-on-surface-variant">Available: <span class="text-on-surface">15 Units</span></span>
+<span class="text-on-surface-variant">Target: <span class="text-on-surface">20</span></span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[75%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Spare Card 3 -->
+<div class="p-4 border-2 border-error/20 bg-error-container/10 rounded-xl flex flex-col gap-3 transition-all">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-black text-on-surface text-md block leading-tight">Coolant Pump Gasket</span>
+<span class="text-label-sm font-bold text-on-surface-variant uppercase tracking-wider">GenSet #4 Emergency</span>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-error-container text-error text-[10px] font-black uppercase tracking-widest border border-error/20">Empty</span>
+</div>
+<div class="space-y-1.5 mt-2">
+<div class="flex justify-between items-center text-[12px] font-bold">
+<span class="text-on-surface-variant">Available: <span class="text-error font-black">0 Units</span></span>
+<span class="text-on-surface-variant">Target: <span class="text-on-surface">5</span></span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full">
+<div class="bg-error h-full w-0 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-5 bg-white border-t border-outline-variant">
+<button class="w-full py-3 bg-on-surface text-white rounded-xl font-bold uppercase tracking-widest hover:bg-black active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-on-surface/10">
+<span class="material-symbols-outlined text-lg" data-icon="add_shopping_cart">add_shopping_cart</span>
+                            Generate Bulk Order
+                        </button>
+</div>
+</div>
+</div>
+<!-- Warehouse Layout Status Map -->
+<div class="bg-white border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+<div>
+<h3 class="font-headline text-lg text-on-surface font-black uppercase tracking-tight">Active Sector Utilization</h3>
+<p class="text-on-surface-variant text-sm mt-0.5">Real-time volumetric storage analysis</p>
+</div>
+<div class="flex flex-wrap gap-5 bg-surface-container-low px-5 py-3 rounded-xl border border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded bg-primary shadow-sm shadow-primary/20"></span>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant">Optimal (0-70%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded bg-amber-500 shadow-sm shadow-amber-500/20"></span>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant">Warning (70-90%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3.5 h-3.5 rounded bg-error shadow-sm shadow-error/20"></span>
+<span class="text-label-sm font-bold uppercase text-on-surface-variant">Critical (90%+)</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+<div class="group h-32 bg-primary/5 border-2 border-primary/20 rounded-xl flex items-center justify-center flex-col hover:border-primary/60 transition-all cursor-pointer">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Zone A</span>
+<span class="text-2xl font-black text-on-surface">42%</span>
+<div class="w-12 h-1 bg-primary/20 rounded-full mt-2 group-hover:w-16 transition-all"></div>
+</div>
+<div class="group h-32 bg-primary/5 border-2 border-primary/20 rounded-xl flex items-center justify-center flex-col hover:border-primary/60 transition-all cursor-pointer">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Zone B</span>
+<span class="text-2xl font-black text-on-surface">58%</span>
+<div class="w-12 h-1 bg-primary/20 rounded-full mt-2 group-hover:w-16 transition-all"></div>
+</div>
+<div class="group h-32 bg-amber-50 border-2 border-amber-500/30 rounded-xl flex items-center justify-center flex-col hover:border-amber-500 transition-all cursor-pointer">
+<span class="text-[10px] font-black text-amber-700 uppercase tracking-[0.2em] mb-1">Zone C</span>
+<span class="text-2xl font-black text-amber-700">88%</span>
+<div class="w-12 h-1 bg-amber-500/20 rounded-full mt-2 group-hover:w-16 transition-all"></div>
+</div>
+<div class="group h-32 bg-primary/5 border-2 border-primary/20 rounded-xl flex items-center justify-center flex-col hover:border-primary/60 transition-all cursor-pointer">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-1">Zone D</span>
+<span class="text-2xl font-black text-on-surface">61%</span>
+<div class="w-12 h-1 bg-primary/20 rounded-full mt-2 group-hover:w-16 transition-all"></div>
+</div>
+<div class="group h-32 bg-error-container/10 border-2 border-error/30 rounded-xl flex items-center justify-center flex-col hover:border-error transition-all cursor-pointer">
+<span class="text-[10px] font-black text-error uppercase tracking-[0.2em] mb-1">Zone E</span>
+<span class="text-2xl font-black text-error">97%</span>
+<div class="w-12 h-1 bg-error/20 rounded-full mt-2 group-hover:w-16 transition-all"></div>
+</div>
+<div class="h-32 bg-surface-container border-2 border-outline-variant/30 rounded-xl flex items-center justify-center flex-col opacity-60 grayscale">
+<span class="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Zone F</span>
+<span class="text-2xl font-black text-on-surface-variant">MT</span>
+<span class="text-[9px] font-bold uppercase mt-1">Maintenance</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

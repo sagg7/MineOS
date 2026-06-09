@@ -1,0 +1,34 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de hallazgos ambientales
+
+start
+
+partition "Seguridad / medio ambiente" {
+  :Crear hallazgo;
+  :Definir tipo, severidad,\nfecha y descripcion;
+}
+
+partition "Backend" {
+  :Persiste hallazgo;
+  if (Es critico?) then (Si)
+    :Genera alerta;
+  endif
+}
+
+partition "Responsable de cumplimiento" {
+  :Consultar hallazgo;
+  :Editar accion correctiva\ny evidencia;
+  if (Listo para cerrar?) then (Si)
+    :Cerrar;
+  else (No)
+    :Mantener abierto o en progreso;
+  endif
+}
+
+partition "Sistema" {
+  :Actualiza action center,\nnotificaciones y reporte de cumplimiento;
+}
+
+stop
+@enduml

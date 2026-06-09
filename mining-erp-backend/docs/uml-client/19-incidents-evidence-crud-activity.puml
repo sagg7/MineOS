@@ -1,0 +1,29 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de incidencias y evidencias
+
+start
+
+partition "Capturista / supervisor" {
+  :Selecciona turno abierto;
+  :Registra incidencia con categoria\ny descripcion;
+  :Adjunta evidencia general o ligada\na una incidencia;
+}
+
+partition "Backend" {
+  :Valida turno abierto;
+  :Valida que la evidencia se vincule\nal mismo turno;
+  :Guarda incidencia y evidencia;
+}
+
+partition "Sistema" {
+  :Muestra detalle de incidencia;
+  :Permite descarga y re-vinculacion;
+}
+
+partition "Revisor" {
+  :Consulta soporte para validacion,\nauditoria y conflictos;
+}
+
+stop
+@enduml

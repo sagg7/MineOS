@@ -1,0 +1,97 @@
+@startuml
+!include 00-style.puml
+title MineOS - Contexto General de Casos de Uso
+
+left to right direction
+
+actor "Supervisor de turno" as Supervisor
+actor "Capturista de campo" as Capturista
+actor "Validador / coordinacion" as Validador
+actor "Topografia" as Topografia
+actor "Nomina / operaciones adm." as Nomina
+actor "Almacenista" as Almacen
+actor "Compras" as Compras
+actor "Seguridad / medio ambiente" as Seguridad
+actor "Gerencia" as Gerencia
+actor "Administrador" as Admin
+
+rectangle "MineOS" {
+  usecase "Autenticarse y\naplicar preferencias" as UCAuth
+  usecase "Administrar catalogos" as UCCatalogs
+  usecase "Crear y cerrar turnos" as UCShifts
+  usecase "Capturar incidencias" as UCIncidents
+  usecase "Capturar evidencias" as UCEvidence
+  usecase "Capturar produccion" as UCProduction
+  usecase "Validar turnos" as UCValidation
+  usecase "Resolver conflictos" as UCConflicts
+  usecase "Conciliar topografia" as UCTopography
+  usecase "Calcular pre-nomina" as UCPayroll
+  usecase "Registrar equipo y consumos" as UCAssets
+  usecase "Gestionar requisiciones de almacen" as UCWarehouse
+  usecase "Gestionar solicitudes de compra" as UCPurchases
+  usecase "Gestionar hallazgos ambientales" as UCEnvironment
+  usecase "Consultar reporting" as UCReporting
+  usecase "Consultar action center\ny notificaciones" as UCActionCenter
+  usecase "Administrar usuarios,\nroles y permisos" as UCIAM
+  usecase "Revisar auditoria y logs" as UCAudit
+}
+
+Supervisor --> UCAuth
+Supervisor --> UCShifts
+Supervisor --> UCIncidents
+Supervisor --> UCEvidence
+Supervisor --> UCProduction
+Supervisor --> UCConflicts
+
+Capturista --> UCAuth
+Capturista --> UCShifts
+Capturista --> UCIncidents
+Capturista --> UCEvidence
+Capturista --> UCProduction
+
+Validador --> UCValidation
+Validador --> UCConflicts
+Validador --> UCReporting
+
+Topografia --> UCTopography
+
+Nomina --> UCPayroll
+Nomina --> UCReporting
+
+Almacen --> UCWarehouse
+Almacen --> UCActionCenter
+
+Compras --> UCPurchases
+Compras --> UCActionCenter
+
+Seguridad --> UCEnvironment
+Seguridad --> UCActionCenter
+Seguridad --> UCReporting
+
+Gerencia --> UCReporting
+Gerencia --> UCActionCenter
+Gerencia --> UCAudit
+
+Admin --> UCCatalogs
+Admin --> UCIAM
+Admin --> UCAudit
+Admin --> UCAuth
+
+UCShifts ..> UCIncidents : <<include>>
+UCShifts ..> UCEvidence : <<include>>
+UCShifts ..> UCProduction : <<include>>
+UCShifts ..> UCValidation : <<extend>>
+UCWarehouse ..> UCPurchases : <<feeds>>
+UCProduction ..> UCTopography : <<feeds>>
+UCProduction ..> UCPayroll : <<feeds>>
+UCEnvironment ..> UCActionCenter : <<alerts>>
+UCPurchases ..> UCActionCenter : <<alerts>>
+UCWarehouse ..> UCActionCenter : <<alerts>>
+
+legend right
+  Casos de uso base:
+  - Operacion diaria
+  - Flujos administrativos
+  - Gobierno y observabilidad
+endlegend
+@enduml

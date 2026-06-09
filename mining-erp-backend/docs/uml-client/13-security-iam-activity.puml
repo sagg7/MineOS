@@ -1,0 +1,29 @@
+@startuml
+!include 00-style.puml
+title MineOS - Seguridad, roles y permisos
+
+start
+
+partition "Administrador" {
+  :Crea o edita usuario;
+  :Asigna roles;
+  :Configura matriz CRUD y permisos adicionales;
+}
+
+partition "Backend" {
+  :Guarda usuarios, roles y permisos;
+  :Relaciona permisos a roles;
+}
+
+partition "Sistema" {
+  :Evalua permisos por usuario;
+  :Permite o bloquea acceso a paginas,\nCRUDs y acciones sensibles;
+}
+
+partition "Usuario final" {
+  :Ve solo modulos autorizados;
+  :Opera funciones segun permiso efectivo;
+}
+
+stop
+@enduml

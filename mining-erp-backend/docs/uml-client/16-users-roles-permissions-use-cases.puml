@@ -1,0 +1,34 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de usuarios, roles y permisos
+
+left to right direction
+
+actor "Administrador" as Admin
+actor "Usuario final" as EndUser
+
+rectangle "Gobierno IAM" {
+  usecase "Crear / editar usuarios" as UCUsers
+  usecase "Activar o desactivar acceso" as UCAccess
+  usecase "Crear / editar roles" as UCRoles
+  usecase "Asignar matriz CRUD por modulo" as UCRoleMatrix
+  usecase "Crear / editar permisos adicionales" as UCPermissions
+  usecase "Asignar roles a usuarios" as UCAssignRoles
+  usecase "Aplicar acceso segun permiso efectivo" as UCEffectiveAccess
+}
+
+Admin --> UCUsers
+Admin --> UCAccess
+Admin --> UCRoles
+Admin --> UCRoleMatrix
+Admin --> UCPermissions
+Admin --> UCAssignRoles
+
+EndUser --> UCEffectiveAccess
+
+UCRoles ..> UCRoleMatrix : <<include>>
+UCUsers ..> UCAssignRoles : <<include>>
+UCAssignRoles ..> UCEffectiveAccess : <<feeds>>
+UCPermissions ..> UCEffectiveAccess : <<feeds>>
+
+@enduml

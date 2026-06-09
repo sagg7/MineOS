@@ -1,0 +1,31 @@
+@startuml
+!include 00-style.puml
+title MineOS - CRUD de produccion
+
+start
+
+partition "Capturista / supervisor" {
+  :Selecciona turno abierto;
+  :Registra metrica,\ncantidad, unidad y notas;
+}
+
+partition "Backend" {
+  if (Turno abierto?) then (Si)
+    :Guarda produccion;
+    :Relaciona creador;
+  else (No)
+    :Bloquea captura;
+  endif
+}
+
+partition "Sistema" {
+  :Actualiza detalle del turno;
+  :Expone resumen para reporting,\ntopografia y pagos;
+}
+
+partition "Supervisor / coordinacion" {
+  :Consulta, ajusta o elimina\nsi el permiso lo permite;
+}
+
+stop
+@enduml

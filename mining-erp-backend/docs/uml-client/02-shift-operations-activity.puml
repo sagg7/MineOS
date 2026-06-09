@@ -1,0 +1,63 @@
+@startuml
+!include 00-style.puml
+title MineOS - Flujo operativo de turno
+
+start
+
+partition "Actor de campo" {
+  :Inicia sesion;
+  :Selecciona frente y cuadrilla;
+  :Crea turno;
+}
+
+partition "Mobile / Web" {
+  :Envia alta de turno;
+}
+
+partition "Backend" {
+  :Persiste cabecera del turno;
+  :Relaciona creador, frente y estado abierto;
+}
+
+partition "Campo" {
+  fork
+    :Captura incidencias;
+  fork again
+    :Captura produccion;
+  fork again
+    :Adjunta evidencias;
+  end fork
+}
+
+partition "Backend" {
+  :Valida que el turno siga abierto;
+  if (Revision vigente?) then (Si)
+    :Guarda datos operativos;
+  else (No)
+    :Marca conflicto por captura obsoleta;
+  endif
+}
+
+partition "Supervisor" {
+  :Revisa detalle del turno;
+  :Solicita cierre;
+}
+
+partition "Backend" {
+  :Cambia estado a cerrado;
+  :Bloquea nueva produccion o incidencias;
+}
+
+partition "Validador" {
+  :Abre Validation Board;
+  :Aprueba / observa / rechaza turno;
+}
+
+partition "Backend" {
+  :Persiste decision y notas;
+  :Actualiza revision del turno;
+  :Expone datos a reporting,\nauditoria y conflictos;
+}
+
+stop
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+!include 00-style.puml
+title MineOS - Calculo de pre-nomina operativa
+
+start
+
+partition "Operaciones adm. / nomina" {
+  :Selecciona turno o colaborador;
+  :Abre pago operativo;
+}
+
+partition "Backend" {
+  :Carga producciones del turno;
+  :Busca regla de tarifa por frente,\ncuadrilla, metrica y unidad;
+  if (Existe regla?) then (Si)
+    :Calcula monto base;
+  else (No)
+    :Usa configuracion de respaldo;
+  endif
+  :Aplica ajustes;
+  :Calcula monto final;
+  :Genera referencia de origen;
+}
+
+partition "Nomina" {
+  :Revisa resultado;
+  if (Pago correcto?) then (Si)
+    :Aprueba pago;
+  else (No)
+    :Solicita ajuste o recaptura fuente;
+  endif
+}
+
+partition "Sistema" {
+  :Muestra pago en CRUD y reporte de pre-nomina;
+  :Deja trazabilidad de calculo,\najuste y aprobacion;
+}
+
+stop
+@enduml
