@@ -1317,6 +1317,7 @@ return [
             'security' => 'Seguridad',
         ],
         'fields' => [
+            'email' => 'Correo electrónico',
             'preferred_locale' => 'Idioma',
             'preferred_theme' => 'Tema',
             'workflow_email_enabled' => 'Avisos por correo del flujo de trabajo',

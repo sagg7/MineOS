@@ -242,6 +242,23 @@ final class FilamentPanelTest extends TestCase
             ->assertOk();
     }
 
+    public function test_profile_uses_client_facing_spanish_labels(): void
+    {
+        $user = $this->activeUserWithPermissions([
+            'system.admin',
+        ]);
+
+        $user->update(['preferred_locale' => 'es']);
+
+        $this->actingAs($user)
+            ->withSession(['locale' => 'es'])
+            ->get('/admin/profile')
+            ->assertOk()
+            ->assertSee('Correo electrónico')
+            ->assertSee('Español')
+            ->assertDontSee('panel.profile.fields.email');
+    }
+
     public function test_authenticated_user_preferences_are_persisted(): void
     {
         $user = $this->activeUserWithPermissions([
