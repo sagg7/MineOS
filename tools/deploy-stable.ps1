@@ -78,6 +78,8 @@ fi
 
 mkdir -p "$RELEASE"
 tar -xzf "$ARCHIVE" -C "$RELEASE"
+mkdir -p "$RELEASE/bootstrap/cache"
+chmod ug+rwx "$RELEASE/bootstrap/cache"
 ln -s "$SHARED/.env" "$RELEASE/.env"
 rm -rf "$RELEASE/storage"
 ln -s "$SHARED/storage" "$RELEASE/storage"
