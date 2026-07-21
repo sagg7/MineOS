@@ -55,6 +55,16 @@ RELEASES="$REMOTE_BASE/mineos-releases"
 SHARED="$REMOTE_BASE/mineos-shared"
 RELEASE="$RELEASES/$TIMESTAMP"
 BACKUPS="$REMOTE_BASE/mineos-backups"
+COMPOSER_BIN="$(command -v composer || true)"
+if [ -z "$COMPOSER_BIN" ]; then
+    for candidate in "$REMOTE_BASE/bin/composer" /opt/cpanel/composer/bin/composer; do
+        if [ -x "$candidate" ]; then
+            COMPOSER_BIN="$candidate"
+            break
+        fi
+    done
+fi
+[ -n "$COMPOSER_BIN" ] || { echo "Composer no disponible" >&2; exit 1; }
 
 mkdir -p "$RELEASES" "$SHARED" "$BACKUPS"
 
@@ -73,7 +83,7 @@ rm -rf "$RELEASE/storage"
 ln -s "$SHARED/storage" "$RELEASE/storage"
 
 cd "$RELEASE"
-composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+"$COMPOSER_BIN" install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 php artisan migrate --force
 php artisan storage:link || true
 php artisan optimize:clear
