@@ -43,8 +43,12 @@ final class OperationsReportingAggregator
             ->map(fn ($group, $frontId): array => [
                 'front_id' => $frontId,
                 'shifts' => $group->count(),
+                'segments' => $group->sum('segments_count'),
                 'closed' => $group->where('status', 'closed')->count(),
                 'open' => $group->where('status', 'open')->count(),
+                'blasting_reports' => $group->filter(fn (Shift $shift): bool => $shift->blastingReport !== null)->count(),
+                'haulage_records' => $group->sum('haulage_records_count'),
+                'topography_links' => $group->sum('topography_conciliations_count'),
                 'productions' => $group->sum('productions_count'),
                 'incidents' => $group->sum('incidents_count'),
                 'evidences' => $group->sum('evidences_count'),
@@ -62,8 +66,11 @@ final class OperationsReportingAggregator
                 'date' => $date,
                 'day' => $date,
                 'shifts' => $group->count(),
+                'segments' => $group->sum('segments_count'),
                 'closed' => $group->where('status', 'closed')->count(),
                 'closures' => $group->where('status', 'closed')->count(),
+                'blasting_reports' => $group->filter(fn (Shift $shift): bool => $shift->blastingReport !== null)->count(),
+                'haulage_records' => $group->sum('haulage_records_count'),
                 'productions' => $group->sum('productions_count'),
                 'incidents' => $group->sum('incidents_count'),
                 'evidences' => $group->sum('evidences_count'),
@@ -82,6 +89,10 @@ final class OperationsReportingAggregator
                 'shifts' => $shifts->count(),
                 'open' => $shifts->where('status', 'open')->count(),
                 'closed' => $closedCount,
+                'segments' => $shifts->sum('segments_count'),
+                'blasting_reports' => $shifts->filter(fn (Shift $shift): bool => $shift->blastingReport !== null)->count(),
+                'haulage_records' => $shifts->sum('haulage_records_count'),
+                'topography_links' => $shifts->sum('topography_conciliations_count'),
                 'closure_rate' => $shifts->isEmpty() ? 0 : (int) round(($closedCount / $shifts->count()) * 100),
                 'productions' => $shifts->sum('productions_count'),
                 'incidents' => $shifts->sum('incidents_count'),
@@ -110,8 +121,8 @@ final class OperationsReportingAggregator
     private function filteredShifts(array $filters): Collection
     {
         $query = Shift::query()
-            ->with('validation')
-            ->withCount(['incidents', 'evidences', 'productions'])
+            ->with(['validation', 'blastingReport'])
+            ->withCount(['incidents', 'evidences', 'productions', 'segments', 'haulageRecords', 'topographyConciliations'])
             ->oldest('created_at');
 
         if ($filters['status']) {

@@ -25,8 +25,8 @@ final class SystemLogConsoleTest extends TestCase
         $this->actingAs($user)
             ->get('/admin/system/logs')
             ->assertOk()
-            ->assertSee('System Log Board')
-            ->assertSee('No log entries parsed yet.');
+            ->assertSee('Tablero de Logs del Sistema')
+            ->assertSee('Todavía no hay entradas parseadas del log.');
     }
 
     public function test_system_log_console_parses_recent_log_entries(): void

@@ -27,4 +27,16 @@ final class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession?> restoreSession() async => initialSession;
+
+  @override
+  Future<AuthSession> updatePreferences({
+    required AuthSession session,
+    String? preferredLocale,
+    String? preferredTheme,
+  }) async {
+    return session.copyWith(
+      preferredLocale: preferredLocale,
+      preferredTheme: preferredTheme,
+    );
+  }
 }

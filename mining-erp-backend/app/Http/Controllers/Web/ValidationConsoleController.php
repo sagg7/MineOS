@@ -68,41 +68,41 @@ final class ValidationConsoleController extends Controller
             'navigation' => ForgeNavigation::primary('operations.validation.index'),
             'selectedState' => $selectedState,
             'filters' => [
-                ['label' => 'All states', 'value' => 'all'],
-                ['label' => 'Ready', 'value' => 'ready'],
-                ['label' => 'Attention', 'value' => 'attention'],
-                ['label' => 'In progress', 'value' => 'in_progress'],
+                ['label' => 'Todos', 'value' => 'all'],
+                ['label' => 'Listos', 'value' => 'ready'],
+                ['label' => 'Atencion', 'value' => 'attention'],
+                ['label' => 'En proceso', 'value' => 'in_progress'],
             ],
             'metrics' => [
                 [
-                    'title' => 'Ready to reconcile',
+                    'title' => 'Listos para conciliar',
                     'value' => (string) $rows->where('validation_state', 'ready')->count(),
-                    'suffix' => 'shifts',
-                    'meta' => 'closed and supported by production plus evidence',
+                    'suffix' => 'turnos',
+                    'meta' => 'cerrados y soportados por produccion mas evidencia',
                     'tone' => 'success',
                     'icon' => 'task_alt',
                 ],
                 [
-                    'title' => 'Reviewed approved',
+                    'title' => 'Revisiones aprobadas',
                     'value' => (string) $rows->where('review_decision', 'approved')->count(),
-                    'suffix' => 'reviews',
-                    'meta' => 'human review already closed with approval',
+                    'suffix' => 'revisiones',
+                    'meta' => 'revision humana cerrada con aprobacion',
                     'tone' => 'success',
                     'icon' => 'verified',
                 ],
                 [
-                    'title' => 'Need attention',
+                    'title' => 'Requieren atencion',
                     'value' => (string) $rows->where('validation_state', 'attention')->count(),
-                    'suffix' => 'alerts',
-                    'meta' => 'missing production or incident evidence mismatch',
+                    'suffix' => 'alertas',
+                    'meta' => 'falta produccion o evidencia contra incidencias',
                     'tone' => 'warning',
                     'icon' => 'warning',
                 ],
                 [
-                    'title' => 'Production records',
+                    'title' => 'Registros de produccion',
                     'value' => (string) $rows->sum('productions_count'),
-                    'suffix' => 'entries',
-                    'meta' => 'cross-check surface for reconciliation workflows',
+                    'suffix' => 'registros',
+                    'meta' => 'base de cruce para flujos de conciliacion',
                     'tone' => 'success',
                     'icon' => 'bar_chart',
                 ],
@@ -128,17 +128,17 @@ final class ValidationConsoleController extends Controller
     private function resolveVarianceNote(int $productionsCount, int $incidentsCount, int $evidencesCount): string
     {
         if ($productionsCount === 0) {
-            return 'missing production capture';
+            return 'falta captura de produccion';
         }
 
         if ($evidencesCount < $incidentsCount) {
-            return 'incident evidence gap';
+            return 'faltan evidencias de incidencia';
         }
 
         if ($incidentsCount === 0) {
-            return 'clean operational record';
+            return 'registro operativo limpio';
         }
 
-        return 'supported by evidence';
+        return 'soportado con evidencia';
     }
 }

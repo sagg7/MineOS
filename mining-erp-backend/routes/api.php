@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\OperationalShiftController;
 use App\Http\Controllers\Api\OperationsProductivityReportingController;
 use App\Http\Controllers\Api\OperationsReportingController;
 use App\Http\Controllers\Api\ShiftCatalogAdminController;
@@ -22,6 +23,7 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::put('/auth/preferences', [AuthController::class, 'updatePreferences']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
         Route::get('/admin/ping', [AdminController::class, 'ping'])
             ->middleware('permission:system.admin');
@@ -49,6 +51,8 @@ Route::prefix('v1')->group(function () {
             ->middleware('permission:shift.capture.view');
         Route::post('/shifts', [ShiftController::class, 'store'])
             ->middleware('permission:shift.capture.create');
+        Route::post('/shift-operations/start', [OperationalShiftController::class, 'start'])
+            ->middleware('permission:shift.capture.create');
         Route::get('/shifts/{shift}', [ShiftController::class, 'show'])
             ->middleware('permission:shift.capture.view');
         Route::post('/shifts/{shift}/incidents', [ShiftController::class, 'storeIncident'])
@@ -61,6 +65,12 @@ Route::prefix('v1')->group(function () {
             ->middleware('permission:shift.capture.evidence');
         Route::post('/shifts/{shift}/productions', [ShiftController::class, 'storeProduction'])
             ->middleware('permission:shift.capture.production');
+        Route::post('/shifts/{shift}/blasting-report', [ShiftController::class, 'storeBlastingReport'])
+            ->middleware('permission:shift.capture.production');
+        Route::post('/shifts/{shift}/haulage-records', [ShiftController::class, 'storeHaulageRecord'])
+            ->middleware('permission:shift.capture.production');
+        Route::post('/shifts/{shift}/segments/{segment}/close', [ShiftController::class, 'closeSegment'])
+            ->middleware('permission:shift.capture.close');
         Route::post('/shifts/{shift}/close', [ShiftController::class, 'close'])
             ->middleware('permission:shift.capture.close');
         Route::get('/shifts/{shift}/validation', [ShiftValidationController::class, 'show'])

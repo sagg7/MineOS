@@ -33,7 +33,7 @@ final class ValidationConsoleTest extends TestCase
 
         $this->assertIsString($content);
         $this->assertTrue(
-            str_contains($content, 'Estado de revision') || str_contains($content, 'Review state'),
+            str_contains($content, 'Estado de revisión') || str_contains($content, 'Review state'),
         );
     }
 
@@ -86,8 +86,8 @@ final class ValidationConsoleTest extends TestCase
             ->assertSee('VAL-01')
             ->assertSee('Listo')
             ->assertSee('VAL-02')
-            ->assertSee('Atencion')
-            ->assertSee('falta captura de produccion');
+            ->assertSee('Atención')
+            ->assertSee('falta captura de producción');
     }
 
     public function test_validation_console_renders_persisted_review_metadata(): void

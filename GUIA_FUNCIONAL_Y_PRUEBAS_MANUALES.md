@@ -207,6 +207,7 @@ La siguiente bateria esta pensada para QA funcional, smoke de release y validaci
 - crear turno con datos validos desde mobile
 - validar que el nuevo turno aparece en dashboard y listado
 - crear turno con datos faltantes y validar errores visibles
+- confirmar que `shift_code` se genera automaticamente en backend
 - confirmar persistencia de `shift_code`, `front_id`, `crew_name`, `supervisor_name`
 
 ### 7.6 Listado y detalle de turnos

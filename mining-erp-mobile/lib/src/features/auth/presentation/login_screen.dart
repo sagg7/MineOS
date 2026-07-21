@@ -1,5 +1,9 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mining_erp_mobile_blueprint/src/core/auth/application/session_controller.dart';
+import 'package:mining_erp_mobile_blueprint/src/core/config/app_environment.dart';
 import 'package:mining_erp_mobile_blueprint/src/core/localization/app_strings.dart';
 import 'package:mining_erp_mobile_blueprint/src/shared/widgets/language_toggle_button.dart';
 
@@ -36,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final width = MediaQuery.sizeOf(context).width;
     final isCompact = width < 920;
     final viewportHeight = MediaQuery.sizeOf(context).height;
+    final showPreviewEntry = kDebugMode || AppEnvironment.previewEntryEnabled;
     final useTightMobileLayout = isCompact && viewportHeight < 820;
 
     return Scaffold(
@@ -84,24 +89,36 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight - (isCompact ? 28 : 56),
+                      minHeight: math.max(
+                        0,
+                        constraints.maxHeight - (isCompact ? 28 : 56),
+                      ),
                     ),
                     child: isCompact
-                        ? _MobileLoginLayout(
-                            tight: useTightMobileLayout,
-                            form: _FormBlock(
-                              compact: useTightMobileLayout,
-                              formKey: _formKey,
-                              emailController: _emailController,
-                              passwordController: _passwordController,
-                              sessionController: widget.sessionController,
-                              obscurePassword: _obscurePassword,
-                              onTogglePassword: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                              onSubmit: _submit,
+                        ? SingleChildScrollView(
+                            padding: EdgeInsets.only(
+                              bottom:
+                                  MediaQuery.viewInsetsOf(context).bottom + 12,
+                            ),
+                            child: _MobileLoginLayout(
+                              tight: useTightMobileLayout,
+                              form: _FormBlock(
+                                compact: useTightMobileLayout,
+                                formKey: _formKey,
+                                emailController: _emailController,
+                                passwordController: _passwordController,
+                                sessionController: widget.sessionController,
+                                obscurePassword: _obscurePassword,
+                                onTogglePassword: () {
+                                  setState(() {
+                                    _obscurePassword = !_obscurePassword;
+                                  });
+                                },
+                                onSubmit: _submit,
+                                showPreviewEntry: showPreviewEntry,
+                                onPreview:
+                                    widget.sessionController.enterPreviewMode,
+                              ),
                             ),
                           )
                         : _DesktopLoginLayout(
@@ -119,6 +136,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   });
                                 },
                                 onSubmit: _submit,
+                                showPreviewEntry: showPreviewEntry,
+                                onPreview:
+                                    widget.sessionController.enterPreviewMode,
                               ),
                             ),
                           ),
@@ -197,32 +217,30 @@ class _MobileLoginLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Align(
           alignment: Alignment.topRight,
           child: _TopBar(),
         ),
-        SizedBox(height: tight ? 10 : 18),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _EntranceMotion(
-                delayFactor: 0.0,
-                offset: const Offset(0, 20),
-                child: _BrandPanel(compact: true, tight: tight),
-              ),
-              SizedBox(height: tight ? 12 : 18),
-              _EntranceMotion(
-                delayFactor: 0.12,
-                offset: const Offset(0, 28),
-                child: form,
-              ),
-            ],
-          ),
+        SizedBox(height: tight ? 2 : 8),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _EntranceMotion(
+              delayFactor: 0.0,
+              offset: const Offset(0, 20),
+              child: _BrandPanel(compact: true, tight: tight),
+            ),
+            SizedBox(height: tight ? 8 : 12),
+            _EntranceMotion(
+              delayFactor: 0.12,
+              offset: const Offset(0, 28),
+              child: form,
+            ),
+          ],
         ),
       ],
     );
@@ -259,15 +277,16 @@ class _BrandPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final strings = context.strings;
-
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _LoginBadge(label: strings.t('login.badge')),
-        SizedBox(height: compact ? (tight ? 10 : 14) : 22),
+        if (!compact) ...[
+          _LoginBadge(label: strings.t('login.badge')),
+          SizedBox(height: compact ? (tight ? 8 : 12) : 22),
+        ],
         _MineOsWordmark(compact: compact),
-        SizedBox(height: compact ? (tight ? 10 : 16) : 24),
+        SizedBox(height: compact ? 8 : 24),
         if (!compact) ...[
           Text(
             strings.t('login.hero.title'),
@@ -279,20 +298,18 @@ class _BrandPanel extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-        ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: compact ? 320 : 520),
-          child: Text(
-            strings.t('login.hero.subtitle'),
-            style: (compact
-                    ? theme.textTheme.bodyMedium
-                    : theme.textTheme.bodyLarge)
-                ?.copyWith(
-              color: Colors.white.withValues(alpha: 0.82),
-              height: compact ? 1.42 : 1.5,
+        if (!compact)
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Text(
+              strings.t('login.hero.subtitle'),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: Colors.white.withValues(alpha: 0.82),
+                height: 1.5,
+              ),
             ),
           ),
-        ),
-        if (!tight) ...[
+        if (!compact && !tight) ...[
           SizedBox(height: compact ? 10 : 18),
           Text(
             strings.t('login.background_caption'),
@@ -395,6 +412,8 @@ class _FormBlock extends StatelessWidget {
     required this.obscurePassword,
     required this.onTogglePassword,
     required this.onSubmit,
+    required this.showPreviewEntry,
+    required this.onPreview,
   });
 
   final bool compact;
@@ -405,15 +424,16 @@ class _FormBlock extends StatelessWidget {
   final bool obscurePassword;
   final VoidCallback onTogglePassword;
   final Future<void> Function() onSubmit;
+  final bool showPreviewEntry;
+  final VoidCallback onPreview;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final strings = context.strings;
-
     return Container(
       padding: compact
-          ? const EdgeInsets.fromLTRB(20, 18, 20, 18)
+          ? const EdgeInsets.fromLTRB(18, 14, 18, 16)
           : const EdgeInsets.fromLTRB(24, 24, 24, 22),
       decoration: BoxDecoration(
         color: const Color(0xFF08111E).withValues(alpha: 0.8),
@@ -433,32 +453,26 @@ class _FormBlock extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              strings.t('login.seed_account').toUpperCase(),
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: const Color(0xFFFDAA74),
-                letterSpacing: 1.6,
-              ),
-            ),
-            SizedBox(height: compact ? 8 : 10),
-            Text(
               strings.t('login.title'),
               style: (compact
-                      ? theme.textTheme.titleLarge
+                      ? theme.textTheme.headlineMedium
                       : theme.textTheme.headlineMedium)
                   ?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w800,
               ),
             ),
-            SizedBox(height: compact ? 6 : 8),
-            Text(
-              strings.t('login.subtitle'),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.78),
-                height: compact ? 1.4 : 1.5,
+            if (!compact) ...[
+              SizedBox(height: compact ? 6 : 8),
+              Text(
+                strings.t('login.subtitle'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white.withValues(alpha: 0.78),
+                  height: compact ? 1.4 : 1.5,
+                ),
               ),
-            ),
-            SizedBox(height: compact ? 14 : 20),
+            ],
+            SizedBox(height: compact ? 10 : 20),
             _GlassField(
               compact: compact,
               controller: emailController,
@@ -503,22 +517,15 @@ class _FormBlock extends StatelessWidget {
               },
             ),
             if (sessionController.errorMessage case final message?) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               _ErrorBanner(message: message),
             ],
-            SizedBox(height: compact ? 12 : 18),
-            Text(
-              strings.t('login.form_hint'),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.62),
-              ),
-            ),
-            SizedBox(height: compact ? 14 : 22),
+            SizedBox(height: compact ? 12 : 22),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                  minimumSize: Size.fromHeight(compact ? 52 : 58),
+                  minimumSize: Size.fromHeight(compact ? 48 : 58),
                   backgroundColor: const Color(0xFFF97316),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
@@ -540,6 +547,15 @@ class _FormBlock extends StatelessWidget {
                     : Text(strings.t('login.submit')),
               ),
             ),
+            if (showPreviewEntry) ...[
+              const SizedBox(height: 10),
+              Center(
+                child: TextButton(
+                  onPressed: sessionController.isBusy ? null : onPreview,
+                  child: Text(strings.t('login.preview_entry')),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -579,7 +595,10 @@ class _GlassField extends StatelessWidget {
       keyboardType: keyboardType,
       autofillHints: autofillHints,
       obscureText: obscureText,
-      style: theme.textTheme.bodyLarge?.copyWith(color: Colors.white),
+      style: theme.textTheme.titleMedium?.copyWith(
+        color: Colors.white,
+        fontWeight: FontWeight.w600,
+      ),
       cursorColor: Colors.white,
       decoration: InputDecoration(
         labelText: label,
@@ -592,7 +611,7 @@ class _GlassField extends StatelessWidget {
         fillColor: Colors.white.withValues(alpha: 0.08),
         contentPadding: EdgeInsets.symmetric(
           horizontal: 18,
-          vertical: compact ? 16 : 20,
+          vertical: compact ? 14 : 20,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(compact ? 18 : 22),

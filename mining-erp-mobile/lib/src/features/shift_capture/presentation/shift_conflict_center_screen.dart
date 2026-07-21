@@ -55,6 +55,7 @@ class _ShiftConflictCenterScreenState extends State<ShiftConflictCenterScreen> {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
+        final compact = MediaQuery.sizeOf(context).width < 600;
         final syncStatus = _controller.syncStatus;
         final conflicts = syncStatus.recentConflicts;
         final filteredConflicts = filterShiftConflicts(
@@ -87,6 +88,7 @@ class _ShiftConflictCenterScreenState extends State<ShiftConflictCenterScreen> {
                 lastSyncAt: syncStatus.lastSuccessfulSyncAt,
                 isBusy: _controller.isLoading,
                 onSync: _controller.isLoading ? null : _controller.syncPending,
+                compact: compact,
               ),
               const SizedBox(height: 16),
               if (_controller.errorMessage case final message?) ...[
@@ -97,33 +99,35 @@ class _ShiftConflictCenterScreenState extends State<ShiftConflictCenterScreen> {
                 ),
                 const SizedBox(height: 16),
               ],
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 1.28,
-                children: [
-                  TelemetryTile(
-                    label: context.strings.t('conflicts.metric_conflicts'),
-                    value: '${conflicts.length}',
-                    statusLabel: conflicts.isEmpty
-                        ? context.strings.t('conflicts.no_debt')
-                        : context.strings.t('conflicts.resolve'),
-                    statusColor: conflicts.isEmpty
-                        ? context.operationalTheme.accent
-                        : context.operationalTheme.warning,
-                  ),
-                  TelemetryTile(
-                    label: context.strings.t('conflicts.metric_pending'),
-                    value: '${syncStatus.pendingOperations}',
-                    statusLabel: context.strings.t('conflicts.offline_queue'),
-                  ),
-                ],
-              ),
+              if (!compact)
+                GridView.count(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.28,
+                  children: [
+                    TelemetryTile(
+                      label: context.strings.t('conflicts.metric_conflicts'),
+                      value: '${conflicts.length}',
+                      statusLabel: conflicts.isEmpty
+                          ? context.strings.t('conflicts.no_debt')
+                          : context.strings.t('conflicts.resolve'),
+                      statusColor: conflicts.isEmpty
+                          ? context.operationalTheme.accent
+                          : context.operationalTheme.warning,
+                    ),
+                    TelemetryTile(
+                      label: context.strings.t('conflicts.metric_pending'),
+                      value: '${syncStatus.pendingOperations}',
+                      statusLabel: context.strings.t('conflicts.offline_queue'),
+                    ),
+                  ],
+                ),
               const SizedBox(height: 20),
               _ConflictFilters(
+                compact: compact,
                 searchController: _searchController,
                 selectedOperationType: _operationTypeFilter,
                 onOperationTypeChanged: (value) {
@@ -178,11 +182,13 @@ class _ShiftConflictCenterScreenState extends State<ShiftConflictCenterScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                context.strings.t('conflicts.queue_summary'),
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              if (!compact) ...[
+                const SizedBox(height: 8),
+                Text(
+                  context.strings.t('conflicts.queue_summary'),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
               const SizedBox(height: 16),
               if (_controller.isLoading && filteredConflicts.isEmpty)
                 const Padding(
@@ -237,6 +243,7 @@ class _ConflictCenterHero extends StatelessWidget {
     required this.lastSyncAt,
     required this.isBusy,
     required this.onSync,
+    required this.compact,
   });
 
   final int pendingOperations;
@@ -244,13 +251,14 @@ class _ConflictCenterHero extends StatelessWidget {
   final String? lastSyncAt;
   final bool isBusy;
   final VoidCallback? onSync;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final ops = context.operationalTheme;
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(compact ? 14 : 18),
       decoration: BoxDecoration(
         color: ops.heroAlt,
         borderRadius: BorderRadius.circular(8),
@@ -305,26 +313,46 @@ class _ConflictCenterHero extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: HeroSignal(
-                  value: '$conflictCount',
-                  label: context.strings.t('conflicts.conflicts'),
-                  emphasisColor: ops.warning,
+          SizedBox(height: compact ? 12 : 18),
+          if (compact)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusBadge(
+                  label:
+                      '$conflictCount ${context.strings.t('conflicts.conflicts')}',
+                  active: conflictCount > 0,
+                  color: ops.warning,
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: HeroSignal(
-                  value: '$pendingOperations',
-                  label: context.strings.t('conflicts.pending'),
-                  emphasisColor: Colors.white,
+                StatusBadge(
+                  label:
+                      '$pendingOperations ${context.strings.t('conflicts.pending')}',
+                  active: pendingOperations > 0,
+                  color: Colors.white,
                 ),
-              ),
-            ],
-          ),
+              ],
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: HeroSignal(
+                    value: '$conflictCount',
+                    label: context.strings.t('conflicts.conflicts'),
+                    emphasisColor: ops.warning,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HeroSignal(
+                    value: '$pendingOperations',
+                    label: context.strings.t('conflicts.pending'),
+                    emphasisColor: Colors.white,
+                  ),
+                ),
+              ],
+            ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: onSync,
@@ -372,7 +400,7 @@ class _ConflictLedgerCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Turno ${conflict.shiftCode} · ${conflictLabel(conflict.operationType)} descartada',
+                      'Turno ${conflict.shiftCode} - ${conflictLabel(conflict.operationType)} descartada',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 6),
@@ -488,6 +516,7 @@ class _ConflictCenterEmptyState extends StatelessWidget {
 
 class _ConflictFilters extends StatelessWidget {
   const _ConflictFilters({
+    required this.compact,
     required this.searchController,
     required this.selectedOperationType,
     required this.onOperationTypeChanged,
@@ -497,6 +526,7 @@ class _ConflictFilters extends StatelessWidget {
     required this.onReset,
   });
 
+  final bool compact;
   final TextEditingController searchController;
   final String? selectedOperationType;
   final ValueChanged<String?> onOperationTypeChanged;
@@ -515,75 +545,106 @@ class _ConflictFilters extends StatelessWidget {
       'close',
     ];
 
-    return OperationalSurface(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionEyebrow(context.strings.t('conflicts.filters')),
-          const SizedBox(height: 8),
-          Text(
-            context.strings.t('conflicts.filters_title'),
-            style: Theme.of(context).textTheme.titleLarge,
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: searchController,
+          decoration: InputDecoration(
+            labelText: context.strings.t('conflicts.search'),
+            prefixIcon: const Icon(Icons.search),
           ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: searchController,
-            decoration: InputDecoration(
-              labelText: context.strings.t('conflicts.search'),
-              prefixIcon: const Icon(Icons.search),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ChoiceChip(
+              label: Text(context.strings.t('dashboard.all')),
+              selected: selectedOperationType == null,
+              onSelected: (_) => onOperationTypeChanged(null),
             ),
-          ),
+            ...operationTypes.map(
+              (type) => ChoiceChip(
+                label: Text(conflictLabel(type, uppercaseFirst: true)),
+                selected: selectedOperationType == type,
+                onSelected: (_) => onOperationTypeChanged(type),
+              ),
+            ),
+          ],
+        ),
+        if (availableDates.isNotEmpty) ...[
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               ChoiceChip(
-                label: Text(context.strings.t('dashboard.all')),
-                selected: selectedOperationType == null,
-                onSelected: (_) => onOperationTypeChanged(null),
+                label: Text(context.strings.t('conflicts.all_dates')),
+                selected: selectedDate == null,
+                onSelected: (_) => onDateChanged(null),
               ),
-              ...operationTypes.map(
-                (type) => ChoiceChip(
-                  label: Text(conflictLabel(type, uppercaseFirst: true)),
-                  selected: selectedOperationType == type,
-                  onSelected: (_) => onOperationTypeChanged(type),
+              ...availableDates.map(
+                (date) => ChoiceChip(
+                  label: Text(date),
+                  selected: selectedDate == date,
+                  onSelected: (_) => onDateChanged(date),
                 ),
               ),
             ],
           ),
-          if (availableDates.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                ChoiceChip(
-                  label: Text(context.strings.t('conflicts.all_dates')),
-                  selected: selectedDate == null,
-                  onSelected: (_) => onDateChanged(null),
+        ],
+      ],
+    );
+
+    return OperationalSurface(
+      child: compact
+          ? Theme(
+              data: Theme.of(context).copyWith(
+                dividerColor: Colors.transparent,
+              ),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                title: Text(
+                  context.strings.t('conflicts.filters_title'),
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-                ...availableDates.map(
-                  (date) => ChoiceChip(
-                    label: Text(date),
-                    selected: selectedDate == date,
-                    onSelected: (_) => onDateChanged(date),
+                subtitle: Text(context.strings.t('conflicts.filters')),
+                trailing: TextButton.icon(
+                  onPressed: onReset,
+                  icon: const Icon(Icons.filter_alt_off),
+                  label: Text(context.strings.t('conflicts.clear_filters')),
+                ),
+                children: [
+                  const SizedBox(height: 8),
+                  content,
+                ],
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SectionEyebrow(context.strings.t('conflicts.filters')),
+                const SizedBox(height: 8),
+                Text(
+                  context.strings.t('conflicts.filters_title'),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                content,
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: onReset,
+                    icon: const Icon(Icons.filter_alt_off),
+                    label: Text(context.strings.t('conflicts.clear_filters')),
                   ),
                 ),
               ],
             ),
-          ],
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: onReset,
-              icon: const Icon(Icons.filter_alt_off),
-              label: Text(context.strings.t('conflicts.clear_filters')),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

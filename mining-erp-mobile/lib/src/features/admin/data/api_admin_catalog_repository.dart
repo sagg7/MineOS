@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:mining_erp_mobile_blueprint/src/core/network/api_runtime_config.dart';
+import 'package:mining_erp_mobile_blueprint/src/core/network/user_agent_client.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/admin/data/admin_catalog_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/data/api_shift_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/catalog_option.dart';
@@ -14,7 +15,7 @@ final class ApiAdminCatalogRepository implements AdminCatalogRepository {
     http.Client? client,
     String? baseUrl,
   })  : _token = token,
-        _client = client ?? http.Client(),
+        _client = client ?? UserAgentClient(),
         _baseUrl = baseUrl ?? ApiRuntimeConfig.resolveBaseUrl();
 
   final String _token;

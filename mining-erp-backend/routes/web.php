@@ -12,6 +12,7 @@ use App\Http\Controllers\Web\AuditConsoleController;
 use App\Http\Controllers\Web\CatalogConsoleController;
 use App\Http\Controllers\Web\ConflictConsoleController;
 use App\Http\Controllers\Web\LoginController;
+use App\Http\Controllers\Web\PayrollAcknowledgementController;
 use App\Http\Controllers\Web\ReportingConsoleController;
 use App\Http\Controllers\Web\ShiftCaptureController;
 use App\Http\Controllers\Web\ValidationReviewController;
@@ -50,6 +51,8 @@ Route::post('/locale/{locale}', function (Request $request, string $locale) {
 
     return back();
 })->name('locale.switch');
+Route::get('/payroll/acknowledgements/{token}', [PayrollAcknowledgementController::class, 'show'])->name('payroll.acknowledgements.show');
+Route::post('/payroll/acknowledgements/{token}/sign', [PayrollAcknowledgementController::class, 'sign'])->name('payroll.acknowledgements.sign');
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::post('/preferences/theme', function (Request $request) {

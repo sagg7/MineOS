@@ -32,6 +32,8 @@ final class SecureSessionStore implements SessionStore {
         token: json['token'] as String,
         roles: (json['roles'] as List<dynamic>).cast<String>(),
         permissions: (json['permissions'] as List<dynamic>).cast<String>(),
+        preferredLocale: json['preferredLocale'] as String? ?? 'es',
+        preferredTheme: json['preferredTheme'] as String? ?? 'system',
       );
     } catch (_) {
       await clear();
@@ -50,6 +52,8 @@ final class SecureSessionStore implements SessionStore {
         'token': session.token,
         'roles': session.roles,
         'permissions': session.permissions,
+        'preferredLocale': session.preferredLocale,
+        'preferredTheme': session.preferredTheme,
       }),
     );
   }

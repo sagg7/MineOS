@@ -11,6 +11,10 @@ class WorkflowNotifier
 {
     /**
      * @param  list<string>  $permissionNames
+     * @param  bool  $deduplicate  When true, skip recipients that already have an
+     *                             unread notification with the same title + domain.
+     *                             Used by recurring reminders so an hourly deadline
+     *                             sweep does not spam the same actionable alert.
      */
     public function notifyUsersWithPermissions(
         array $permissionNames,
@@ -19,6 +23,7 @@ class WorkflowNotifier
         string $domain,
         string $severity = 'info',
         ?string $actionUrl = null,
+        bool $deduplicate = false,
     ): void {
         $recipients = User::query()
             ->where('is_active', true)
@@ -27,7 +32,11 @@ class WorkflowNotifier
                 fn (string $permission): bool => $user->hasPermission($permission) || $user->hasPermission('system.admin'),
             ));
 
-        $recipients->each(function (User $user) use ($title, $body, $domain, $severity, $actionUrl): void {
+        $recipients->each(function (User $user) use ($title, $body, $domain, $severity, $actionUrl, $deduplicate): void {
+            if ($deduplicate && $this->hasUnreadNotification($user, $title, $domain)) {
+                return;
+            }
+
             WorkflowNotification::query()->create([
                 'user_id' => $user->id,
                 'title' => $title,
@@ -49,6 +58,16 @@ class WorkflowNotifier
                 );
             }
         });
+    }
+
+    private function hasUnreadNotification(User $user, string $title, string $domain): bool
+    {
+        return WorkflowNotification::query()
+            ->where('user_id', $user->id)
+            ->where('title', $title)
+            ->where('domain', $domain)
+            ->whereNull('read_at')
+            ->exists();
     }
 
     /**

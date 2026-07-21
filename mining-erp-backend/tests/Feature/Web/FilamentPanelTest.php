@@ -48,10 +48,24 @@ final class FilamentPanelTest extends TestCase
             'topography.conciliations.view',
             'payments.operational.view',
             'payments.rates.view',
+            'payroll.periods.view',
+            'payroll.runs.view',
+            'payroll.acknowledgements.view',
             'equipment.consumptions.view',
+            'warehouse.allocations.view',
             'warehouse.requisitions.view',
             'purchases.requests.view',
+            'supply.items.view',
             'environment.findings.view',
+            'employees.view',
+            'employee.documents.view',
+            'safety.talks.view',
+            'training.sessions.view',
+            'workflow.policies.view',
+            'shift_segments.view',
+            'advance_measurements.view',
+            'blasting_reports.view',
+            'haulage_records.view',
             'operations.catalogs.manage',
         ]);
 
@@ -116,7 +130,23 @@ final class FilamentPanelTest extends TestCase
             ->assertOk();
 
         $this->actingAs($user)
+            ->get('/admin/payroll-periods')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/payroll-runs')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/payroll-acknowledgements')
+            ->assertOk();
+
+        $this->actingAs($user)
             ->get('/admin/equipment-consumptions')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/warehouse-consumption-allocations')
             ->assertOk();
 
         $this->actingAs($user)
@@ -128,7 +158,47 @@ final class FilamentPanelTest extends TestCase
             ->assertOk();
 
         $this->actingAs($user)
+            ->get('/admin/supply-items')
+            ->assertOk();
+
+        $this->actingAs($user)
             ->get('/admin/environmental-findings')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/employees')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/employee-documents')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/safety-talks')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/training-sessions')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/workflow-deadline-policies')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/shift-segments')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/advance-measurements')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/blasting-reports')
+            ->assertOk();
+
+        $this->actingAs($user)
+            ->get('/admin/haulage-records')
             ->assertOk();
 
         $this->actingAs($user)

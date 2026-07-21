@@ -47,6 +47,11 @@ Base Laravel modular del ERP Minero.
 - Todas las respuestas HTTP exponen `X-Request-Id`.
 - El backend agrega `request_id`, metodo y path al contexto de logs para correlacionar web, API y sync mobile.
 
+## Regla operativa de turnos
+- `shift_code` ya no se captura manualmente en los flujos normales.
+- El backend genera automaticamente un folio legible con formato `TUR-YYYYMMDD-####`.
+- Si un cliente legado aun manda `shift_code`, el backend lo ignora para creacion de turnos y usa su propio folio.
+
 ## Comandos utiles
 - `php artisan serve`
 - `php artisan queue:listen --tries=1 --timeout=0`

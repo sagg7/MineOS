@@ -23,8 +23,8 @@ final class AuditConsoleTest extends TestCase
         $this->actingAs($user)
             ->get('/admin/system/audit')
             ->assertOk()
-            ->assertSee('Audit trail')
-            ->assertSee('No audit entries match the current filter.');
+            ->assertSee('Bitácora de Auditoria')
+            ->assertSee('No hay entradas de auditoria para el filtro actual.');
     }
 
     public function test_audit_console_reads_auth_and_operations_entries_from_structured_store(): void

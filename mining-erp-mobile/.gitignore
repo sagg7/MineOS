@@ -32,6 +32,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.ai/screenshots/
 android/local.properties
 android/key.properties
 *.jks

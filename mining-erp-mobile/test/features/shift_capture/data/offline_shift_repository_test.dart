@@ -17,6 +17,7 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_conflict.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_status.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
 
 void main() {
   group('OfflineShiftRepository', () {
@@ -136,6 +137,51 @@ void main() {
           issues.any(
               (item) => item.status == OfflineEvidenceIssueStatus.discarded),
           isTrue);
+    });
+
+    test('can discard offline evidence issues and delete orphan local files',
+        () async {
+      final baseShift = _sampleShift();
+      await localStore.writeShift(baseShift);
+
+      remote.uploadEvidenceError = const ShiftApiException(
+        'No se pudo conectar con el backend.',
+      );
+
+      await repository.uploadEvidence(
+        shiftId: baseShift.id,
+        bytes: Uint8List.fromList([7, 7, 7]),
+        fileName: 'pending.jpg',
+      );
+
+      await queue.writeConflicts([
+        const ShiftSyncConflictEntry(
+          shiftId: 7,
+          shiftCode: 'SHIFT-07',
+          operationType: 'evidence',
+          message: 'Conflicto descartado.',
+          discardedAt: '2026-04-28T16:00:00Z',
+          payload: {
+            'fileName': 'discarded.jpg',
+            'localPath': '/tmp/discarded.jpg',
+          },
+        ),
+      ]);
+      evidenceFileStore._files['/tmp/discarded.jpg'] =
+          Uint8List.fromList([1, 2, 3]);
+
+      final issues = await repository.listOfflineEvidenceIssues(shiftId: 7);
+      final pending = issues.firstWhere((item) => item.isPendingSync);
+      final discarded = issues.firstWhere((item) => item.isDiscarded);
+
+      await repository.discardOfflineEvidenceIssue(pending);
+      await repository.discardOfflineEvidenceIssue(discarded);
+
+      expect(await queue.read(), isEmpty);
+      expect(await queue.readConflicts(), isEmpty);
+      expect(evidenceFileStore._files.containsKey(pending.localPath), isFalse);
+      expect(
+          evidenceFileStore._files.containsKey(discarded.localPath), isFalse);
     });
 
     test('queues evidence relink offline and updates cached shift', () async {
@@ -368,6 +414,45 @@ final class _FakeShiftRepository implements ShiftRepository {
   }
 
   @override
+  Future<ShiftSummary> addBlastingReport({
+    required int shiftId,
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+    String? clientRevision,
+  }) async {
+    return shiftById[shiftId]!;
+  }
+
+  @override
+  Future<ShiftSummary> addHaulageRecord({
+    required int shiftId,
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+    String? clientRevision,
+  }) async {
+    return shiftById[shiftId]!;
+  }
+
+  @override
+  Future<ShiftSummary> closeSegment({
+    required int shiftId,
+    required int segmentId,
+    String? clientRevision,
+  }) async {
+    return shiftById[shiftId]!;
+  }
+
+  @override
   Future<ShiftSummary> close(
     int shiftId, {
     String? clientRevision,
@@ -383,11 +468,26 @@ final class _FakeShiftRepository implements ShiftRepository {
 
   @override
   Future<ShiftSummary> create({
-    required String shiftCode,
     required String frontId,
     required String crewName,
     required String supervisorName,
     String? notes,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShiftSummary> startOperationalShift({
+    required String supervisorName,
+    required List<ShiftSegmentSummary> segments,
+    String? notes,
+    int? previousShiftId,
+    String? previousFrontId,
+    String? previousCrewCode,
+    double? previousAdvanceMeters,
+    double? previousMeasuredVolume,
+    String? previousMeasurementComments,
+    String? previousMeasuredAt,
   }) {
     throw UnimplementedError();
   }

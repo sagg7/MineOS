@@ -64,7 +64,7 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
         return;
       }
       setState(() {
-        _errorMessage = 'No fue posible cargar catalogos: $error';
+        _errorMessage = error.toString();
       });
     } finally {
       if (mounted) {
@@ -77,6 +77,7 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 600;
     final sensitiveCategories = _catalogs.incidentCategories
         .where((item) => item.isSensitiveDefault)
         .length;
@@ -103,12 +104,15 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
                 _catalogs.incidentCategories.length,
             isLoading: _isLoading,
             canManageCatalogs: _canManageCatalogs,
+            compact: compact,
           ),
           const SizedBox(height: 16),
           if (_errorMessage case final message?) ...[
             Semantics(
               liveRegion: true,
-              label: 'Error de administracion: $message',
+              label: context.strings
+                  .t('admin.error')
+                  .replaceAll('{message}', message),
               child: OperationalHintCard(
                 icon: Icons.warning_amber_rounded,
                 color: context.operationalTheme.danger,
@@ -117,51 +121,54 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
             ),
             const SizedBox(height: 16),
           ],
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.22,
-            children: [
-              TelemetryTile(
-                label: 'Frentes',
-                value: '${_catalogs.fronts.length}',
-                statusLabel: 'Catalogo',
-              ),
-              TelemetryTile(
-                label: 'Cuadrillas',
-                value: '${_catalogs.crews.length}',
-                statusLabel: 'Catalogo',
-              ),
-              TelemetryTile(
-                label: 'Incidencias',
-                value: '${_catalogs.incidentCategories.length}',
-                statusLabel: '$sensitiveCategories sensibles',
-              ),
-              TelemetryTile(
-                label: 'Permisos',
-                value: '${widget.session.permissions.length}',
-                statusLabel: 'Sesion actual',
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          _SessionAccessPanel(session: widget.session),
-          const SizedBox(height: 16),
+          if (!compact)
+            GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.22,
+              children: [
+                TelemetryTile(
+                  label: context.strings.t('admin.fronts'),
+                  value: '${_catalogs.fronts.length}',
+                  statusLabel: context.strings.t('admin.catalog'),
+                ),
+                TelemetryTile(
+                  label: context.strings.t('admin.crews'),
+                  value: '${_catalogs.crews.length}',
+                  statusLabel: context.strings.t('admin.catalog'),
+                ),
+                TelemetryTile(
+                  label: context.strings.t('admin.incidents'),
+                  value: '${_catalogs.incidentCategories.length}',
+                  statusLabel: '$sensitiveCategories sensibles',
+                ),
+                TelemetryTile(
+                  label: context.strings.t('admin.permissions'),
+                  value: '${widget.session.permissions.length}',
+                  statusLabel: context.strings.t('admin.current_session'),
+                ),
+              ],
+            ),
+          if (!compact) const SizedBox(height: 20),
+          if (!compact) ...[
+            _SessionAccessPanel(session: widget.session),
+            const SizedBox(height: 16),
+          ],
           _CatalogPanel(
-            title: 'Frentes operativos',
-            emptyMessage: 'No hay frentes en cache.',
+            title: context.strings.t('admin.operational_fronts'),
+            emptyMessage: context.strings.t('admin.no_fronts'),
             options: _catalogs.fronts,
             canManage: _canManageCatalogs && !_isSaving,
             onCreate: () => _openCatalogEditor(
               kind: AdminCatalogKind.front,
-              title: 'Nuevo frente',
+              title: context.strings.t('admin.new_front'),
             ),
             onEdit: (option) => _openCatalogEditor(
               kind: AdminCatalogKind.front,
-              title: 'Editar frente',
+              title: context.strings.t('admin.edit_front'),
               option: option,
             ),
             onDelete: (option) => _deleteCatalogOption(
@@ -171,17 +178,17 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
           ),
           const SizedBox(height: 16),
           _CatalogPanel(
-            title: 'Cuadrillas',
-            emptyMessage: 'No hay cuadrillas en cache.',
+            title: context.strings.t('admin.crews'),
+            emptyMessage: context.strings.t('admin.no_crews'),
             options: _catalogs.crews,
             canManage: _canManageCatalogs && !_isSaving,
             onCreate: () => _openCatalogEditor(
               kind: AdminCatalogKind.crew,
-              title: 'Nueva cuadrilla',
+              title: context.strings.t('admin.new_crew'),
             ),
             onEdit: (option) => _openCatalogEditor(
               kind: AdminCatalogKind.crew,
-              title: 'Editar cuadrilla',
+              title: context.strings.t('admin.edit_crew'),
               option: option,
             ),
             onDelete: (option) => _deleteCatalogOption(
@@ -191,18 +198,18 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
           ),
           const SizedBox(height: 16),
           _CatalogPanel(
-            title: 'Categorias de incidencia',
-            emptyMessage: 'No hay categorias en cache.',
+            title: context.strings.t('admin.incident_categories'),
+            emptyMessage: context.strings.t('admin.no_categories'),
             options: _catalogs.incidentCategories,
             canManage: _canManageCatalogs && !_isSaving,
             showSensitivity: true,
             onCreate: () => _openCatalogEditor(
               kind: AdminCatalogKind.incidentCategory,
-              title: 'Nueva categoria',
+              title: context.strings.t('admin.new_category'),
             ),
             onEdit: (option) => _openCatalogEditor(
               kind: AdminCatalogKind.incidentCategory,
-              title: 'Editar categoria',
+              title: context.strings.t('admin.edit_category'),
               option: option,
             ),
             onDelete: (option) => _deleteCatalogOption(
@@ -270,7 +277,7 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
         return;
       }
       setState(() {
-        _errorMessage = 'No fue posible guardar catalogo: $error';
+        _errorMessage = error.toString();
       });
     } finally {
       if (mounted) {
@@ -288,18 +295,20 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Eliminar ${option.code}'),
+        title: Text(context.strings
+            .t('admin.delete_title')
+            .replaceAll('{code}', option.code)),
         content: Text(
-          'Esta accion falla si el catalogo ya esta usado por turnos o incidencias.',
+          context.strings.t('admin.delete_warning'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancelar'),
+            child: Text(context.strings.t('common.cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Eliminar'),
+            child: Text(context.strings.t('common.delete')),
           ),
         ],
       ),
@@ -325,7 +334,7 @@ class _MobileAdminScreenState extends State<MobileAdminScreen> {
         return;
       }
       setState(() {
-        _errorMessage = 'No fue posible eliminar catalogo: $error';
+        _errorMessage = error.toString();
       });
     } finally {
       if (mounted) {
@@ -343,19 +352,21 @@ class _AdminHero extends StatelessWidget {
     required this.catalogCount,
     required this.isLoading,
     required this.canManageCatalogs,
+    required this.compact,
   });
 
   final AuthSession session;
   final int catalogCount;
   final bool isLoading;
   final bool canManageCatalogs;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final ops = context.operationalTheme;
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(compact ? 14 : 18),
       decoration: BoxDecoration(
         color: ops.heroAlt,
         borderRadius: BorderRadius.circular(8),
@@ -372,20 +383,22 @@ class _AdminHero extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SectionEyebrow(
-                      'Mobile admin',
+                      context.strings.t('admin.hero_eyebrow'),
                       color: Colors.white.withValues(alpha: 0.74),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       session.userName,
-                      style:
-                          Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                color: Colors.white,
-                              ),
+                      style: (compact
+                              ? Theme.of(context).textTheme.titleLarge
+                              : Theme.of(context).textTheme.headlineMedium)
+                          ?.copyWith(
+                        color: Colors.white,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '${session.email} · ${session.roles.join(', ')}',
+                      '${session.email} - ${session.roles.join(', ')}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Colors.white.withValues(alpha: 0.78),
                           ),
@@ -396,10 +409,10 @@ class _AdminHero extends StatelessWidget {
               const SizedBox(width: 12),
               StatusBadge(
                 label: isLoading
-                    ? 'Loading'
+                    ? context.strings.t('admin.loading')
                     : canManageCatalogs
-                        ? 'Editable'
-                        : 'Read only',
+                        ? context.strings.t('admin.editable')
+                        : context.strings.t('admin.read_only'),
                 active: true,
                 color: isLoading
                     ? ops.warning
@@ -414,26 +427,39 @@ class _AdminHero extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: HeroSignal(
-                  value: '$catalogCount',
-                  label: 'Catalogs',
-                  emphasisColor: ops.accentStrong,
+          SizedBox(height: compact ? 12 : 18),
+          if (compact)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusBadge(
+                  label: '$catalogCount ${context.strings.t('admin.catalogs')}',
+                  active: true,
+                  color: ops.accentStrong,
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: HeroSignal(
-                  value: '${session.permissions.length}',
-                  label: 'Grants',
-                  emphasisColor: Colors.white,
+              ],
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: HeroSignal(
+                    value: '$catalogCount',
+                    label: context.strings.t('admin.catalogs'),
+                    emphasisColor: ops.accentStrong,
+                  ),
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HeroSignal(
+                    value: '${session.permissions.length}',
+                    label: context.strings.t('admin.grants'),
+                    emphasisColor: Colors.white,
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );
@@ -449,16 +475,15 @@ class _SessionAccessPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 600;
     return OperationalSurface(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionEyebrow('Seguridad de sesion'),
+          SectionEyebrow(context.strings.t('admin.session_security')),
           const SizedBox(height: 8),
-          Text(
-            'Roles y permisos activos',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
+          Text(context.strings.t('admin.active_roles'),
+              style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -471,21 +496,23 @@ class _SessionAccessPanel extends StatelessWidget {
                   icon: Icons.verified_user,
                 ),
               ),
-              ...session.permissions.map(
-                (permission) => StatusBadge(
-                  label: permission,
-                  icon: Icons.key,
+              if (!compact)
+                ...session.permissions.map(
+                  (permission) => StatusBadge(
+                    label: permission,
+                    icon: Icons.key,
+                  ),
                 ),
-              ),
             ],
           ),
-          const SizedBox(height: 14),
-          OperationalHintCard(
-            icon: Icons.admin_panel_settings_outlined,
-            color: context.operationalTheme.accent,
-            message:
-                'Usuarios, roles y grants se administran solo desde la consola web de seguridad. Mobile queda acotado a lectura de sesion y catalogos operativos.',
-          ),
+          if (!compact) ...[
+            const SizedBox(height: 14),
+            OperationalHintCard(
+              icon: Icons.admin_panel_settings_outlined,
+              color: context.operationalTheme.accent,
+              message: context.strings.t('admin.security_web_only'),
+            ),
+          ],
         ],
       ),
     );
@@ -519,7 +546,7 @@ class _CatalogPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionEyebrow('Catalogo'),
+          SectionEyebrow(context.strings.t('admin.catalog')),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -533,7 +560,7 @@ class _CatalogPanel extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: onCreate,
                     icon: const Icon(Icons.add),
-                    label: const Text('Agregar'),
+                    label: Text(context.strings.t('admin.add')),
                   ),
                 ),
             ],
@@ -597,18 +624,24 @@ class _CatalogRow extends StatelessWidget {
           ),
           if (showSensitivity)
             StatusBadge(
-              label: option.isSensitiveDefault ? 'Sensible' : 'Estandar',
+              label: option.isSensitiveDefault
+                  ? context.strings.t('common.sensitive')
+                  : context.strings.t('admin.standard'),
               active: option.isSensitiveDefault,
               color: option.isSensitiveDefault ? ops.warning : ops.accent,
             ),
           if (canManage) ...[
             IconButton(
-              tooltip: 'Editar ${option.code}',
+              tooltip: context.strings
+                  .t('admin.edit_title')
+                  .replaceAll('{code}', option.code),
               onPressed: onEdit,
               icon: const Icon(Icons.edit),
             ),
             IconButton(
-              tooltip: 'Eliminar ${option.code}',
+              tooltip: context.strings
+                  .t('admin.delete_title')
+                  .replaceAll('{code}', option.code),
               onPressed: onDelete,
               icon: const Icon(Icons.delete_outline),
             ),
@@ -668,25 +701,26 @@ class _CatalogEditorDialogState extends State<_CatalogEditorDialog> {
           children: [
             TextFormField(
               controller: _codeController,
-              decoration: const InputDecoration(
-                labelText: 'Codigo',
-                helperText: 'Solo letras, numeros, guion y guion bajo.',
+              decoration: InputDecoration(
+                labelText: context.strings.t('admin.code'),
+                helperText: context.strings.t('admin.code_hint'),
               ),
               validator: _requiredCatalogCode,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _labelController,
-              decoration: const InputDecoration(labelText: 'Nombre visible'),
+              decoration: InputDecoration(
+                  labelText: context.strings.t('admin.display_name')),
               validator: (value) => value == null || value.trim().isEmpty
-                  ? 'Campo obligatorio.'
+                  ? context.strings.t('admin.required')
                   : null,
             ),
             if (showSensitivity) ...[
               const SizedBox(height: 12),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Sensible por defecto'),
+                title: Text(context.strings.t('admin.sensitive_default')),
                 value: _isSensitiveDefault,
                 onChanged: (value) {
                   setState(() {
@@ -701,11 +735,11 @@ class _CatalogEditorDialogState extends State<_CatalogEditorDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancelar'),
+          child: Text(context.strings.t('common.cancel')),
         ),
         FilledButton(
           onPressed: _submit,
-          child: const Text('Guardar'),
+          child: Text(context.strings.t('common.save')),
         ),
       ],
     );
@@ -714,10 +748,10 @@ class _CatalogEditorDialogState extends State<_CatalogEditorDialog> {
   String? _requiredCatalogCode(String? value) {
     final code = value?.trim() ?? '';
     if (code.isEmpty) {
-      return 'Campo obligatorio.';
+      return context.strings.t('admin.required');
     }
     if (!RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(code)) {
-      return 'Usa solo letras, numeros, guion y guion bajo.';
+      return context.strings.t('admin.code_invalid');
     }
     return null;
   }

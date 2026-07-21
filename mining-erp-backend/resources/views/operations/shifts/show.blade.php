@@ -7,7 +7,7 @@
 @section('content')
     <section class="forge-header">
         <div class="flex flex-col gap-3">
-            <span class="forge-eyebrow">Shift detail surface</span>
+            <span class="forge-eyebrow">Detalle de turno</span>
             <h1 class="forge-title">{{ $shift->shift_code }} / {{ $shift->front_id }}</h1>
             <p class="forge-subtitle">
                 Vista de contexto completo para revisar el turno sin depender del API raw:
@@ -18,11 +18,11 @@
         <div class="forge-button-row">
             <a href="{{ route('operations.shifts.index') }}" class="forge-button">
                 <span class="material-symbols-outlined text-[1rem]">arrow_back</span>
-                Back to ledger
+                Volver a bitacora
             </a>
             <a href="{{ route('operations.validation.index') }}" class="forge-button forge-button--primary">
                 <span class="material-symbols-outlined text-[1rem]">analytics</span>
-                Open validation board
+                Abrir validacion
             </a>
         </div>
     </section>
@@ -41,18 +41,18 @@
     </section>
 
     <section class="forge-grid forge-grid--content">
-        <x-console.panel title="Shift overview" subtitle="Primary operational attributes and derived validation readiness">
+        <x-console.panel title="Resumen de turno" subtitle="Atributos operativos y estado de validacion">
             <div class="forge-detail-grid">
                 <div class="forge-module-item">
                     <strong>Supervisor</strong>
                     <p class="forge-module-item__detail">{{ $shift->supervisor_name }}</p>
                 </div>
                 <div class="forge-module-item">
-                    <strong>Crew</strong>
+                    <strong>Cuadrilla</strong>
                     <p class="forge-module-item__detail forge-mono">{{ $shift->crew_name }}</p>
                 </div>
                 <div class="forge-module-item">
-                    <strong>Status</strong>
+                    <strong>Estado</strong>
                     <p class="forge-module-item__detail">
                         <x-console.status-pill :tone="$shift->status === 'closed' ? 'success' : 'warning'" :label="$shift->status" />
                     </p>
@@ -68,22 +68,22 @@
 
             @if ($shift->notes)
                 <div class="forge-module-item">
-                    <strong>Shift notes</strong>
+                    <strong>Notas del turno</strong>
                     <p class="forge-module-item__detail">{{ $shift->notes }}</p>
                 </div>
             @endif
         </x-console.panel>
 
-        <x-console.panel title="Validation review" subtitle="Current persisted review plus direct action when the user has permission">
+        <x-console.panel title="Revision de validacion" subtitle="Revision actual y accion directa cuando el usuario tiene permiso">
             <div class="forge-health-list">
                 <article class="forge-health-item">
                     <span class="material-symbols-outlined text-[1.15rem] {{ $shift->validation?->decision === 'approved' ? 'forge-accent-success' : 'forge-accent-warning' }}">
                         {{ $shift->validation?->decision === 'approved' ? 'verified' : 'pending_actions' }}
                     </span>
                     <div class="flex flex-col gap-1">
-                        <strong>{{ $shift->validation?->decision ?? 'pending' }}</strong>
+                        <strong>{{ ['pending' => 'pendiente', 'approved' => 'aprobado', 'rework' => 'retrabajo'][$shift->validation?->decision ?? 'pending'] ?? 'pendiente' }}</strong>
                         <span class="forge-health-item__detail forge-mono">
-                            {{ $shift->validation?->reviewer?->name ?? 'No reviewer yet' }}
+                            {{ $shift->validation?->reviewer?->name ?? 'Sin revisor todavia' }}
                             @if ($shift->validation?->reviewed_at)
                                 / {{ $shift->validation->reviewed_at->format('Y-m-d H:i') }}
                             @endif
@@ -104,21 +104,21 @@
                             <select name="decision" class="forge-input" required>
                                 @foreach (['pending', 'approved', 'rework'] as $decision)
                                     <option value="{{ $decision }}" @selected(($shift->validation?->decision ?? 'pending') === $decision)>
-                                        {{ $decision }}
+                                        {{ ['pending' => 'pendiente', 'approved' => 'aprobado', 'rework' => 'retrabajo'][$decision] }}
                                     </option>
                                 @endforeach
                             </select>
                         </label>
 
                         <label class="forge-field">
-                            <span class="forge-field__label">Notes</span>
+                            <span class="forge-field__label">Notas</span>
                             <textarea name="notes" rows="4" class="forge-input">{{ $shift->validation?->notes }}</textarea>
                         </label>
 
                         <div class="forge-button-row">
                             <button type="submit" class="forge-button forge-button--primary">
                                 <span class="material-symbols-outlined text-[1rem]">save</span>
-                                Save review
+                                Guardar revision
                             </button>
                         </div>
                     </form>
@@ -130,65 +130,65 @@
     @auth
         <section class="forge-grid forge-grid--content">
             @if (auth()->user()->hasPermission('shift.capture.production'))
-                <x-console.panel title="Register production" subtitle="Basic web capture for operators and supervisors">
+                <x-console.panel title="Registrar produccion" subtitle="Captura web basica para operadores y supervisores">
                     <form method="POST" action="{{ route('operations.shifts.production.store', $shift) }}" class="forge-form">
                         @csrf
                         <label class="forge-field">
-                            <span class="forge-field__label">Metric type</span>
+                            <span class="forge-field__label">Tipo de metrica</span>
                             <select name="metric_type" class="forge-input" required>
-                                @foreach (['volume' => 'Volume', 'advance' => 'Advance', 'equipment_hours' => 'Equipment hours'] as $value => $label)
+                                @foreach (['volume' => 'Volumen', 'advance' => 'Avance', 'equipment_hours' => 'Horas de equipo'] as $value => $label)
                                     <option value="{{ $value }}">{{ $label }}</option>
                                 @endforeach
                             </select>
                         </label>
                         <label class="forge-field">
-                            <span class="forge-field__label">Quantity</span>
+                            <span class="forge-field__label">Cantidad</span>
                             <input type="number" step="0.01" min="0.01" name="quantity" class="forge-input" required>
                         </label>
                         <label class="forge-field">
-                            <span class="forge-field__label">Unit</span>
+                            <span class="forge-field__label">Unidad</span>
                             <select name="unit" class="forge-input" required>
-                                @foreach (['m3', 'meters', 'hours'] as $unit)
-                                    <option value="{{ $unit }}">{{ $unit }}</option>
-                                @endforeach
+                                <option value="m3">m3</option>
+                                <option value="meters">metros</option>
+                                <option value="hours">horas</option>
                             </select>
                         </label>
                         <label class="forge-field">
-                            <span class="forge-field__label">Notes</span>
+                            <span class="forge-field__label">Notas</span>
                             <textarea name="notes" rows="3" class="forge-input"></textarea>
                         </label>
                         <div class="forge-button-row">
-                            <button type="submit" class="forge-button forge-button--primary">Save production</button>
+                            <button type="submit" class="forge-button forge-button--primary">Guardar produccion</button>
                         </div>
                     </form>
                 </x-console.panel>
             @endif
 
             @if (auth()->user()->hasPermission('shift.capture.incident'))
-                <x-console.panel title="Register incident" subtitle="Quick operational issue capture without leaving the detail context">
+                <x-console.panel title="Registrar incidencia" subtitle="Captura rapida de eventos operativos sin salir del turno">
                     <form method="POST" action="{{ route('operations.shifts.incident.store', $shift) }}" class="forge-form">
                         @csrf
                         <label class="forge-field">
-                            <span class="forge-field__label">Category</span>
+                            <span class="forge-field__label">Categoria</span>
                             <select name="category" class="forge-input" required>
-                                @foreach (['safety', 'operations', 'maintenance'] as $category)
-                                    <option value="{{ $category }}">{{ $category }}</option>
-                                @endforeach
+                                <option value="safety">Seguridad</option>
+                                <option value="operations">Operaciones</option>
+                                <option value="maintenance">Mantenimiento</option>
                             </select>
                         </label>
                         <label class="forge-field">
-                            <span class="forge-field__label">Description</span>
+                            <span class="forge-field__label">Descripcion</span>
                             <textarea name="description" rows="4" class="forge-input" required></textarea>
                         </label>
                         <label class="forge-field">
-                            <span class="forge-field__label">Sensitive</span>
+                            <span class="forge-field__label">Sensible</span>
                             <select name="is_sensitive" class="forge-input">
                                 <option value="0">No</option>
-                                <option value="1">Yes</option>
+                                <option value="1">Si</option>
                             </select>
                         </label>
                         <div class="forge-button-row">
-                            <button type="submit" class="forge-button forge-button--primary">Save incident</button>
+                            <button type="submit" class="forge-button forge-button--primary">Guardar incidencia</button>
                         </div>
                     </form>
                 </x-console.panel>
@@ -196,24 +196,24 @@
         </section>
 
         @if (auth()->user()->hasPermission('shift.capture.evidence'))
-            <x-console.panel title="Upload evidence" subtitle="Attach a file to the shift or to a specific incident">
+            <x-console.panel title="Subir evidencia" subtitle="Adjunta un archivo al turno o a una incidencia especifica">
                 <form method="POST" action="{{ route('operations.shifts.evidence.store', $shift) }}" enctype="multipart/form-data" class="forge-form">
                     @csrf
                     <label class="forge-field">
-                        <span class="forge-field__label">File</span>
+                        <span class="forge-field__label">Archivo</span>
                         <input type="file" name="file" class="forge-input" required>
                     </label>
                     <label class="forge-field">
                         <span class="forge-field__label">Incident</span>
                         <select name="shift_incident_id" class="forge-input">
-                            <option value="">General shift evidence</option>
+                            <option value="">Evidencia general del turno</option>
                             @foreach ($shift->incidents as $incident)
                                 <option value="{{ $incident->id }}">#{{ $incident->id }} · {{ $incident->category }}</option>
                             @endforeach
                         </select>
                     </label>
                     <div class="forge-button-row">
-                        <button type="submit" class="forge-button forge-button--primary">Upload evidence</button>
+                        <button type="submit" class="forge-button forge-button--primary">Subir evidencia</button>
                     </div>
                 </form>
             </x-console.panel>
@@ -232,10 +232,10 @@
                     <table class="forge-table">
                         <thead>
                             <tr>
-                                <th>Metric</th>
-                                <th>Quantity</th>
-                                <th>Unit</th>
-                                <th>Notes</th>
+                                <th>Metrica</th>
+                                <th>Cantidad</th>
+                                <th>Unidad</th>
+                                <th>Notas</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -281,23 +281,23 @@
         </x-console.panel>
     </section>
 
-    <x-console.panel title="Evidence ledger" subtitle="Uploaded files linked to incidents or general shift support">
+    <x-console.panel title="Bitacora de evidencias" subtitle="Archivos ligados a incidencias o al soporte general del turno">
         @if ($shift->evidences->isEmpty())
             <div class="forge-module-item">
-                <strong>No evidence uploaded</strong>
-                <p class="forge-module-item__detail">Evidence is required to close gaps between incidents and validation.</p>
+                <strong>No hay evidencia cargada</strong>
+                <p class="forge-module-item__detail">La evidencia ayuda a cerrar brechas entre incidencias y validacion.</p>
             </div>
         @else
             <div class="forge-table-wrap">
                 <table class="forge-table">
                     <thead>
                         <tr>
-                            <th>File</th>
-                            <th>Incident</th>
-                            <th>Type</th>
-                            <th>Size</th>
-                            <th>Stored path</th>
-                            <th>Actions</th>
+                            <th>Archivo</th>
+                            <th>Incidencia</th>
+                            <th>Tipo</th>
+                            <th>Tamano</th>
+                            <th>Ruta almacenada</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -311,7 +311,7 @@
                                 <td>
                                     <div class="flex flex-col gap-2">
                                         <a href="{{ route('operations.shifts.evidence.download', [$shift, $evidence]) }}" class="forge-button">
-                                            Download
+                                            Descargar
                                         </a>
                                         @auth
                                             @if (auth()->user()->hasPermission('shift.capture.evidence'))
@@ -321,7 +321,7 @@
                                                     <label class="forge-field">
                                                         <span class="forge-field__label">Relink</span>
                                                         <select name="shift_incident_id" class="forge-input">
-                                                            <option value="">General shift evidence</option>
+                                                            <option value="">Evidencia general del turno</option>
                                                             @foreach ($shift->incidents as $incident)
                                                                 <option value="{{ $incident->id }}" @selected($evidence->shift_incident_id === $incident->id)>
                                                                     #{{ $incident->id }} · {{ $incident->category }}

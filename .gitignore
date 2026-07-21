@@ -43,3 +43,4 @@ Thumbs.db
 
 # Temp / lock files
 *.~lock.*
+.claude/

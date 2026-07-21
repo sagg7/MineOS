@@ -2,6 +2,10 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_evidence.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_production.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/advance_measurement_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_blasting_report_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/haulage_record_summary.dart';
 
 final class ShiftSummary {
   const ShiftSummary({
@@ -19,6 +23,10 @@ final class ShiftSummary {
     this.incidents = const [],
     this.evidences = const [],
     this.productions = const [],
+    this.segments = const [],
+    this.capturedMeasurements = const [],
+    this.haulageRecords = const [],
+    this.blastingReport,
     this.validation,
   });
 
@@ -36,5 +44,9 @@ final class ShiftSummary {
   final List<ShiftIncident> incidents;
   final List<ShiftEvidence> evidences;
   final List<ShiftProduction> productions;
+  final List<ShiftSegmentSummary> segments;
+  final List<AdvanceMeasurementSummary> capturedMeasurements;
+  final ShiftBlastingReportSummary? blastingReport;
+  final List<HaulageRecordSummary> haulageRecords;
   final ShiftValidation? validation;
 }

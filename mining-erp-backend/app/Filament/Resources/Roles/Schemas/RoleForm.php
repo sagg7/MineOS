@@ -6,6 +6,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\Component;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Grid;
@@ -29,8 +30,10 @@ class RoleForm
                     ->maxLength(255),
                 Section::make(__('panel.resources.roles.matrix.title'))
                     ->description(__('panel.resources.roles.matrix.description'))
+                    ->extraAttributes(['class' => 'mineos-permission-matrix-section'])
                     ->schema([
-                        Grid::make(5)
+                        Grid::make(['default' => 5])
+                            ->extraAttributes(['class' => 'mineos-permission-matrix-grid'])
                             ->schema(static::crudMatrixSchema()),
                     ]),
                 CheckboxList::make('additional_permissions')
@@ -119,6 +122,42 @@ class RoleForm
                     'delete' => 'validations.delete',
                 ],
             ],
+            'shift_segments' => [
+                'label' => __('panel.resources.shift_segments.plural'),
+                'permissions' => [
+                    'create' => 'shift_segments.create',
+                    'view' => 'shift_segments.view',
+                    'update' => 'shift_segments.update',
+                    'delete' => 'shift_segments.delete',
+                ],
+            ],
+            'advance_measurements' => [
+                'label' => __('panel.resources.advance_measurements.plural'),
+                'permissions' => [
+                    'create' => 'advance_measurements.create',
+                    'view' => 'advance_measurements.view',
+                    'update' => 'advance_measurements.update',
+                    'delete' => 'advance_measurements.delete',
+                ],
+            ],
+            'blasting_reports' => [
+                'label' => __('panel.resources.blasting_reports.plural'),
+                'permissions' => [
+                    'create' => 'blasting_reports.create',
+                    'view' => 'blasting_reports.view',
+                    'update' => 'blasting_reports.update',
+                    'delete' => 'blasting_reports.delete',
+                ],
+            ],
+            'haulage_records' => [
+                'label' => __('panel.resources.haulage_records.plural'),
+                'permissions' => [
+                    'create' => 'haulage_records.create',
+                    'view' => 'haulage_records.view',
+                    'update' => 'haulage_records.update',
+                    'delete' => 'haulage_records.delete',
+                ],
+            ],
             'fronts' => [
                 'label' => __('panel.resources.catalogs.fronts.plural'),
                 'permissions' => [
@@ -173,6 +212,33 @@ class RoleForm
                     'delete' => 'payments.rates.delete',
                 ],
             ],
+            'payroll_periods' => [
+                'label' => __('panel.resources.payroll_periods.plural'),
+                'permissions' => [
+                    'create' => 'payroll.periods.create',
+                    'view' => 'payroll.periods.view',
+                    'update' => 'payroll.periods.update',
+                    'delete' => 'payroll.periods.delete',
+                ],
+            ],
+            'payroll_runs' => [
+                'label' => __('panel.resources.payroll_runs.plural'),
+                'permissions' => [
+                    'create' => 'payroll.runs.create',
+                    'view' => 'payroll.runs.view',
+                    'update' => 'payroll.runs.update',
+                    'delete' => 'payroll.runs.delete',
+                ],
+            ],
+            'payroll_acknowledgements' => [
+                'label' => __('panel.resources.payroll_acknowledgements.plural'),
+                'permissions' => [
+                    'create' => 'payroll.acknowledgements.create',
+                    'view' => 'payroll.acknowledgements.view',
+                    'update' => 'payroll.acknowledgements.update',
+                    'delete' => 'payroll.acknowledgements.delete',
+                ],
+            ],
             'equipment' => [
                 'label' => __('panel.resources.equipment.plural'),
                 'permissions' => [
@@ -180,6 +246,15 @@ class RoleForm
                     'view' => 'equipment.consumptions.view',
                     'update' => 'equipment.consumptions.update',
                     'delete' => 'equipment.consumptions.delete',
+                ],
+            ],
+            'warehouse_allocations' => [
+                'label' => __('panel.resources.warehouse_allocations.plural'),
+                'permissions' => [
+                    'create' => 'warehouse.allocations.create',
+                    'view' => 'warehouse.allocations.view',
+                    'update' => 'warehouse.allocations.update',
+                    'delete' => 'warehouse.allocations.delete',
                 ],
             ],
             'warehouse' => [
@@ -200,6 +275,15 @@ class RoleForm
                     'delete' => 'purchases.requests.delete',
                 ],
             ],
+            'supply_items' => [
+                'label' => __('panel.resources.supply_items.plural'),
+                'permissions' => [
+                    'create' => 'supply.items.create',
+                    'view' => 'supply.items.view',
+                    'update' => 'supply.items.update',
+                    'delete' => 'supply.items.delete',
+                ],
+            ],
             'environment' => [
                 'label' => __('panel.resources.environment.plural'),
                 'permissions' => [
@@ -207,6 +291,51 @@ class RoleForm
                     'view' => 'environment.findings.view',
                     'update' => 'environment.findings.update',
                     'delete' => 'environment.findings.delete',
+                ],
+            ],
+            'employees' => [
+                'label' => __('panel.resources.employees.plural'),
+                'permissions' => [
+                    'create' => 'employees.create',
+                    'view' => 'employees.view',
+                    'update' => 'employees.update',
+                    'delete' => 'employees.delete',
+                ],
+            ],
+            'employee_documents' => [
+                'label' => __('panel.resources.employee_documents.plural'),
+                'permissions' => [
+                    'create' => 'employee.documents.create',
+                    'view' => 'employee.documents.view',
+                    'update' => 'employee.documents.update',
+                    'delete' => 'employee.documents.delete',
+                ],
+            ],
+            'safety_talks' => [
+                'label' => __('panel.resources.safety_talks.plural'),
+                'permissions' => [
+                    'create' => 'safety.talks.create',
+                    'view' => 'safety.talks.view',
+                    'update' => 'safety.talks.update',
+                    'delete' => 'safety.talks.delete',
+                ],
+            ],
+            'training_sessions' => [
+                'label' => __('panel.resources.training_sessions.plural'),
+                'permissions' => [
+                    'create' => 'training.sessions.create',
+                    'view' => 'training.sessions.view',
+                    'update' => 'training.sessions.update',
+                    'delete' => 'training.sessions.delete',
+                ],
+            ],
+            'workflow_policies' => [
+                'label' => __('panel.resources.workflow_deadline_policies.plural'),
+                'permissions' => [
+                    'create' => 'workflow.policies.create',
+                    'view' => 'workflow.policies.view',
+                    'update' => 'workflow.policies.update',
+                    'delete' => 'workflow.policies.delete',
                 ],
             ],
             'reporting' => [
@@ -368,7 +497,7 @@ class RoleForm
     }
 
     /**
-     * @return array<int, \Filament\Forms\Components\Component>
+     * @return array<int, Component>
      */
     protected static function crudMatrixSchema(): array
     {

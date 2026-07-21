@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/data/api_shift_repository.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/data/offline_shift_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/data/shift_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_catalogs.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/offline_evidence_issue.dart';
@@ -34,6 +35,11 @@ final class ShiftDetailController extends ChangeNotifier {
   List<OfflineEvidenceIssue> _offlineEvidenceIssues = const [];
   List<OfflineEvidenceIssue> get offlineEvidenceIssues =>
       _offlineEvidenceIssues;
+
+  int get offlineEvidenceRetentionDays => switch (_repository) {
+        OfflineShiftRepository repository => repository.offlineEvidenceRetentionDays,
+        _ => 30,
+      };
 
   Future<void> load() async {
     _isLoading = true;
@@ -139,6 +145,34 @@ final class ShiftDetailController extends ChangeNotifier {
     }
   }
 
+  Future<bool> discardOfflineEvidenceIssue(OfflineEvidenceIssue issue) async {
+    if (_repository is! OfflineShiftRepository) {
+      _errorMessage = 'La limpieza offline no esta disponible en este modo.';
+      notifyListeners();
+      return false;
+    }
+
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await (_repository as OfflineShiftRepository)
+          .discardOfflineEvidenceIssue(issue);
+      _syncStatus = await _repository.getSyncStatus();
+      _offlineEvidenceIssues = await _repository.listOfflineEvidenceIssues(
+        shiftId: shiftId,
+      );
+      return true;
+    } on ShiftApiException catch (error) {
+      _errorMessage = error.message;
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<bool> relinkEvidence({
     required int evidenceId,
     int? shiftIncidentId,
@@ -228,6 +262,102 @@ final class ShiftDetailController extends ChangeNotifier {
     } on ShiftApiException catch (error) {
       _errorMessage = error.message;
 
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> addBlastingReport({
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _shift = await _repository.addBlastingReport(
+        shiftId: shiftId,
+        blastHoleCount: blastHoleCount,
+        blastHoleType: blastHoleType,
+        loadedHoleCount: loadedHoleCount,
+        fired: fired,
+        notes: notes,
+        photoBytes: photoBytes,
+        photoFileName: photoFileName,
+        clientRevision: _shift?.revision,
+      );
+      _syncStatus = await _repository.getSyncStatus();
+      return true;
+    } on ShiftApiException catch (error) {
+      _errorMessage = error.message;
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> addHaulageRecord({
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _shift = await _repository.addHaulageRecord(
+        shiftId: shiftId,
+        equipmentType: equipmentType,
+        operatorName: operatorName,
+        frontId: frontId,
+        bucketCount: bucketCount,
+        tripCount: tripCount,
+        notes: notes,
+        lines: lines,
+        clientRevision: _shift?.revision,
+      );
+      _syncStatus = await _repository.getSyncStatus();
+      return true;
+    } on ShiftApiException catch (error) {
+      _errorMessage = error.message;
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> closeSegment({
+    required int segmentId,
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      _shift = await _repository.closeSegment(
+        shiftId: shiftId,
+        segmentId: segmentId,
+        clientRevision: _shift?.revision,
+      );
+      _syncStatus = await _repository.getSyncStatus();
+      return true;
+    } on ShiftApiException catch (error) {
+      _errorMessage = error.message;
       return false;
     } finally {
       _isLoading = false;

@@ -13,6 +13,7 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_status.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_catalogs.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/presentation/shift_detail_screen.dart';
 
 void main() {
@@ -33,16 +34,34 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      for (var i = 0; i < 4; i += 1) {
-        await tester.drag(find.byType(ListView), const Offset(0, -260));
+      final evidenceFile = find.text('frente-norte.png', skipOffstage: false);
+      for (var i = 0; i < 28; i += 1) {
+        if (evidenceFile.evaluate().isNotEmpty) {
+          break;
+        }
+
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -260),
+        );
         await tester.pumpAndSettle();
       }
 
-      expect(find.text('Preview / descargar'), findsWidgets);
-      expect(find.text('Re-vincular'), findsWidgets);
+      expect(evidenceFile, findsWidgets);
 
-      final previewButton =
-          find.widgetWithText(OutlinedButton, 'Preview / descargar').first;
+      expect(
+        find.text('Ver o descargar', skipOffstage: false),
+        findsWidgets,
+      );
+      expect(find.text('Volver a vincular', skipOffstage: false), findsWidgets);
+
+      final previewButton = find
+          .widgetWithText(
+            OutlinedButton,
+            'Ver o descargar',
+            skipOffstage: false,
+          )
+          .first;
       await tester.ensureVisible(previewButton);
       await tester.pumpAndSettle();
       await tester.tap(previewButton);
@@ -54,12 +73,14 @@ void main() {
       await tester.tapAt(const Offset(8, 8));
       await tester.pumpAndSettle();
 
-      final relinkButton = find.widgetWithText(TextButton, 'Re-vincular').first;
+      final relinkButton = find
+          .widgetWithText(TextButton, 'Volver a vincular', skipOffstage: false)
+          .first;
       await tester.ensureVisible(relinkButton);
       await tester.pumpAndSettle();
       await tester.tap(relinkButton);
       await tester.pumpAndSettle();
-      expect(find.text('Re-vincular evidencia'), findsOneWidget);
+      expect(find.text('Volver a vincular evidencia'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Guardar'));
       await tester.pumpAndSettle();
@@ -67,7 +88,7 @@ void main() {
       expect(repository.relinkCalls, 1);
       expect(repository.lastRelinkEvidenceId, 51);
       expect(repository.lastRelinkIncidentId, 11);
-      expect(find.text('Evidencia re-vinculada.'), findsOneWidget);
+      expect(find.text('Evidencia vinculada.'), findsOneWidget);
     });
   });
 }
@@ -217,11 +238,26 @@ final class _EvidenceShiftRepository implements ShiftRepository {
 
   @override
   Future<ShiftSummary> create({
-    required String shiftCode,
     required String frontId,
     required String crewName,
     required String supervisorName,
     String? notes,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShiftSummary> startOperationalShift({
+    required String supervisorName,
+    required List<ShiftSegmentSummary> segments,
+    String? notes,
+    int? previousShiftId,
+    String? previousFrontId,
+    String? previousCrewCode,
+    double? previousAdvanceMeters,
+    double? previousMeasuredVolume,
+    String? previousMeasurementComments,
+    String? previousMeasuredAt,
   }) {
     throw UnimplementedError();
   }
@@ -255,6 +291,45 @@ final class _EvidenceShiftRepository implements ShiftRepository {
     required double quantity,
     required String unit,
     String? notes,
+    String? clientRevision,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShiftSummary> addBlastingReport({
+    required int shiftId,
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+    String? clientRevision,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShiftSummary> addHaulageRecord({
+    required int shiftId,
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+    String? clientRevision,
+  }) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShiftSummary> closeSegment({
+    required int shiftId,
+    required int segmentId,
     String? clientRevision,
   }) {
     throw UnimplementedError();

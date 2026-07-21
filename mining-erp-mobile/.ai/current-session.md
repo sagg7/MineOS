@@ -1,8 +1,8 @@
 # Current Session
 
-- Fecha: 2026-04-24 America/Denver
-- Fase: Decisiones operativas cerradas
-- Objetivo actual: dejar resueltos los criterios base de IAM cross-platform, retencion de conflictos/logs y merge parcial offline
+- Fecha: 2026-06-26 America/Denver
+- Fase: Ajustes operativos de flujo de turno
+- Objetivo actual: consolidar folio automatico de turno en backend y mantener mobile/documentacion alineados
 - Plan global: `../PROJECT_STATUS_AND_PLAN.md`
 - Alcance tocado:
   - `lib/src/core/theme/app_theme.dart`
@@ -83,6 +83,15 @@
   - `docs/continuity-protocol.md`
   - `.ai/current-session.md`
 - Ultimo cambio concreto: decisiones operativas aterrizadas en codigo y docs; mobile retiene conflictos 30 dias/200 items, `close` offline se reintenta una vez con revision actual si el turno sigue abierto, y web audit/conflicts ya leen logs rotados `laravel*.log`
+- Ultimo cambio concreto: `shift_code` ahora se genera en backend con formato `TUR-YYYYMMDD-####`, se ignora cualquier codigo legado enviado por cliente en altas de turno y mobile deja de enviarlo en sus requests de creacion.
+- Ultimo cambio concreto: topografia ya usa timestamp (`measured_at`) y foto opcional de evidencia en Filament; compras muestra el bloqueo operativo actual y equipo/consumos valida repartos de asignacion contra la cantidad total.
+- Ultimo cambio concreto: pre-nomina ya tiene pagina publica de revision/firma por token, los acuses pueden entregarse como `internal_link` o `whatsapp_link`, y la corrida no puede autorizarse mientras existan firmas pendientes.
+- Ultimo cambio concreto: detalle mobile ya muestra adjuntos offline pendientes vs descartados, permite limpiarlos manualmente desde la UI y deja explicita la retencion local de 30 dias.
+- Ultimo cambio concreto: el preview mobile de binarios no imagen ahora muestra texto inline cuando el archivo es textual y, para otros formatos, presenta una ruta temporal copiable en vez de solo un toast.
+- Ultimo cambio concreto: seguridad/cumplimiento en Filament ya exige evidencia fotografica para platicas y capacitaciones, la papeleria del empleado ya sube archivos reales y los metadatos se calculan automatico en modelo.
+- Ultimo cambio concreto: backend ya unifico la persistencia de alta de turno; `/shifts` y `/shift-operations/start` ahora comparten servicio para segmentos multiples y medicion del relevo previo, y ambos registran `operations.shift_created`.
+- Ultimo cambio concreto: periodos de pre-nomina ya soportan modo semanal operativo con dia de inicio configurable y calculo automatico de ventana de 7 dias, ademas del rango manual.
+- Ultimo cambio concreto: MineOS ya quedo desplegado en `https://mine.codeshore.net`, el health publico responde `200 OK`, mobile cambia su fallback por defecto a `https://mine.codeshore.net/api/v1` y el backend remoto ya tiene base/migraciones/seeders corriendo.
 - Validacion corrida:
   - `php artisan test tests/Feature/Operations/OperationsReportingTest.php tests/Feature/Operations/ShiftIndexTest.php`
   - `php artisan test tests/Feature/Operations`
@@ -107,12 +116,23 @@
   - `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/data/shift_operation_queue_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
   - `flutter build apk --release`
   - `php artisan test tests/Feature/Web/AuditConsoleTest.php tests/Feature/Web/ConflictConsoleTest.php`
+  - `php artisan test tests/Feature/Web/ExtendedModuleWorkflowTest.php`
+  - `php artisan test tests/Feature/Operations/OperationsReportingTest.php`
+  - `php artisan test tests/Feature/Web/FilamentPanelTest.php`
+  - `php artisan test tests/Feature/Web/ExtendedModuleWorkflowTest.php`
+  - `php artisan test tests/Feature/Web/FilamentPanelTest.php`
+  - `php artisan test tests/Feature/Operations/ShiftStoreTest.php tests/Feature/Operations/OperationalShiftStartTest.php tests/Feature/Operations/ShiftIndexTest.php`
+  - `php artisan test tests/Feature/Web/ExtendedModuleWorkflowTest.php`
+  - `php artisan test tests/Feature/Web/FilamentPanelTest.php`
+  - `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart`
+  - `flutter test test/features/shift_capture/presentation/shift_detail_evidence_test.dart`
+  - `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/presentation/shift_detail_evidence_test.dart`
   - Preview Android con screenshots en `.ai/screenshots/validation-04-after-login-submit.png` a `.ai/screenshots/validation-26-shift-detail.png`
   - Logcat reciente sin crash, `Segmentation fault`, `fatal` u overflow Flutter despues de la correccion visual
 - Riesgos o bloqueos:
-  - el centro de conflictos web depende hoy de `storage/logs/laravel*.log`; falta persistencia/historial estructurado de largo plazo en BD
-  - el centro de conflictos no tuvo conflicto real sembrado para abrirse desde UI durante esta corrida; web se cubre por feature test y mobile por widget test base
-  - la auditoria web depende hoy de `storage/logs/laravel*.log`; aun no hay almacenamiento estructurado ni retencion consultable por BD
-  - el preview mobile es inline solo para imagenes; PDF y otros binarios se descargan a archivo temporal local, pero aun no hay visor nativo embebido
-  - falta revisar adjuntos descartados/no sincronizados y politica de limpieza de binarios offline
-- Siguiente paso exacto: si se continua, mover el foco a persistencia estructurada de auditoria/conflictos y a la politica de binarios offline descartados
+  - aun no hay visor nativo embebido para PDF u otros binarios ricos; hoy quedan con ruta temporal copiable cuando no son texto ni imagen
+  - `flutter test` del paquete mobile quedo colgado por timeout del runner en esta sesion; no hubo evidencia de regresion funcional en backend, pero falta rerun limpio del lado Flutter
+  - en hosting compartido ya quedo pendiente cerrar el alta de cron para `schedule:run` y una estrategia estable de colas; el intento shell directo se rompio por expansion de asteriscos y falta reintentarlo por cPanel/API o con un archivo temporal mas controlado
+  - falta validacion final de login desde emulador contra `mine.codeshore.net`; el backend publico quedo arriba pero en esta sesion ya no hubo mas margen de aprobaciones para seguir con comandos remotos/dispositivo
+- Siguiente paso exacto: si se continua, mover el foco al visor nativo de binarios no imagen y a la experiencia de apertura de archivos descargados fuera de imagen
+- Siguiente paso exacto: revisar si conviene retirar por completo el campo/estado local de `shiftCode` en formularios mobile para simplificar UX de alta de turno

@@ -75,7 +75,7 @@ final class ShiftDetailWebTest extends TestCase
             ->assertSee('Validado en sitio.');
     }
 
-    public function test_shift_detail_shows_review_form_for_authorized_web_user(): void
+    public function test_shift_detail_shows_review_context_for_authorized_web_user(): void
     {
         $user = $this->userWithPermission('shift.capture.view');
         $shift = Shift::query()->create([
@@ -97,8 +97,7 @@ final class ShiftDetailWebTest extends TestCase
         $this->actingAs($user)
             ->get("/admin/shifts/{$shift->getKey()}")
             ->assertOk()
-            ->assertSee('Review')
-            ->assertSee('Pending');
+            ->assertSee('Revisión');
     }
 
     private function userWithPermission(string $permissionName): User

@@ -232,6 +232,7 @@ class ActionTile extends StatelessWidget {
     required this.onTap,
     this.highlight = false,
     this.caption,
+    this.compact = false,
     super.key,
   });
 
@@ -240,6 +241,7 @@ class ActionTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool highlight;
   final String? caption;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -256,7 +258,10 @@ class ActionTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(4),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 12 : 14,
+            vertical: compact ? 14 : 16,
+          ),
           decoration: BoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(4),
@@ -267,21 +272,26 @@ class ActionTile extends StatelessWidget {
           child: Row(
             children: [
               Icon(icon, color: foreground),
-              const SizedBox(width: 12),
+              SizedBox(width: compact ? 10 : 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      label.toUpperCase(),
+                      label,
+                      maxLines: compact ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: foreground,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     if (caption != null) ...[
-                      const SizedBox(height: 4),
+                      SizedBox(height: compact ? 2 : 4),
                       Text(
                         caption!,
+                        maxLines: compact ? 1 : 2,
+                        overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: foreground.withValues(alpha: 0.8),
                         ),

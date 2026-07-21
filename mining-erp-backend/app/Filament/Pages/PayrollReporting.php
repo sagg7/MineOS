@@ -2,8 +2,9 @@
 
 namespace App\Filament\Pages;
 
-use App\Modules\Payments\Models\OperationalPayment;
+use App\Modules\Payments\Support\PayrollReportingAggregator;
 use Filament\Pages\Page;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 use UnitEnum;
 
@@ -11,7 +12,7 @@ class PayrollReporting extends Page
 {
     protected string $view = 'filament.pages.payroll-reporting';
 
-    protected static string|\BackedEnum|null $navigationIcon = \Filament\Support\Icons\Heroicon::OutlinedCurrencyDollar;
+    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCurrencyDollar;
 
     protected static ?int $navigationSort = 11;
 
@@ -19,26 +20,7 @@ class PayrollReporting extends Page
 
     public function getSummary(): array
     {
-        $payments = OperationalPayment::query()->latest('id')->get();
-
-        return [
-            'draft_count' => $payments->where('status', 'draft')->count(),
-            'approved_count' => $payments->where('status', 'approved')->count(),
-            'rejected_count' => $payments->where('status', 'rejected')->count(),
-            'base_total' => round((float) $payments->sum('base_amount'), 2),
-            'final_total' => round((float) $payments->sum('final_amount'), 2),
-            'adjustment_total' => round((float) $payments->sum('adjustment_amount'), 2),
-            'front_totals' => $payments
-                ->groupBy('front_id')
-                ->map(fn ($group, $frontId): array => [
-                    'front_id' => $frontId ?: __('panel.common.na'),
-                    'payments' => $group->count(),
-                    'final_total' => round((float) $group->sum('final_amount'), 2),
-                    'approved' => $group->where('status', 'approved')->count(),
-                ])
-                ->sortByDesc('final_total')
-                ->values(),
-        ];
+        return app(PayrollReportingAggregator::class)->build();
     }
 
     public static function shouldRegisterNavigation(): bool

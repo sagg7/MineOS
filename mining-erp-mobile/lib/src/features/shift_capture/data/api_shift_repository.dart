@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:mining_erp_mobile_blueprint/src/core/network/api_runtime_config.dart';
+import 'package:mining_erp_mobile_blueprint/src/core/network/user_agent_client.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/data/shift_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/catalog_option.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/offline_evidence_issue.dart';
@@ -15,6 +16,11 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_production.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_status.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/advance_measurement_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/haulage_line_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/haulage_record_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_blasting_report_summary.dart';
 
 final class ApiShiftRepository implements ShiftRepository {
   ApiShiftRepository({
@@ -22,7 +28,7 @@ final class ApiShiftRepository implements ShiftRepository {
     http.Client? client,
     String? baseUrl,
   })  : _token = token,
-        _client = client ?? http.Client(),
+        _client = client ?? UserAgentClient(),
         _baseUrl = baseUrl ?? ApiRuntimeConfig.resolveBaseUrl();
 
   final String _token;
@@ -74,7 +80,6 @@ final class ApiShiftRepository implements ShiftRepository {
 
   @override
   Future<ShiftSummary> create({
-    required String shiftCode,
     required String frontId,
     required String crewName,
     required String supervisorName,
@@ -86,11 +91,14 @@ final class ApiShiftRepository implements ShiftRepository {
             Uri.parse('$_baseUrl/shifts'),
             headers: _headers(),
             body: jsonEncode({
-              'shift_code': shiftCode,
-              'front_id': frontId,
-              'crew_name': crewName,
               'supervisor_name': supervisorName,
               'notes': notes,
+              'segments': [
+                {
+                  'front_id': frontId,
+                  'crew_code': crewName,
+                },
+              ],
             }),
           )
           .timeout(const Duration(seconds: 10));
@@ -102,6 +110,78 @@ final class ApiShiftRepository implements ShiftRepository {
           response.statusCode,
           payload,
           fallbackMessage: 'No fue posible crear el turno.',
+        );
+      }
+
+      return _fromJson(payload['data'] as Map<String, dynamic>);
+    } on SocketException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on http.ClientException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on TimeoutException {
+      throw const ShiftApiException(
+        'La conexion con el backend tardo demasiado.',
+      );
+    }
+  }
+
+  @override
+  Future<ShiftSummary> startOperationalShift({
+    required String supervisorName,
+    required List<ShiftSegmentSummary> segments,
+    String? notes,
+    int? previousShiftId,
+    String? previousFrontId,
+    String? previousCrewCode,
+    double? previousAdvanceMeters,
+    double? previousMeasuredVolume,
+    String? previousMeasurementComments,
+    String? previousMeasuredAt,
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/shift-operations/start'),
+            headers: _headers(),
+            body: jsonEncode({
+              'supervisor_name': supervisorName,
+              'notes': notes,
+              'segments': segments
+                  .map(
+                    (segment) => {
+                      'front_id': segment.frontId,
+                      'crew_code': segment.crewCode,
+                      'notes': segment.notes,
+                    },
+                  )
+                  .toList(),
+              if (previousShiftId != null &&
+                  previousFrontId != null &&
+                  previousAdvanceMeters != null)
+                'previous_measurement': {
+                  'shift_id': previousShiftId,
+                  'front_id': previousFrontId,
+                  'crew_code': previousCrewCode,
+                  'advance_meters': previousAdvanceMeters,
+                  'measured_volume': previousMeasuredVolume,
+                  'comments': previousMeasurementComments,
+                  'measured_at': previousMeasuredAt,
+                },
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      final payload = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode >= 400) {
+        throw _exceptionFromPayload(
+          response.statusCode,
+          payload,
+          fallbackMessage: 'No fue posible iniciar el turno operacional.',
         );
       }
 
@@ -408,6 +488,171 @@ final class ApiShiftRepository implements ShiftRepository {
   }
 
   @override
+  Future<ShiftSummary> addBlastingReport({
+    required int shiftId,
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+    String? clientRevision,
+  }) async {
+    try {
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('$_baseUrl/shifts/$shiftId/blasting-report'),
+      )..headers.addAll(_multipartHeaders());
+      request.fields.addAll({
+        'blast_hole_count': '$blastHoleCount',
+        'blast_hole_type': blastHoleType,
+        'loaded_hole_count': '$loadedHoleCount',
+        'fired': '$fired',
+      });
+      if (notes != null) {
+        request.fields['notes'] = notes;
+      }
+      if (clientRevision != null) {
+        request.fields['client_revision'] = clientRevision;
+      }
+      if (photoBytes != null && photoFileName != null) {
+        request.files.add(
+          http.MultipartFile.fromBytes(
+            'photo',
+            photoBytes,
+            filename: photoFileName,
+          ),
+        );
+      }
+
+      final streamed =
+          await request.send().timeout(const Duration(seconds: 20));
+      final response = await http.Response.fromStream(streamed);
+      final payload = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode >= 400) {
+        throw _exceptionFromPayload(
+          response.statusCode,
+          payload,
+          fallbackMessage: 'No fue posible registrar la barrenacion.',
+        );
+      }
+
+      return _fromJson(payload['data'] as Map<String, dynamic>);
+    } on SocketException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on http.ClientException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on TimeoutException {
+      throw const ShiftApiException(
+        'La conexion con el backend tardo demasiado.',
+      );
+    }
+  }
+
+  @override
+  Future<ShiftSummary> addHaulageRecord({
+    required int shiftId,
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+    String? clientRevision,
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/shifts/$shiftId/haulage-records'),
+            headers: _headers(),
+            body: jsonEncode({
+              'equipment_type': equipmentType,
+              'operator_name': operatorName,
+              'front_id': frontId,
+              'bucket_count': bucketCount,
+              'trip_count': tripCount,
+              'notes': notes,
+              'lines': lines,
+              'client_revision': clientRevision,
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      final payload = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode >= 400) {
+        throw _exceptionFromPayload(
+          response.statusCode,
+          payload,
+          fallbackMessage: 'No fue posible registrar el acarreo.',
+        );
+      }
+
+      return _fromJson(payload['data'] as Map<String, dynamic>);
+    } on SocketException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on http.ClientException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on TimeoutException {
+      throw const ShiftApiException(
+        'La conexion con el backend tardo demasiado.',
+      );
+    }
+  }
+
+  @override
+  Future<ShiftSummary> closeSegment({
+    required int shiftId,
+    required int segmentId,
+    String? clientRevision,
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/shifts/$shiftId/segments/$segmentId/close'),
+            headers: _headers(),
+            body: jsonEncode({
+              'client_revision': clientRevision,
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      final payload = jsonDecode(response.body) as Map<String, dynamic>;
+
+      if (response.statusCode >= 400) {
+        throw _exceptionFromPayload(
+          response.statusCode,
+          payload,
+          fallbackMessage: 'No fue posible cerrar el frente activo.',
+        );
+      }
+
+      return _fromJson(payload['data'] as Map<String, dynamic>);
+    } on SocketException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on http.ClientException {
+      throw ShiftApiException(
+        'No se pudo conectar con el backend en $_baseUrl.',
+      );
+    } on TimeoutException {
+      throw const ShiftApiException(
+        'La conexion con el backend tardo demasiado.',
+      );
+    }
+  }
+
+  @override
   Future<ShiftSummary> close(
     int shiftId, {
     String? clientRevision,
@@ -620,6 +865,78 @@ final class ApiShiftRepository implements ShiftRepository {
               quantity: (item['quantity'] as num).toDouble(),
               unit: item['unit'] as String,
               notes: item['notes'] as String?,
+            ),
+          )
+          .toList(),
+      segments: (json['segments'] as List<dynamic>? ?? const [])
+          .map(
+            (item) => ShiftSegmentSummary(
+              id: item['id'] as int?,
+              sequence: item['sequence'] as int? ?? 1,
+              frontId: item['front_id'] as String,
+              crewCode: item['crew_code'] as String,
+              notes: item['notes'] as String?,
+              startedAt: item['started_at'] as String?,
+              endedAt: item['ended_at'] as String?,
+            ),
+          )
+          .toList(),
+      capturedMeasurements: (json['captured_measurements'] as List<dynamic>? ??
+              const [])
+          .map(
+            (item) => AdvanceMeasurementSummary(
+              id: item['id'] as int?,
+              shiftId: item['shift_id'] as int?,
+              frontId: item['front_id'] as String,
+              crewCode: item['crew_code'] as String?,
+              measuredAt: item['measured_at'] as String?,
+              advanceMeters: (item['advance_meters'] as num?)?.toDouble() ?? 0,
+              measuredVolume:
+                  (item['measured_volume'] as num?)?.toDouble() ?? 0,
+              comments: item['comments'] as String?,
+            ),
+          )
+          .toList(),
+      blastingReport: switch (json['blasting_report']) {
+        final Map<String, dynamic> item => ShiftBlastingReportSummary(
+            id: item['id'] as int,
+            blastHoleCount: item['blast_hole_count'] as int? ?? 0,
+            blastHoleType: item['blast_hole_type'] as String,
+            loadedHoleCount: item['loaded_hole_count'] as int? ?? 0,
+            fired: item['fired'] as bool? ?? false,
+            notes: item['notes'] as String?,
+            photoName: item['photo_name'] as String?,
+            photoMimeType: item['photo_mime_type'] as String?,
+            photoSizeBytes: item['photo_size_bytes'] as int?,
+            createdAt: item['created_at'] as String?,
+          ),
+        _ => null,
+      },
+      haulageRecords: (json['haulage_records'] as List<dynamic>? ?? const [])
+          .map(
+            (item) => HaulageRecordSummary(
+              id: item['id'] as int,
+              equipmentType: item['equipment_type'] as String,
+              operatorName: item['operator_name'] as String,
+              frontId: item['front_id'] as String?,
+              bucketCount: item['bucket_count'] as int?,
+              tripCount: item['trip_count'] as int?,
+              notes: item['notes'] as String?,
+              createdAt: item['created_at'] as String?,
+              lines: (item['lines'] as List<dynamic>? ?? const [])
+                  .map(
+                    (line) => HaulageLineSummary(
+                      id: line['id'] as int,
+                      originType: line['origin_type'] as String,
+                      originReference: line['origin_reference'] as String?,
+                      destinationType: line['destination_type'] as String,
+                      destinationReference:
+                          line['destination_reference'] as String?,
+                      tripCount: line['trip_count'] as int?,
+                      bucketCount: line['bucket_count'] as int?,
+                    ),
+                  )
+                  .toList(),
             ),
           )
           .toList(),

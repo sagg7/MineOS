@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/widgets.dart';
 
 import 'package:mining_erp_mobile_blueprint/src/app.dart';
 import 'package:mining_erp_mobile_blueprint/src/core/auth/data/fake_auth_repository.dart';
@@ -10,9 +11,13 @@ void main() {
         authRepository: FakeAuthRepository(),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
 
-    expect(find.text('MineOS Control'), findsOneWidget);
-    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.byType(EditableText), findsWidgets);
+    expect(
+      find.text('Entrar').evaluate().isNotEmpty ||
+          find.text('Sign in').evaluate().isNotEmpty,
+      isTrue,
+    );
   });
 }

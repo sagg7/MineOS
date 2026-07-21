@@ -33,7 +33,7 @@ final class ConflictConsoleTest extends TestCase
             str_contains($content, 'Monitor de Conflictos') || str_contains($content, 'Conflict monitor'),
         );
         $this->assertTrue(
-            str_contains($content, 'Todavia no hay conflictos de sincronizacion registrados.')
+            str_contains($content, 'Todavía no hay conflictos de sincronización registrados.')
                 || str_contains($content, 'No shift sync conflicts recorded yet.'),
         );
     }
@@ -45,14 +45,14 @@ final class ConflictConsoleTest extends TestCase
             'module' => 'operations',
             'level' => 'WARNING',
             'actor' => '7',
-            'message' => 'El turno cambio en servidor antes de aplicar la operacion.',
+            'message' => 'El turno cambio en servidor antes de aplicar la operación.',
             'context' => [
                 'operation_type' => 'production',
                 'shift_id' => 7,
                 'shift_code' => 'A-302',
                 'client_revision' => '2026-04-23T07:55:00Z',
                 'current_revision' => '2026-04-23T07:59:00Z',
-                'message' => 'El turno cambio en servidor antes de aplicar la operacion.',
+                'message' => 'El turno cambio en servidor antes de aplicar la operación.',
             ],
             'occurred_at' => '2026-04-23 08:00:00',
         ]);
@@ -78,9 +78,9 @@ final class ConflictConsoleTest extends TestCase
             ->assertOk()
             ->assertSee('A-302')
             ->assertSee('B-144')
-            ->assertSee('Produccion')
-            ->assertSee('Validacion')
-            ->assertSee('El turno cambio en servidor antes de aplicar la operacion.');
+            ->assertSee('Producción')
+            ->assertSee('Validación')
+            ->assertSee('El turno cambio en servidor antes de aplicar la operación.');
     }
 
     public function test_conflict_console_uses_structured_operational_event_ledger(): void

@@ -15,6 +15,12 @@ return [
         'already_closed' => 'The shift is already closed.',
         'evidence_same_shift' => 'Evidence must be linked to an incident from the same shift.',
         'production_open_only' => 'Production can only be recorded for open shifts.',
+        'blasting_open_only' => 'Blasting can only be recorded for open shifts.',
+        'blasting_loaded_exceeds_drilled' => 'Loaded holes cannot exceed the number of drilled holes.',
+        'blasting_fired_requires_loaded' => 'A blast cannot be marked as fired without loaded holes.',
+        'haulage_open_only' => 'Haulage can only be recorded for open shifts.',
+        'segment_close_open_only' => 'Segments can only be closed on open shifts.',
+        'close_requires_closed_segments' => 'The shift cannot be closed while active fronts remain open.',
     ],
     'validation' => [
         'approve_closed_only' => 'Only closed shifts can be approved.',

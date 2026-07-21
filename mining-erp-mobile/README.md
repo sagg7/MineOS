@@ -23,7 +23,7 @@ Si no mandas `--dart-define`, la app toma este fallback:
 
 Hoy ese valor es:
 
-- `http://10.0.2.2:8000/api/v1`
+- `https://mine.codeshore.net/api/v1`
 
 Si quieres cambiar el backend por codigo, modifica esa constante.
 Si quieres cambiarlo por entorno, usa `--dart-define`.
@@ -36,6 +36,7 @@ Si quieres cambiarlo por entorno, usa `--dart-define`.
 
 Ejemplos:
 
+- Produccion/demo actual: `flutter run -d emulator-5554 --dart-define=MINING_ERP_API_BASE_URL=https://mine.codeshore.net/api/v1`
 - Emulador Android con backend expuesto en host: `flutter run -d emulator-5554 --dart-define=MINING_ERP_API_BASE_URL=http://10.0.2.2:8000/api/v1`
 - Backend alterno: `flutter run --dart-define=MINING_ERP_API_BASE_URL=https://api.tu-dominio.com/api/v1`
 
@@ -44,6 +45,7 @@ Ejemplos:
 - Toda resolucion pasa por `AppEnvironment`.
 - La URL final se normaliza para evitar `/` al final.
 - Si el backend solo vive en un dominio local como `mining-erp-backend.test`, ese dominio tambien debe ser accesible desde el emulador o dispositivo.
+- El codigo de turno ya lo genera el backend; mobile solo envia los datos operativos del turno.
 
 ## Android
 - Application id actual: `com.mineos.mobile`

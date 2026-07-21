@@ -40,7 +40,7 @@ final class SecurityConsoleTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/system/security')
             ->assertOk()
-            ->assertSee('Security center')
+            ->assertSee('Bitácora de accesos')
             ->assertSee('Security Lead')
             ->assertSee('Reviewer')
             ->assertSee('Shift Validation Review');

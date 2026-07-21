@@ -178,7 +178,6 @@ El supervisor o capturista abre un turno para registrar actividad del frente.
 
 ### Origen
 
-- `shift_code`
 - `front_id`
 - `crew_name`
 - `supervisor_name`
@@ -198,6 +197,7 @@ El supervisor o capturista abre un turno para registrar actividad del frente.
 
 ### Como se procesa
 
+- El backend genera automaticamente el folio `shift_code`.
 - Se crea la cabecera del turno.
 - Se liga al usuario creador.
 - Queda como contenedor de incidencias, evidencias, produccion y validacion.

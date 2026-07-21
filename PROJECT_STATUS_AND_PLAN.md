@@ -18,6 +18,17 @@ Fecha: 2026-04-23 America/Denver
 - [x] Endpoints admin para CRUD de catalogos operativos con permiso `operations.catalogs.manage`.
 - [x] Consola web editable para catalogos operativos segun permiso `operations.catalogs.manage`.
 - [x] Payload de turnos expone `created_at`, `operational_date` y `revision`.
+- [x] El backend genera automaticamente `shift_code` para altas de turno y ya no depende de captura manual.
+- [x] El alta legacy `POST /api/v1/shifts` y el flujo operativo `POST /api/v1/shift-operations/start` ahora comparten la misma persistencia de segmentos y medicion previa.
+- [x] Topografia ya registra `measured_at` con fecha y hora, conserva compatibilidad con `measured_on` y permite foto de evidencia en Filament.
+- [x] Compras ya expone el bloqueo operativo actual del flujo para distinguir residente, gerencia, compra y recepcion.
+- [x] Equipo y consumos ahora valida que las asignaciones distribuidas coincidan exactamente con la cantidad total capturada.
+- [x] Pre-nomina ya expone enlace publico de revision/firma para el empleado y bloquea la autorizacion final mientras existan acuses pendientes.
+- [x] Pre-nomina ahora soporta periodos semanales operativos con dia de arranque configurable en el propio periodo, ademas del rango manual.
+- [x] Seguridad y cumplimiento ahora exponen evidencia fotografica real para platicas y capacitaciones, con metadata automatica de archivo y asistentes vinculados.
+- [x] Expediente de empleado ya permite cargar papeleria real desde Filament y mantiene documentos/capacitaciones visibles dentro del perfil del empleado.
+- [x] Mobile ahora muestra adjuntos offline pendientes o descartados, permite limpiarlos manualmente y explicita la retencion local de binarios.
+- [x] Mobile ya trata mejor archivos no imagen: muestra contenido textual inline cuando aplica y deja la ruta temporal copiable para otros binarios.
 
 ### Mobile Flutter
 
@@ -69,8 +80,8 @@ Fecha: 2026-04-23 America/Denver
 
 - [x] Agregar vista/preview segura de evidencia cuando el backend exponga descarga firmada o protegida.
 - [x] Permitir re-vincular evidencia a otra incidencia con reglas de permiso.
-- [ ] Agregar revision de adjuntos descartados o no sincronizados.
-- [ ] Definir politica de retencion y limpieza de binarios locales offline.
+- [x] Agregar revision de adjuntos descartados o no sincronizados.
+- [x] Definir politica de retencion y limpieza de binarios locales offline.
 
 ### P2 - Reporting Ejecutivo
 
@@ -134,6 +145,14 @@ Fecha: 2026-04-23 America/Denver
 - [x] `flutter build apk --release`
 - [x] `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart test/features/shift_capture/data/shift_operation_queue_test.dart test/features/shift_capture/presentation/shift_sync_widgets_test.dart`
 - [x] `php artisan test tests/Feature/Web/AuditConsoleTest.php tests/Feature/Web/ConflictConsoleTest.php`
+- [x] `php artisan test tests/Feature/Web/ExtendedModuleWorkflowTest.php`
+- [x] `php artisan test tests/Feature/Operations/OperationsReportingTest.php`
+- [x] `php artisan test tests/Feature/Web/FilamentPanelTest.php`
+- [x] `php artisan test tests/Feature/Web/ExtendedModuleWorkflowTest.php`
+- [x] `php artisan test tests/Feature/Web/FilamentPanelTest.php`
+- [x] `php artisan test tests/Feature/Operations/ShiftStoreTest.php tests/Feature/Operations/OperationalShiftStartTest.php tests/Feature/Operations/ShiftIndexTest.php`
+- [x] `flutter test test/features/shift_capture/data/offline_shift_repository_test.dart`
+- [x] `flutter test test/features/shift_capture/presentation/shift_detail_evidence_test.dart`
 - [x] Reporting web ahora tiene filtros reales, trend visual, export CSV y PDF dedicado con `dompdf`.
 - [x] Reporting API ahora expone tambien `GET /api/v1/reporting/operations/productivity` agrupado por metrica/unidad.
 - [x] Reporting mobile ahora tiene hero ejecutivo, callouts, trend visual y prioridad por frente.

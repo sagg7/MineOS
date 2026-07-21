@@ -25,6 +25,42 @@
                 }
             };
 
+
+            const labelResponsiveTables = () => {
+                document.querySelectorAll('.mineos-table, .fi-ta-table').forEach((table) => {
+                    const headers = Array.from(table.querySelectorAll('thead th'))
+                        .map((header) => header.textContent?.trim() ?? '');
+
+                    table.querySelectorAll('tbody tr').forEach((row) => {
+                        Array.from(row.children).forEach((cell, index) => {
+                            const label = headers[index] ?? '';
+
+                            if (label) {
+                                cell.dataset.label = label;
+                            }
+                        });
+                    });
+                });
+            };
+
+            let tableLabelFrame = null;
+            const scheduleTableLabels = () => {
+                if (tableLabelFrame !== null) {
+                    cancelAnimationFrame(tableLabelFrame);
+                }
+
+                tableLabelFrame = requestAnimationFrame(() => {
+                    labelResponsiveTables();
+                    tableLabelFrame = null;
+                });
+            };
+
+            scheduleTableLabels();
+            document.addEventListener('livewire:navigated', scheduleTableLabels);
+            new MutationObserver(scheduleTableLabels).observe(document.body, {
+                childList: true,
+                subtree: true,
+            });
             window.addEventListener('theme-changed', (event) => {
                 const theme = typeof event.detail === 'string' ? event.detail : null;
 

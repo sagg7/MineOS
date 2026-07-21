@@ -645,6 +645,29 @@
         gap: 0.5rem;
     }
 
+    .mineos-permission-matrix-section .fi-section-content {
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .mineos-permission-matrix-grid {
+        min-width: 34rem;
+        align-items: center;
+        grid-template-columns: minmax(11rem, 1.8fr) repeat(4, minmax(4.5rem, 0.7fr)) !important;
+    }
+
+    .mineos-permission-matrix-grid .fi-fo-placeholder {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .mineos-permission-matrix-grid .fi-fo-checkbox {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--mineos-border);
+    }
     .mineos-module-grid {
         display: grid;
         gap: 1rem;
@@ -658,6 +681,36 @@
         background: var(--mineos-surface-soft);
     }
 
+    .mineos-module-card summary {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .mineos-module-card summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mineos-module-count {
+        display: inline-flex;
+        min-width: 1.8rem;
+        min-height: 1.8rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--mineos-chip-bg);
+        color: var(--mineos-text-muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+
+    .mineos-module-card:not([open]) .mineos-permission-list {
+        display: none;
+    }
     .mineos-module-card h4 {
         color: var(--mineos-info);
         font-size: 0.76rem;
@@ -1009,5 +1062,77 @@
     .mineos-table th,
     .mineos-table td {
         padding: 0.85rem 0.8rem;
+    }
+
+    .mineos-table-wrap,
+    .fi-ta-content {
+        overflow: visible;
+    }
+
+    .mineos-table,
+    .fi-ta-table {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    .mineos-table thead,
+    .fi-ta-table thead {
+        display: none;
+    }
+
+    .mineos-table tbody,
+    .fi-ta-table tbody {
+        display: grid;
+        gap: 0.8rem;
+    }
+
+    .mineos-table tbody tr,
+    .fi-ta-table tbody tr {
+        display: block;
+        overflow: hidden;
+        border: 1px solid var(--mineos-border);
+        border-radius: 0.9rem;
+        background: var(--mineos-surface);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .mineos-table tbody tr td,
+    .fi-ta-table tbody tr td {
+        display: grid;
+        min-height: 2.75rem;
+        grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 0.85rem;
+        border-top: 1px solid var(--mineos-border);
+        overflow-wrap: anywhere;
+    }
+
+    .mineos-table tbody tr td:first-child,
+    .fi-ta-table tbody tr td:first-child {
+        border-top: 0;
+    }
+
+    .mineos-table td[data-label]::before,
+    .fi-ta-table td[data-label]::before {
+        content: attr(data-label);
+        color: var(--mineos-text-faint);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        text-transform: uppercase;
+    }
+
+    .mineos-table td:not([data-label]),
+    .fi-ta-table td:not([data-label]) {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .fi-ta-table .fi-ta-actions {
+        justify-content: flex-end;
+        min-height: 2.75rem;
     }
 }

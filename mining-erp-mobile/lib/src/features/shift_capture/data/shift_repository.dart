@@ -5,6 +5,7 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/of
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_evidence.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_summary.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_status.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
 
 abstract interface class ShiftRepository {
   Future<ShiftCatalogs> getCatalogs();
@@ -14,11 +15,23 @@ abstract interface class ShiftRepository {
   });
 
   Future<ShiftSummary> create({
-    required String shiftCode,
     required String frontId,
     required String crewName,
     required String supervisorName,
     String? notes,
+  });
+
+  Future<ShiftSummary> startOperationalShift({
+    required String supervisorName,
+    required List<ShiftSegmentSummary> segments,
+    String? notes,
+    int? previousShiftId,
+    String? previousFrontId,
+    String? previousCrewCode,
+    double? previousAdvanceMeters,
+    double? previousMeasuredVolume,
+    String? previousMeasurementComments,
+    String? previousMeasuredAt,
   });
 
   Future<ShiftSummary> getById(int shiftId);
@@ -56,6 +69,36 @@ abstract interface class ShiftRepository {
     required double quantity,
     required String unit,
     String? notes,
+    String? clientRevision,
+  });
+
+  Future<ShiftSummary> addBlastingReport({
+    required int shiftId,
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+    String? clientRevision,
+  });
+
+  Future<ShiftSummary> addHaulageRecord({
+    required int shiftId,
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+    String? clientRevision,
+  });
+
+  Future<ShiftSummary> closeSegment({
+    required int shiftId,
+    required int segmentId,
     String? clientRevision,
   });
 

@@ -32,3 +32,14 @@ Razon:
 Razon:
 - `close` no agrega payload ambiguo y su intencion sigue siendo segura si el turno aun no cierra
 - produccion, incidencias, validaciones y adjuntos pueden duplicarse o quedar semanticamente incorrectos si se reenvian sin revision humana
+
+## Folio de turno
+
+- `shift_code` se genera en backend y deja de ser un dato capturado manualmente en operacion normal.
+- Formato base actual: `TUR-YYYYMMDD-####`.
+- Si un cliente legado manda `shift_code` al crear un turno, el backend lo ignora y emite su propio folio.
+
+Razon:
+- elimina errores de captura y duplicados manuales
+- acelera el alta en mobile y web
+- deja el folio como identificador de sistema y no como dato operativo

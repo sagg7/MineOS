@@ -8,6 +8,11 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_production.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_summary.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/advance_measurement_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/haulage_line_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/haulage_record_summary.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_blasting_report_summary.dart';
 
 class ShiftLocalStore {
   const ShiftLocalStore();
@@ -152,6 +157,66 @@ class ShiftLocalStore {
                   'notes': item.notes,
                 })
             .toList(),
+        'segments': shift.segments
+            .map((item) => {
+                  'id': item.id,
+                  'sequence': item.sequence,
+                  'frontId': item.frontId,
+                  'crewCode': item.crewCode,
+                  'notes': item.notes,
+                  'startedAt': item.startedAt,
+                  'endedAt': item.endedAt,
+                })
+            .toList(),
+        'capturedMeasurements': shift.capturedMeasurements
+            .map((item) => {
+                  'id': item.id,
+                  'shiftId': item.shiftId,
+                  'frontId': item.frontId,
+                  'crewCode': item.crewCode,
+                  'measuredAt': item.measuredAt,
+                  'advanceMeters': item.advanceMeters,
+                  'measuredVolume': item.measuredVolume,
+                  'comments': item.comments,
+                })
+            .toList(),
+        'blastingReport': shift.blastingReport == null
+            ? null
+            : {
+                'id': shift.blastingReport!.id,
+                'blastHoleCount': shift.blastingReport!.blastHoleCount,
+                'blastHoleType': shift.blastingReport!.blastHoleType,
+                'loadedHoleCount': shift.blastingReport!.loadedHoleCount,
+                'fired': shift.blastingReport!.fired,
+                'notes': shift.blastingReport!.notes,
+                'photoName': shift.blastingReport!.photoName,
+                'photoMimeType': shift.blastingReport!.photoMimeType,
+                'photoSizeBytes': shift.blastingReport!.photoSizeBytes,
+                'createdAt': shift.blastingReport!.createdAt,
+              },
+        'haulageRecords': shift.haulageRecords
+            .map((item) => {
+                  'id': item.id,
+                  'equipmentType': item.equipmentType,
+                  'operatorName': item.operatorName,
+                  'frontId': item.frontId,
+                  'bucketCount': item.bucketCount,
+                  'tripCount': item.tripCount,
+                  'notes': item.notes,
+                  'createdAt': item.createdAt,
+                  'lines': item.lines
+                      .map((line) => {
+                            'id': line.id,
+                            'originType': line.originType,
+                            'originReference': line.originReference,
+                            'destinationType': line.destinationType,
+                            'destinationReference': line.destinationReference,
+                            'tripCount': line.tripCount,
+                            'bucketCount': line.bucketCount,
+                          })
+                      .toList(),
+                })
+            .toList(),
         'validation': shift.validation == null
             ? null
             : {
@@ -207,6 +272,78 @@ class ShiftLocalStore {
                 quantity: (item['quantity'] as num).toDouble(),
                 unit: item['unit'] as String,
                 notes: item['notes'] as String?,
+              ),
+            )
+            .toList(),
+        segments: (json['segments'] as List<dynamic>? ?? const [])
+            .map(
+              (item) => ShiftSegmentSummary(
+                id: (item as Map<String, dynamic>)['id'] as int?,
+                sequence: item['sequence'] as int? ?? 1,
+                frontId: item['frontId'] as String,
+                crewCode: item['crewCode'] as String,
+                notes: item['notes'] as String?,
+                startedAt: item['startedAt'] as String?,
+                endedAt: item['endedAt'] as String?,
+              ),
+            )
+            .toList(),
+        capturedMeasurements: (json['capturedMeasurements'] as List<dynamic>? ??
+                const [])
+            .map(
+              (item) => AdvanceMeasurementSummary(
+                id: (item as Map<String, dynamic>)['id'] as int?,
+                shiftId: item['shiftId'] as int?,
+                frontId: item['frontId'] as String,
+                crewCode: item['crewCode'] as String?,
+                measuredAt: item['measuredAt'] as String?,
+                advanceMeters: (item['advanceMeters'] as num?)?.toDouble() ?? 0,
+                measuredVolume:
+                    (item['measuredVolume'] as num?)?.toDouble() ?? 0,
+                comments: item['comments'] as String?,
+              ),
+            )
+            .toList(),
+        blastingReport: switch (json['blastingReport']) {
+          final Map<String, dynamic> item => ShiftBlastingReportSummary(
+              id: item['id'] as int,
+              blastHoleCount: item['blastHoleCount'] as int? ?? 0,
+              blastHoleType: item['blastHoleType'] as String,
+              loadedHoleCount: item['loadedHoleCount'] as int? ?? 0,
+              fired: item['fired'] as bool? ?? false,
+              notes: item['notes'] as String?,
+              photoName: item['photoName'] as String?,
+              photoMimeType: item['photoMimeType'] as String?,
+              photoSizeBytes: item['photoSizeBytes'] as int?,
+              createdAt: item['createdAt'] as String?,
+            ),
+          _ => null,
+        },
+        haulageRecords: (json['haulageRecords'] as List<dynamic>? ?? const [])
+            .map(
+              (item) => HaulageRecordSummary(
+                id: (item as Map<String, dynamic>)['id'] as int,
+                equipmentType: item['equipmentType'] as String,
+                operatorName: item['operatorName'] as String,
+                frontId: item['frontId'] as String?,
+                bucketCount: item['bucketCount'] as int?,
+                tripCount: item['tripCount'] as int?,
+                notes: item['notes'] as String?,
+                createdAt: item['createdAt'] as String?,
+                lines: (item['lines'] as List<dynamic>? ?? const [])
+                    .map(
+                      (line) => HaulageLineSummary(
+                        id: (line as Map<String, dynamic>)['id'] as int,
+                        originType: line['originType'] as String,
+                        originReference: line['originReference'] as String?,
+                        destinationType: line['destinationType'] as String,
+                        destinationReference:
+                            line['destinationReference'] as String?,
+                        tripCount: line['tripCount'] as int?,
+                        bucketCount: line['bucketCount'] as int?,
+                      ),
+                    )
+                    .toList(),
               ),
             )
             .toList(),

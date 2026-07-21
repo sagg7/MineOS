@@ -128,8 +128,11 @@
 
                 <div class="mineos-module-grid">
                     @foreach ($this->getPermissions() as $module => $permissions)
-                        <article class="mineos-module-card">
-                            <h4>{{ $module }}</h4>
+                        <details class="mineos-module-card">
+                            <summary>
+                                <h4>{{ $module }}</h4>
+                                <span class="mineos-module-count">{{ count($permissions) }}</span>
+                            </summary>
                             <div class="mineos-permission-list">
                                 @foreach ($permissions as $permission)
                                     <div class="mineos-permission-item">
@@ -138,7 +141,7 @@
                                     </div>
                                 @endforeach
                             </div>
-                        </article>
+                        </details>
                     @endforeach
                 </div>
             </div>

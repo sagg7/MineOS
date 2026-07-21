@@ -33,43 +33,43 @@ final class ShiftConsoleController extends Controller
             'shifts' => $shifts,
             'selectedStatus' => $selectedStatus,
             'filters' => [
-                ['label' => 'All shifts', 'value' => 'all'],
-                ['label' => 'Open only', 'value' => 'open'],
-                ['label' => 'Closed only', 'value' => 'closed'],
+                ['label' => 'Todos los turnos', 'value' => 'all'],
+                ['label' => 'Solo abiertos', 'value' => 'open'],
+                ['label' => 'Solo cerrados', 'value' => 'closed'],
             ],
             'metrics' => [
                 [
-                    'title' => 'Registered shifts',
+                    'title' => 'Turnos registrados',
                     'value' => (string) Shift::query()->count(),
                     'suffix' => 'total',
-                    'meta' => 'web console now reading production data',
+                    'meta' => 'consola web leyendo datos productivos',
                     'tone' => 'success',
                     'icon' => 'layers',
                 ],
                 [
-                    'title' => 'Open shifts',
+                    'title' => 'Turnos abiertos',
                     'value' => (string) Shift::query()->where('status', 'open')->count(),
-                    'suffix' => 'active',
-                    'meta' => 'operators still capturing incidents and production',
+                    'suffix' => 'activos',
+                    'meta' => 'operadores aun capturando incidencias y produccion',
                     'tone' => 'warning',
                     'icon' => 'lock_open',
                 ],
                 [
-                    'title' => 'Closed shifts',
+                    'title' => 'Turnos cerrados',
                     'value' => (string) Shift::query()->where('status', 'closed')->count(),
-                    'suffix' => 'sealed',
-                    'meta' => 'ready for reconciliation and downstream reports',
+                    'suffix' => 'cerrados',
+                    'meta' => 'listos para conciliacion y reportes',
                     'tone' => 'success',
                     'icon' => 'task_alt',
                 ],
                 [
-                    'title' => 'Production entries',
+                    'title' => 'Registros productivos',
                     'value' => (string) Shift::query()
                         ->withCount('productions')
                         ->get()
                         ->sum('productions_count'),
-                    'suffix' => 'records',
-                    'meta' => 'captured from the mobile flow already in place',
+                    'suffix' => 'registros',
+                    'meta' => 'capturados desde el flujo movil',
                     'tone' => 'success',
                     'icon' => 'bar_chart',
                 ],
@@ -101,28 +101,28 @@ final class ShiftConsoleController extends Controller
                     'icon' => 'warning',
                 ],
                 [
-                    'title' => 'Evidences',
+                    'title' => 'Evidencias',
                     'value' => (string) $shift->evidences->count(),
-                    'suffix' => 'files',
-                    'meta' => 'supporting media and documents uploaded',
+                    'suffix' => 'archivos',
+                    'meta' => 'soporte y documentos cargados',
                     'tone' => 'success',
                     'icon' => 'attach_file',
                 ],
                 [
-                    'title' => 'Production',
+                    'title' => 'Produccion',
                     'value' => (string) $shift->productions->count(),
-                    'suffix' => 'entries',
-                    'meta' => 'captured output used for reconciliation',
+                    'suffix' => 'registros',
+                    'meta' => 'avance capturado para conciliacion',
                     'tone' => $shift->productions->isEmpty() ? 'warning' : 'success',
                     'icon' => 'bar_chart',
                 ],
                 [
-                    'title' => 'Review',
-                    'value' => $shift->validation?->decision ?? 'pending',
+                    'title' => 'Revision',
+                    'value' => $this->decisionLabel($shift->validation?->decision ?? 'pending'),
                     'suffix' => null,
                     'meta' => $shift->validation?->reviewer?->name
-                        ? 'reviewed by '.$shift->validation->reviewer->name
-                        : 'waiting for validation decision',
+                        ? 'revisado por '.$shift->validation->reviewer->name
+                        : 'pendiente de decision de validacion',
                     'tone' => $shift->validation?->decision === 'approved' ? 'success' : 'warning',
                     'icon' => 'rule',
                 ],
@@ -146,17 +146,26 @@ final class ShiftConsoleController extends Controller
     private function resolveVarianceNote(Shift $shift): string
     {
         if ($shift->productions->isEmpty()) {
-            return 'missing production capture';
+            return 'falta captura de produccion';
         }
 
         if ($shift->evidences->count() < $shift->incidents->count()) {
-            return 'incident evidence gap';
+            return 'faltan evidencias de incidencia';
         }
 
         if ($shift->incidents->isEmpty()) {
-            return 'clean operational record';
+            return 'registro operativo limpio';
         }
 
-        return 'supported by evidence';
+        return 'soportado con evidencia';
+    }
+
+    private function decisionLabel(string $decision): string
+    {
+        return match ($decision) {
+            'approved' => 'aprobado',
+            'rework' => 'retrabajo',
+            default => 'pendiente',
+        };
     }
 }

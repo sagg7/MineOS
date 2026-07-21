@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:mining_erp_mobile_blueprint/src/core/network/api_runtime_config.dart';
+import 'package:mining_erp_mobile_blueprint/src/core/network/user_agent_client.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/reporting/data/operations_reporting_repository.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/reporting/data/operations_report_cache_store.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/reporting/domain/operations_report.dart';
@@ -17,7 +18,7 @@ final class ApiOperationsReportingRepository
     String? baseUrl,
     OperationsReportCacheStore? cacheStore,
   })  : _token = token,
-        _client = client ?? http.Client(),
+        _client = client ?? UserAgentClient(),
         _baseUrl = baseUrl ?? ApiRuntimeConfig.resolveBaseUrl(),
         _cacheStore = cacheStore ?? const OperationsReportCacheStore();
 

@@ -14,6 +14,7 @@ import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/sh
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_conflict.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_sync_status.dart';
 import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_validation.dart';
+import 'package:mining_erp_mobile_blueprint/src/features/shift_capture/domain/shift_segment_summary.dart';
 
 final class OfflineShiftRepository implements ShiftRepository {
   OfflineShiftRepository({
@@ -40,6 +41,8 @@ final class OfflineShiftRepository implements ShiftRepository {
   final EvidenceFileStore _evidenceFileStore;
   final Duration _offlineEvidenceRetention;
   bool _isSyncing = false;
+
+  int get offlineEvidenceRetentionDays => _offlineEvidenceRetention.inDays;
 
   @override
   Future<ShiftCatalogs> getCatalogs() async {
@@ -75,18 +78,45 @@ final class OfflineShiftRepository implements ShiftRepository {
 
   @override
   Future<ShiftSummary> create({
-    required String shiftCode,
     required String frontId,
     required String crewName,
     required String supervisorName,
     String? notes,
   }) async {
     final shift = await _remote.create(
-      shiftCode: shiftCode,
       frontId: frontId,
       crewName: crewName,
       supervisorName: supervisorName,
       notes: notes,
+    );
+    await _localStore.writeShift(shift);
+    return shift;
+  }
+
+  @override
+  Future<ShiftSummary> startOperationalShift({
+    required String supervisorName,
+    required List<ShiftSegmentSummary> segments,
+    String? notes,
+    int? previousShiftId,
+    String? previousFrontId,
+    String? previousCrewCode,
+    double? previousAdvanceMeters,
+    double? previousMeasuredVolume,
+    String? previousMeasurementComments,
+    String? previousMeasuredAt,
+  }) async {
+    final shift = await _remote.startOperationalShift(
+      supervisorName: supervisorName,
+      segments: segments,
+      notes: notes,
+      previousShiftId: previousShiftId,
+      previousFrontId: previousFrontId,
+      previousCrewCode: previousCrewCode,
+      previousAdvanceMeters: previousAdvanceMeters,
+      previousMeasuredVolume: previousMeasuredVolume,
+      previousMeasurementComments: previousMeasurementComments,
+      previousMeasuredAt: previousMeasuredAt,
     );
     await _localStore.writeShift(shift);
     return shift;
@@ -185,6 +215,41 @@ final class OfflineShiftRepository implements ShiftRepository {
       bytes: bytes,
       mimeType: mimeType,
     );
+  }
+
+  Future<void> discardOfflineEvidenceIssue(OfflineEvidenceIssue issue) async {
+    final operations = await _operationQueue.read();
+    final conflicts = await _operationQueue.readConflicts();
+
+    final filteredOperations = operations.where((operation) {
+      if (operation.type != 'evidence') {
+        return true;
+      }
+
+      return operation.payload['localPath'] != issue.localPath;
+    }).toList();
+
+    final filteredConflicts = conflicts.where((conflict) {
+      if (conflict.operationType != 'evidence') {
+        return true;
+      }
+
+      return conflict.payload['localPath'] != issue.localPath;
+    }).toList();
+
+    await _operationQueue.write(filteredOperations);
+    await _operationQueue.writeConflicts(filteredConflicts);
+
+    final stillReferenced = filteredOperations.any(
+          (operation) => operation.payload['localPath'] == issue.localPath,
+        ) ||
+        filteredConflicts.any(
+          (conflict) => conflict.payload['localPath'] == issue.localPath,
+        );
+
+    if (!stillReferenced) {
+      await _evidenceFileStore.delete(issue.localPath);
+    }
   }
 
   @override
@@ -541,6 +606,78 @@ final class OfflineShiftRepository implements ShiftRepository {
       );
       return optimistic;
     }
+  }
+
+  @override
+  Future<ShiftSummary> addBlastingReport({
+    required int shiftId,
+    required int blastHoleCount,
+    required String blastHoleType,
+    required int loadedHoleCount,
+    required bool fired,
+    String? notes,
+    Uint8List? photoBytes,
+    String? photoFileName,
+    String? clientRevision,
+  }) async {
+    final cached = await _requireCachedShift(shiftId);
+    final shift = await _remote.addBlastingReport(
+      shiftId: shiftId,
+      blastHoleCount: blastHoleCount,
+      blastHoleType: blastHoleType,
+      loadedHoleCount: loadedHoleCount,
+      fired: fired,
+      notes: notes,
+      photoBytes: photoBytes,
+      photoFileName: photoFileName,
+      clientRevision: clientRevision ?? cached.revision,
+    );
+    await _localStore.writeShift(shift);
+    return shift;
+  }
+
+  @override
+  Future<ShiftSummary> addHaulageRecord({
+    required int shiftId,
+    required String equipmentType,
+    required String operatorName,
+    String? frontId,
+    int? bucketCount,
+    int? tripCount,
+    String? notes,
+    required List<Map<String, dynamic>> lines,
+    String? clientRevision,
+  }) async {
+    final cached = await _requireCachedShift(shiftId);
+    final shift = await _remote.addHaulageRecord(
+      shiftId: shiftId,
+      equipmentType: equipmentType,
+      operatorName: operatorName,
+      frontId: frontId,
+      bucketCount: bucketCount,
+      tripCount: tripCount,
+      notes: notes,
+      lines: lines,
+      clientRevision: clientRevision ?? cached.revision,
+    );
+    await _localStore.writeShift(shift);
+    return shift;
+  }
+
+  @override
+  Future<ShiftSummary> closeSegment({
+    required int shiftId,
+    required int segmentId,
+    String? clientRevision,
+  }) async {
+    final cached = await _requireCachedShift(shiftId);
+    final shift = await _remote.closeSegment(
+      shiftId: shiftId,
+      segmentId: segmentId,
+      clientRevision: clientRevision ?? cached.revision,
+    );
+    await _localStore.writeShift(shift);
+    return shift;
   }
 
   @override

@@ -8,5 +8,11 @@ abstract interface class AuthRepository {
 
   Future<AuthSession?> restoreSession();
 
+  Future<AuthSession> updatePreferences({
+    required AuthSession session,
+    String? preferredLocale,
+    String? preferredTheme,
+  });
+
   Future<void> logout(String token);
 }

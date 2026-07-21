@@ -47,13 +47,7 @@ final class AuthController extends Controller
         return response()->json([
             'token' => $token,
             'token_type' => 'Bearer',
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'roles' => $user->roles->pluck('name')->values()->all(),
-                'permissions' => $user->permissionNames(),
-            ],
+            'user' => $this->userPayload($user),
         ]);
     }
 
@@ -63,13 +57,23 @@ final class AuthController extends Controller
         $user = $request->user();
 
         return response()->json([
-            'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'roles' => $user->roles->pluck('name')->values()->all(),
-                'permissions' => $user->permissionNames(),
-            ],
+            'user' => $this->userPayload($user),
+        ]);
+    }
+
+    public function updatePreferences(Request $request): JsonResponse
+    {
+        $preferences = $request->validate([
+            'preferred_locale' => ['sometimes', 'string', 'in:es,en'],
+            'preferred_theme' => ['sometimes', 'string', 'in:light,dark,system'],
+        ]);
+
+        /** @var User $user */
+        $user = $request->user();
+        $user->fill($preferences)->save();
+
+        return response()->json([
+            'user' => $this->userPayload($user->fresh()),
         ]);
     }
 
@@ -89,5 +93,21 @@ final class AuthController extends Controller
         $this->eventRecorder->record('auth.logout_succeeded', $context);
 
         return response()->json(status: 204);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function userPayload(User $user): array
+    {
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'preferred_locale' => $user->preferredLocale(),
+            'preferred_theme' => $user->preferredTheme(),
+            'roles' => $user->roles->pluck('name')->values()->all(),
+            'permissions' => $user->permissionNames(),
+        ];
     }
 }

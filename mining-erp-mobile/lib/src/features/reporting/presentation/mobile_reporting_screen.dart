@@ -51,6 +51,7 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 600;
     final metrics = _report.metrics;
     final availableFronts =
         _report.fronts.map((row) => row.frontId).toSet().toList()..sort();
@@ -80,6 +81,7 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
             topFront: topFront,
             trend: _report.trend,
             isLoading: _isLoading,
+            compact: compact,
           ),
           const SizedBox(height: 16),
           if (_errorMessage case final message?) ...[
@@ -91,6 +93,7 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
             const SizedBox(height: 16),
           ],
           _ReportingFilters(
+            compact: compact,
             selectedStatus: _statusFilter,
             selectedFront: _frontFilter,
             dateFrom: _dateFrom,
@@ -128,13 +131,15 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
               _load();
             },
           ),
-          const SizedBox(height: 16),
-          _MetricsRail(metrics: metrics),
-          const SizedBox(height: 20),
-          _ExecutiveCallouts(
-            metrics: metrics,
-            topFront: topFront,
-          ),
+          if (!compact) ...[
+            const SizedBox(height: 16),
+            _MetricsRail(metrics: metrics),
+            const SizedBox(height: 20),
+            _ExecutiveCallouts(
+              metrics: metrics,
+              topFront: topFront,
+            ),
+          ],
           const SizedBox(height: 20),
           SectionEyebrow(context.strings.t('reporting.trend_eyebrow')),
           const SizedBox(height: 8),
@@ -142,11 +147,13 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
             context.strings.t('reporting.trend_title'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          const SizedBox(height: 8),
-          Text(
-            context.strings.t('reporting.trend_description'),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          if (!compact) ...[
+            const SizedBox(height: 8),
+            Text(
+              context.strings.t('reporting.trend_description'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
           const SizedBox(height: 14),
           if (_isLoading && metrics.shifts == 0)
             const Padding(
@@ -175,11 +182,13 @@ class _MobileReportingScreenState extends State<MobileReportingScreen> {
             context.strings.t('reporting.front_command_title'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          const SizedBox(height: 8),
-          Text(
-            context.strings.t('reporting.front_command_description'),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          if (!compact) ...[
+            const SizedBox(height: 8),
+            Text(
+              context.strings.t('reporting.front_command_description'),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
           const SizedBox(height: 14),
           if (_report.fronts.isEmpty)
             _ReportingEmptyState(
@@ -284,28 +293,33 @@ class _ReportingHero extends StatelessWidget {
     required this.topFront,
     required this.trend,
     required this.isLoading,
+    required this.compact,
   });
 
   final OperationsReportMetrics metrics;
   final OperationsFrontReport? topFront;
   final List<OperationsTrendReport> trend;
   final bool isLoading;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final ops = context.operationalTheme;
     final trendStart = trend.isEmpty ? null : trend.first.date;
     final trendEnd = trend.isEmpty ? null : trend.last.date;
-    final topFrontSummary = topFront == null
-        ? context.strings.t('reporting.hero_top_front_empty')
-        : context.strings
-            .t('reporting.hero_top_front')
-            .replaceAll('{front}', topFront!.frontId)
-            .replaceAll('{productions}', '${topFront!.productions}')
-            .replaceAll('{gap}', '${topFront!.evidenceGap}');
+    final topFrontSummary = compact
+        ? (topFront?.frontId ??
+            context.strings.t('reporting.hero_top_front_empty'))
+        : topFront == null
+            ? context.strings.t('reporting.hero_top_front_empty')
+            : context.strings
+                .t('reporting.hero_top_front')
+                .replaceAll('{front}', topFront!.frontId)
+                .replaceAll('{productions}', '${topFront!.productions}')
+                .replaceAll('{gap}', '${topFront!.evidenceGap}');
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(compact ? 14 : 20),
       decoration: BoxDecoration(
         color: ops.hero,
         borderRadius: BorderRadius.circular(6),
@@ -328,10 +342,12 @@ class _ReportingHero extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       '${metrics.shifts} ${context.strings.t('reporting.hero_summary')}',
-                      style:
-                          Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                color: Colors.white,
-                              ),
+                      style: (compact
+                              ? Theme.of(context).textTheme.titleLarge
+                              : Theme.of(context).textTheme.headlineMedium)
+                          ?.copyWith(
+                        color: Colors.white,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -343,58 +359,87 @@ class _ReportingHero extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
-              StatusBadge(
-                label: isLoading
-                    ? context.strings.t('reporting.hero_refreshing')
-                    : context.strings.t('reporting.hero_observed'),
-                active: true,
-                color: isLoading ? ops.warning : ops.accentStrong,
-                icon: isLoading ? Icons.sync : Icons.visibility,
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: HeroSignal(
-                  value: '${metrics.closureRate}%',
-                  label: context.strings.t('reporting.hero_closure'),
-                  emphasisColor: ops.accentStrong,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: HeroSignal(
-                  value: '${metrics.evidenceGap}',
-                  label: context.strings.t('reporting.hero_gap'),
-                  emphasisColor:
-                      metrics.evidenceGap == 0 ? Colors.white : ops.warning,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              StatusBadge(
-                label:
-                    '${metrics.open} ${context.strings.t('reporting.hero_open_summary')}',
-                active: metrics.open == 0,
-                color: metrics.open == 0 ? ops.accent : ops.warning,
-              ),
-              if (trendStart != null)
+              if (!compact) ...[
+                const SizedBox(width: 12),
                 StatusBadge(
-                  label: trendStart == trendEnd
-                      ? trendStart
-                      : '$trendStart -> $trendEnd',
-                  icon: Icons.calendar_today,
+                  label: isLoading
+                      ? context.strings.t('reporting.hero_refreshing')
+                      : context.strings.t('reporting.hero_observed'),
+                  active: true,
+                  color: isLoading ? ops.warning : ops.accentStrong,
+                  icon: isLoading ? Icons.sync : Icons.visibility,
                 ),
+              ],
             ],
           ),
+          SizedBox(height: compact ? 12 : 18),
+          if (compact)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusBadge(
+                  label:
+                      '${metrics.closureRate}% ${context.strings.t('reporting.hero_closure')}',
+                  active: true,
+                  color: ops.accentStrong,
+                ),
+                StatusBadge(
+                  label:
+                      '${metrics.evidenceGap} ${context.strings.t('reporting.hero_gap')}',
+                  active: metrics.evidenceGap > 0,
+                  color: metrics.evidenceGap == 0 ? Colors.white : ops.warning,
+                ),
+                StatusBadge(
+                  label:
+                      '${metrics.open} ${context.strings.t('reporting.hero_open_summary')}',
+                  active: metrics.open == 0,
+                  color: metrics.open == 0 ? ops.accent : ops.warning,
+                ),
+              ],
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: HeroSignal(
+                    value: '${metrics.closureRate}%',
+                    label: context.strings.t('reporting.hero_closure'),
+                    emphasisColor: ops.accentStrong,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HeroSignal(
+                    value: '${metrics.evidenceGap}',
+                    label: context.strings.t('reporting.hero_gap'),
+                    emphasisColor:
+                        metrics.evidenceGap == 0 ? Colors.white : ops.warning,
+                  ),
+                ),
+              ],
+            ),
+          if (!compact) const SizedBox(height: 16),
+          if (!compact)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusBadge(
+                  label:
+                      '${metrics.open} ${context.strings.t('reporting.hero_open_summary')}',
+                  active: metrics.open == 0,
+                  color: metrics.open == 0 ? ops.accent : ops.warning,
+                ),
+                if (trendStart != null)
+                  StatusBadge(
+                    label: trendStart == trendEnd
+                        ? trendStart
+                        : '$trendStart -> $trendEnd',
+                    icon: Icons.calendar_today,
+                  ),
+              ],
+            ),
         ],
       ),
     );
@@ -403,6 +448,7 @@ class _ReportingHero extends StatelessWidget {
 
 class _ReportingFilters extends StatelessWidget {
   const _ReportingFilters({
+    required this.compact,
     required this.selectedStatus,
     required this.selectedFront,
     required this.dateFrom,
@@ -417,6 +463,7 @@ class _ReportingFilters extends StatelessWidget {
     required this.onReset,
   });
 
+  final bool compact;
   final String? selectedStatus;
   final String? selectedFront;
   final String? dateFrom;
@@ -433,100 +480,132 @@ class _ReportingFilters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ops = context.operationalTheme;
-
-    return OperationalSurface(
-      backgroundColor: ops.surfaceAlt,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: SectionEyebrow(
-                  context.strings.t('reporting.filters_title'),
-                ),
-              ),
-              TextButton.icon(
-                onPressed: onReset,
-                icon: const Icon(Icons.filter_alt_off),
-                label: Text(context.strings.t('reporting.clear')),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (!compact) ...[
           Text(
             context.strings.t('reporting.filters_hint'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              ChoiceChip(
-                label: Text(context.strings.t('dashboard.all')),
-                selected: selectedStatus == null,
-                onSelected: (_) => onStatusChanged(null),
-              ),
-              ChoiceChip(
-                label: Text(context.strings.t('dashboard.open')),
-                selected: selectedStatus == 'open',
-                onSelected: (_) => onStatusChanged('open'),
-              ),
-              ChoiceChip(
-                label: Text(context.strings.t('dashboard.closed')),
-                selected: selectedStatus == 'closed',
-                onSelected: (_) => onStatusChanged('closed'),
-              ),
-              FilterChip(
-                label: Text(context.strings.t('reporting.only_gaps')),
-                selected: onlyEvidenceGaps,
-                onSelected: onEvidenceGapChanged,
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onPickDateFrom,
-                  icon: const Icon(Icons.calendar_today),
-                  label: Text(dateFrom ?? context.strings.t('reporting.from')),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onPickDateTo,
-                  icon: const Icon(Icons.event_available),
-                  label: Text(dateTo ?? context.strings.t('reporting.to')),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            initialValue: selectedFront,
-            decoration: InputDecoration(
-              labelText: context.strings.t('reporting.front'),
-            ),
-            items: [
-              DropdownMenuItem<String>(
-                value: null,
-                child: Text(context.strings.t('reporting.all_fronts')),
-              ),
-              ...availableFronts.map(
-                (front) => DropdownMenuItem<String>(
-                  value: front,
-                  child: Text(front),
-                ),
-              ),
-            ],
-            onChanged: onFrontChanged,
-          ),
         ],
-      ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ChoiceChip(
+              label: Text(context.strings.t('dashboard.all')),
+              selected: selectedStatus == null,
+              onSelected: (_) => onStatusChanged(null),
+            ),
+            ChoiceChip(
+              label: Text(context.strings.t('dashboard.open')),
+              selected: selectedStatus == 'open',
+              onSelected: (_) => onStatusChanged('open'),
+            ),
+            ChoiceChip(
+              label: Text(context.strings.t('dashboard.closed')),
+              selected: selectedStatus == 'closed',
+              onSelected: (_) => onStatusChanged('closed'),
+            ),
+            FilterChip(
+              label: Text(context.strings.t('reporting.only_gaps')),
+              selected: onlyEvidenceGaps,
+              onSelected: onEvidenceGapChanged,
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: onPickDateFrom,
+                icon: const Icon(Icons.calendar_today),
+                label: Text(dateFrom ?? context.strings.t('reporting.from')),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: onPickDateTo,
+                icon: const Icon(Icons.event_available),
+                label: Text(dateTo ?? context.strings.t('reporting.to')),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          initialValue: selectedFront,
+          decoration: InputDecoration(
+            labelText: context.strings.t('reporting.front'),
+          ),
+          items: [
+            DropdownMenuItem<String>(
+              value: null,
+              child: Text(context.strings.t('reporting.all_fronts')),
+            ),
+            ...availableFronts.map(
+              (front) => DropdownMenuItem<String>(
+                value: front,
+                child: Text(front),
+              ),
+            ),
+          ],
+          onChanged: onFrontChanged,
+        ),
+      ],
+    );
+
+    return OperationalSurface(
+      backgroundColor: ops.surfaceAlt,
+      child: compact
+          ? Theme(
+              data: Theme.of(context).copyWith(
+                dividerColor: Colors.transparent,
+              ),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                title: Text(
+                  context.strings.t('reporting.filters_title'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                subtitle: null,
+                trailing: TextButton.icon(
+                  onPressed: onReset,
+                  icon: const Icon(Icons.filter_alt_off),
+                  label: Text(context.strings.t('reporting.clear')),
+                ),
+                children: [
+                  const SizedBox(height: 8),
+                  content,
+                ],
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: SectionEyebrow(
+                        context.strings.t('reporting.filters_title'),
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: onReset,
+                      icon: const Icon(Icons.filter_alt_off),
+                      label: Text(context.strings.t('reporting.clear')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                content,
+              ],
+            ),
     );
   }
 }
@@ -741,10 +820,13 @@ class _TrendRow extends StatelessWidget {
             runSpacing: 8,
             children: [
               StatusBadge(
-                  label: '${row.evidences} evidencias',
-                  icon: Icons.attach_file),
+                label: '${row.evidences} evidencias',
+                icon: Icons.attach_file,
+              ),
               StatusBadge(
-                  label: '${row.incidents} incidencias', icon: Icons.report),
+                label: '${row.incidents} incidencias',
+                icon: Icons.report,
+              ),
             ],
           ),
         ],

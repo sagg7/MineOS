@@ -11,10 +11,13 @@
         </section>
 
         <section class="mineos-metric-grid">
-            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.open_findings') }}</span><strong>{{ $summary['open_findings'] }}</strong></article>
-            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.critical_findings') }}</span><strong>{{ $summary['critical_findings'] }}</strong></article>
-            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.pending_conciliations') }}</span><strong>{{ $summary['pending_conciliations'] }}</strong></article>
-            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.conciliated_conciliations') }}</span><strong>{{ $summary['conciliated_conciliations'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.open_findings') }}</span><strong>{{ $summary['metrics']['open_findings'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.critical_findings') }}</span><strong>{{ $summary['metrics']['critical_findings'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.pending_conciliations') }}</span><strong>{{ $summary['metrics']['pending_conciliations'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.conciliated_conciliations') }}</span><strong>{{ $summary['metrics']['conciliated_conciliations'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.topography_shift_links') }}</span><strong>{{ $summary['metrics']['topography_shift_links'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.safety_talks') }}</span><strong>{{ $summary['metrics']['safety_talks'] }}</strong></article>
+            <article class="mineos-metric-card"><span>{{ __('panel.compliance_reporting.metrics.onboarding_attendance') }}</span><strong>{{ $summary['metrics']['onboarding_attendance'] }}</strong></article>
         </section>
 
         <section class="mineos-panel-card">

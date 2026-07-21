@@ -1,13 +1,13 @@
 @extends('layouts.forge', [
-    'pageTitle' => config('app.name', 'Mining ERP') . ' | Forge Command',
+    'pageTitle' => config('app.name', 'Mining ERP') . ' | Centro de mando',
     'navigation' => $navigation,
 ])
 
 @section('content')
     <section class="forge-header">
         <div class="flex flex-col gap-3">
-            <span class="forge-eyebrow">Laravel design reference translated to Blade</span>
-            <h1 class="forge-title">Executive backend command surface</h1>
+            <span class="forge-eyebrow">Consola web operativa</span>
+            <h1 class="forge-title">Centro de mando backend</h1>
             <p class="forge-subtitle">
                 Esta capa web no copia el export. Lo reinterpreta como consola operativa para el backend:
                 paneles legibles, tablas densas, acciones claras y un sistema reusable listo para crecer.
@@ -17,15 +17,15 @@
         <div class="forge-button-row">
             <button type="button" class="forge-button">
                 <span class="material-symbols-outlined text-[1rem]">schedule</span>
-                Last sync 24 ms
+                Ultimo sync 24 ms
             </button>
             <a href="{{ route('operations.shifts.index') }}" class="forge-button">
                 <span class="material-symbols-outlined text-[1rem]">precision_manufacturing</span>
-                Open shift console
+                Abrir turnos
             </a>
             <a href="{{ route('operations.validation.index') }}" class="forge-button forge-button--primary">
                 <span class="material-symbols-outlined text-[1rem]">analytics</span>
-                Open validation board
+                Abrir validacion
             </a>
         </div>
     </section>
@@ -44,16 +44,16 @@
     </section>
 
     <section class="forge-grid forge-grid--content">
-        <x-console.panel title="Production vs validation" subtitle="Operational discrepancy surface for the next web workflows">
+        <x-console.panel title="Produccion vs validacion" subtitle="Brechas operativas para los siguientes flujos web">
             <x-slot:actions>
                 <div class="forge-legend">
                     <span class="forge-legend__item">
                         <span class="forge-legend__swatch" style="--forge-tone: var(--forge-accent-strong)"></span>
-                        Reported
+                        Reportado
                     </span>
                     <span class="forge-legend__item">
                         <span class="forge-legend__swatch" style="--forge-tone: var(--forge-warning)"></span>
-                        Validated
+                        Validado
                     </span>
                 </div>
             </x-slot:actions>
@@ -73,7 +73,7 @@
             </div>
         </x-console.panel>
 
-        <x-console.panel title="System health" subtitle="Modules and risks already visible from the backend slice">
+        <x-console.panel title="Salud del sistema" subtitle="Modulos y riesgos visibles desde el backend">
             <div class="forge-health-list">
                 @foreach ($systemHealth as $item)
                     <article class="forge-health-item">
@@ -94,7 +94,7 @@
         </x-console.panel>
     </section>
 
-    <x-console.panel title="Backend web modules" subtitle="Reusable slices derived from the Laravel design pack">
+    <x-console.panel title="Modulos web del backend" subtitle="Secciones reutilizables derivadas del diseno funcional en Laravel">
         <div class="forge-module-list">
             @foreach ($surfaceModules as $module)
                 <article class="forge-module-item">
@@ -105,20 +105,20 @@
         </div>
     </x-console.panel>
 
-    <x-console.panel title="Validation ledger" subtitle="A readable table matters more here than decorative dashboard cards">
+    <x-console.panel title="Bitacora de validacion" subtitle="Tabla clara para revisar hallazgos operativos sin ruido visual">
         <x-slot:actions>
-            <x-console.status-pill tone="success" icon="rule" label="feature-tested" />
+            <x-console.status-pill tone="success" icon="rule" label="probado" />
         </x-slot:actions>
 
         <div class="forge-table-wrap">
             <table class="forge-table">
                 <thead>
                     <tr>
-                        <th>Timestamp</th>
-                        <th>Module</th>
+                        <th>Fecha y hora</th>
+                        <th>Modulo</th>
                         <th>Actor</th>
-                        <th>Variance</th>
-                        <th>Status</th>
+                        <th>Variacion</th>
+                        <th>Estado</th>
                     </tr>
                 </thead>
                 <tbody>

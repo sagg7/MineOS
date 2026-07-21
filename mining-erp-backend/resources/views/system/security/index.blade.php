@@ -1,13 +1,13 @@
 @extends('layouts.forge', [
-    'pageTitle' => config('app.name', 'Mining ERP') . ' | Security',
+    'pageTitle' => config('app.name', 'Mining ERP') . ' | Seguridad',
     'navigation' => $navigation,
 ])
 
 @section('content')
     <section class="forge-header">
         <div class="flex flex-col gap-3">
-            <span class="forge-eyebrow">Security surface</span>
-            <h1 class="forge-title">Security command board</h1>
+            <span class="forge-eyebrow">Superficie de seguridad</span>
+            <h1 class="forge-title">Tablero de seguridad</h1>
             <p class="forge-subtitle">
                 Visibilidad de identidades, perfiles y grants actuales para detectar sobrepermisos, cuentas inactivas y modulos sensibles.
             </p>
@@ -28,17 +28,17 @@
     </section>
 
     <section class="forge-grid forge-grid--content">
-        <x-console.panel title="Users" subtitle="Current accounts and role footprint">
+        <x-console.panel title="Usuarios" subtitle="Cuentas actuales y alcance de roles">
             <div class="forge-table-wrap">
                 <table class="forge-table">
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>State</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Estado</th>
                             <th>Roles</th>
-                            <th>Permissions</th>
-                            <th>Last activity</th>
+                            <th>Permisos</th>
+                            <th>Ultima actividad</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -49,16 +49,16 @@
                                 <td>
                                     <x-console.status-pill
                                         :tone="$user['is_active'] ? 'success' : 'danger'"
-                                        :label="$user['is_active'] ? 'active' : 'inactive'"
+                                        :label="$user['is_active'] ? 'activo' : 'inactivo'"
                                     />
                                 </td>
-                                <td>{{ implode(', ', $user['roles']) ?: 'No roles' }}</td>
+                                <td>{{ implode(', ', $user['roles']) ?: 'Sin roles' }}</td>
                                 <td class="forge-mono">{{ $user['permissions_count'] }}</td>
                                 <td class="forge-mono">{{ $user['last_activity'] }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6">No users available.</td>
+                                <td colspan="6">No hay usuarios disponibles.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -66,14 +66,14 @@
             </div>
         </x-console.panel>
 
-        <x-console.panel title="Roles" subtitle="Authorization bundles and blast radius by user count">
+        <x-console.panel title="Roles" subtitle="Paquetes de autorizacion y alcance por usuarios">
             <div class="forge-table-wrap">
                 <table class="forge-table">
                     <thead>
                         <tr>
-                            <th>Role</th>
-                            <th>Users</th>
-                            <th>Permissions</th>
+                            <th>Rol</th>
+                            <th>Usuarios</th>
+                            <th>Permisos</th>
                         </tr>
                     </thead>
                     <tbody>

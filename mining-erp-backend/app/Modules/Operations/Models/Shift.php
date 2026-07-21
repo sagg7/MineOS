@@ -3,13 +3,25 @@
 namespace App\Modules\Operations\Models;
 
 use App\Models\User;
+use App\Modules\Topography\Models\TopographyConciliation;
+use App\Shared\Application\GenerateShiftCode;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Shift extends Model
 {
+    protected static function booted(): void
+    {
+        static::creating(function (self $shift): void {
+            if (blank($shift->shift_code)) {
+                $shift->shift_code = app(GenerateShiftCode::class)->handle();
+            }
+        });
+    }
+
     protected $fillable = [
         'shift_code',
         'front_id',
@@ -67,6 +79,55 @@ class Shift extends Model
     public function productions(): HasMany
     {
         return $this->hasMany(ShiftProduction::class);
+    }
+
+    /**
+     * @return HasMany<ShiftSegment, $this>
+     */
+    public function segments(): HasMany
+    {
+        return $this->hasMany(ShiftSegment::class)->orderBy('sequence');
+    }
+
+    /**
+     * @return HasMany<AdvanceMeasurement, $this>
+     */
+    public function advanceMeasurements(): HasMany
+    {
+        return $this->hasMany(AdvanceMeasurement::class);
+    }
+
+    /**
+     * @return HasMany<AdvanceMeasurement, $this>
+     */
+    public function capturedMeasurements(): HasMany
+    {
+        return $this->hasMany(AdvanceMeasurement::class, 'captured_for_shift_id');
+    }
+
+    /**
+     * @return HasOne<ShiftBlastingReport, $this>
+     */
+    public function blastingReport(): HasOne
+    {
+        return $this->hasOne(ShiftBlastingReport::class);
+    }
+
+    /**
+     * @return HasMany<HaulageRecord, $this>
+     */
+    public function haulageRecords(): HasMany
+    {
+        return $this->hasMany(HaulageRecord::class);
+    }
+
+    /**
+     * @return BelongsToMany<TopographyConciliation, $this>
+     */
+    public function topographyConciliations(): BelongsToMany
+    {
+        return $this->belongsToMany(TopographyConciliation::class, 'topography_conciliation_shift')
+            ->withTimestamps();
     }
 
     /**

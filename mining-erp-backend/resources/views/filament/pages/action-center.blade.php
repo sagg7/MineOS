@@ -34,7 +34,7 @@
                     @foreach ($queues['payments'] as $row)
                         <li>
                             <a href="{{ $this->getRowUrl('payments', $row) }}" class="mineos-row-link">
-                                <span>{{ $row->employee_name }} | {{ $row->front_id ?? __('panel.common.na') }} | ${{ number_format((float) $row->final_amount, 2) }}</span>
+                                <span>{{ $row->line?->employee_name }} | {{ $row->line?->shift?->front_id ?? __('panel.common.na') }} | ${{ number_format((float) ($row->line?->final_amount ?? 0), 2) }}</span>
                                 <span class="{{ $this->badgeClassForStatus($row->status) }}">{{ $row->status }}</span>
                             </a>
                         </li>
@@ -62,7 +62,12 @@
                     @foreach ($queues['purchases'] as $row)
                         <li>
                             <a href="{{ $this->getRowUrl('purchases', $row) }}" class="mineos-row-link">
-                                <span>{{ $row->request_code }} | {{ $row->vendor_name ?? __('panel.common.na') }}</span>
+                                <span>
+                                    {{ $row->request_code }} | {{ $row->vendor_name ?? __('panel.common.na') }}
+                                    @if ($row->status === 'approved' && (float) $row->estimated_total >= 25000 && blank($row->management_approved_at))
+                                        | {{ __('panel.action_center.labels.management_review') }}
+                                    @endif
+                                </span>
                                 <span class="{{ $this->badgeClassForStatus($row->status) }}">{{ $row->status }}</span>
                             </a>
                         </li>

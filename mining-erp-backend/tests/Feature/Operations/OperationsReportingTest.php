@@ -5,11 +5,15 @@ namespace Tests\Feature\Operations;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use App\Modules\Operations\Models\HaulageRecord;
 use App\Modules\Operations\Models\Shift;
+use App\Modules\Operations\Models\ShiftBlastingReport;
 use App\Modules\Operations\Models\ShiftEvidence;
 use App\Modules\Operations\Models\ShiftIncident;
 use App\Modules\Operations\Models\ShiftProduction;
+use App\Modules\Operations\Models\ShiftSegment;
 use App\Modules\Operations\Models\ShiftValidation;
+use App\Modules\Topography\Models\TopographyConciliation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -37,6 +41,27 @@ final class OperationsReportingTest extends TestCase
             'metric_type' => 'volume',
             'quantity' => 10,
             'unit' => 'm3',
+        ]);
+        ShiftSegment::query()->create([
+            'shift_id' => $readyShift->id,
+            'sequence' => 1,
+            'front_id' => 'FR-01',
+            'crew_code' => 'CREW-01',
+        ]);
+        ShiftBlastingReport::query()->create([
+            'shift_id' => $readyShift->id,
+            'blast_hole_count' => 8,
+            'blast_hole_type' => 'avance',
+            'loaded_hole_count' => 8,
+            'fired' => true,
+        ]);
+        HaulageRecord::query()->create([
+            'shift_id' => $readyShift->id,
+            'equipment_type' => 'scooptram',
+            'operator_name' => 'Operador Uno',
+            'front_id' => 'FR-01',
+            'bucket_count' => 4,
+            'trip_count' => 2,
         ]);
         $incident = ShiftIncident::query()->create([
             'shift_id' => $readyShift->id,
@@ -75,12 +100,26 @@ final class OperationsReportingTest extends TestCase
             'description' => 'Equipo detenido',
             'is_sensitive' => false,
         ]);
+        $conciliation = TopographyConciliation::query()->create([
+            'front_id' => 'FR-02',
+            'measured_on' => '2026-04-22',
+            'measured_volume' => 12,
+            'reported_volume' => 0,
+            'difference_volume' => 12,
+            'status' => 'pending',
+            'responsible_name' => 'Topo',
+        ]);
+        $conciliation->syncRelatedShifts([$gapShift->id]);
 
         Sanctum::actingAs($user);
 
         $this->getJson('/api/v1/reporting/operations')
             ->assertOk()
             ->assertJsonPath('data.metrics.shifts', 2)
+            ->assertJsonPath('data.metrics.segments', 1)
+            ->assertJsonPath('data.metrics.blasting_reports', 1)
+            ->assertJsonPath('data.metrics.haulage_records', 1)
+            ->assertJsonPath('data.metrics.topography_links', 1)
             ->assertJsonPath('data.metrics.closed', 1)
             ->assertJsonPath('data.metrics.closure_rate', 50)
             ->assertJsonPath('data.metrics.evidence_gap', 1)

@@ -5,6 +5,7 @@ namespace App\Modules\Warehouse\Models;
 use App\Models\User;
 use App\Filament\Resources\WarehouseRequisitions\WarehouseRequisitionResource;
 use App\Modules\Purchasing\Models\PurchaseRequest;
+use App\Shared\Application\GenerateDocumentCode;
 use App\Shared\Application\WorkflowNotifier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -42,6 +43,15 @@ class WarehouseRequisition extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (self $requisition): void {
+            if (blank($requisition->request_code)) {
+                $requisition->request_code = app(GenerateDocumentCode::class)
+                    ->handle(self::class, 'request_code', 'REQ');
+            }
+
+            $requisition->status = $requisition->status ?: 'draft';
+        });
+
         static::saving(function (self $requisition): void {
             if (filled($requisition->approved_by) && blank($requisition->approved_at)) {
                 $requisition->approved_at = now();

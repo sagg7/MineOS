@@ -21,6 +21,7 @@ final class SessionController extends ChangeNotifier {
 
   AuthSession? _session;
   AuthSession? get session => _session;
+  bool get isPreviewSession => _session?.token == 'preview-token';
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
@@ -68,14 +69,68 @@ final class SessionController extends ChangeNotifier {
     }
   }
 
+  Future<void> updatePreferences({
+    String? preferredLocale,
+    String? preferredTheme,
+  }) async {
+    final current = _session;
+    if (current == null) {
+      return;
+    }
+
+    if (isPreviewSession) {
+      _session = current.copyWith(
+        preferredLocale: preferredLocale,
+        preferredTheme: preferredTheme,
+      );
+      notifyListeners();
+      return;
+    }
+
+    try {
+      _session = await _authRepository.updatePreferences(
+        session: current,
+        preferredLocale: preferredLocale,
+        preferredTheme: preferredTheme,
+      );
+      _errorMessage = null;
+    } on AuthException catch (error) {
+      _errorMessage = error.message;
+    }
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     _setBusy(true);
-    if (_session != null) {
+    if (_session != null && !isPreviewSession) {
       await _authRepository.logout(_session!.token);
     }
     _session = null;
     _state = SessionState.unauthenticated;
     _setBusy(false);
+  }
+
+  void enterPreviewMode() {
+    _errorMessage = null;
+    _session = const AuthSession(
+      userName: 'Supervisor Demo',
+      email: 'supervisor.demo@mining-erp.test',
+      token: 'preview-token',
+      roles: ['supervisor', 'admin'],
+      permissions: [
+        'shift.capture.create',
+        'shift.capture.view',
+        'shift.capture.close',
+        'shift.capture.evidence',
+        'shift.capture.incident',
+        'shift.production.create',
+        'shift.validation.review',
+        'operations.catalogs.manage',
+        'system.admin',
+      ],
+    );
+    _state = SessionState.authenticated;
+    notifyListeners();
   }
 
   void clearError() {

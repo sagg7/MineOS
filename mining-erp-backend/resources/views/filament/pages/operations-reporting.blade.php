@@ -68,6 +68,11 @@
                 <div class="mineos-metric-value">{{ $report['metrics']['shifts'] }}</div>
                 <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.shifts.copy') }}</div>
             </article>
+            <article class="mineos-metric mineos-metric-info">
+                <div class="mineos-metric-label">{{ __('panel.reporting.metrics.segments.label') }}</div>
+                <div class="mineos-metric-value">{{ $report['metrics']['segments'] }}</div>
+                <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.segments.copy') }}</div>
+            </article>
             <article class="mineos-metric mineos-metric-success">
                 <div class="mineos-metric-label">{{ __('panel.reporting.metrics.closure_rate.label') }}</div>
                 <div class="mineos-metric-value">{{ $report['metrics']['closure_rate'] }}%</div>
@@ -82,6 +87,21 @@
                 <div class="mineos-metric-label">{{ __('panel.reporting.metrics.approved.label') }}</div>
                 <div class="mineos-metric-value">{{ $report['metrics']['approved'] }}</div>
                 <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.approved.copy') }}</div>
+            </article>
+            <article class="mineos-metric mineos-metric-warning">
+                <div class="mineos-metric-label">{{ __('panel.reporting.metrics.blasting_reports.label') }}</div>
+                <div class="mineos-metric-value">{{ $report['metrics']['blasting_reports'] }}</div>
+                <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.blasting_reports.copy') }}</div>
+            </article>
+            <article class="mineos-metric mineos-metric-info">
+                <div class="mineos-metric-label">{{ __('panel.reporting.metrics.haulage_records.label') }}</div>
+                <div class="mineos-metric-value">{{ $report['metrics']['haulage_records'] }}</div>
+                <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.haulage_records.copy') }}</div>
+            </article>
+            <article class="mineos-metric mineos-metric-success">
+                <div class="mineos-metric-label">{{ __('panel.reporting.metrics.topography_links.label') }}</div>
+                <div class="mineos-metric-value">{{ $report['metrics']['topography_links'] }}</div>
+                <div class="mineos-metric-copy">{{ __('panel.reporting.metrics.topography_links.copy') }}</div>
             </article>
         </section>
 
@@ -100,7 +120,10 @@
                                 <tr>
                                     <th>{{ __('panel.reporting.front_summary.front') }}</th>
                                     <th>{{ __('panel.reporting.front_summary.shifts') }}</th>
+                                    <th>{{ __('panel.reporting.front_summary.segments') }}</th>
                                     <th>{{ __('panel.reporting.front_summary.closed') }}</th>
+                                    <th>{{ __('panel.reporting.front_summary.blasting') }}</th>
+                                    <th>{{ __('panel.reporting.front_summary.haulage') }}</th>
                                     <th>{{ __('panel.reporting.front_summary.gap') }}</th>
                                     <th>{{ __('panel.reporting.front_summary.approved') }}</th>
                                 </tr>
@@ -110,7 +133,10 @@
                                     <tr>
                                         <td><div class="mineos-row-title">{{ $row['front_id'] }}</div></td>
                                         <td>{{ $row['shifts'] }}</td>
+                                        <td>{{ $row['segments'] }}</td>
                                         <td>{{ $row['closed'] }}</td>
+                                        <td>{{ $row['blasting_reports'] }}</td>
+                                        <td>{{ $row['haulage_records'] }}</td>
                                         <td>{{ $row['evidence_gap'] }}</td>
                                         <td>{{ $row['approved'] }}</td>
                                     </tr>
@@ -135,7 +161,10 @@
                                 <tr>
                                     <th>{{ __('panel.reporting.trend.day') }}</th>
                                     <th>{{ __('panel.reporting.trend.shifts') }}</th>
+                                    <th>{{ __('panel.reporting.trend.segments') }}</th>
                                     <th>{{ __('panel.reporting.trend.closures') }}</th>
+                                    <th>{{ __('panel.reporting.trend.blasting') }}</th>
+                                    <th>{{ __('panel.reporting.trend.haulage') }}</th>
                                     <th>{{ __('panel.reporting.trend.production') }}</th>
                                 </tr>
                             </thead>
@@ -144,7 +173,10 @@
                                     <tr>
                                         <td><div class="mineos-row-title">{{ $row['day'] }}</div></td>
                                         <td>{{ $row['shifts'] }}</td>
+                                        <td>{{ $row['segments'] }}</td>
                                         <td>{{ $row['closures'] }}</td>
+                                        <td>{{ $row['blasting_reports'] }}</td>
+                                        <td>{{ $row['haulage_records'] }}</td>
                                         <td>{{ $row['productions'] }}</td>
                                     </tr>
                                 @endforeach

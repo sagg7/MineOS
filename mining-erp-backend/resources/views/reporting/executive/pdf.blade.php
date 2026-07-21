@@ -169,14 +169,14 @@
         <h2>Pulso ejecutivo</h2>
         <table class="filters">
             <tr>
-                <td>Shifts / Open / Closure</td>
+                <td>Turnos / Abiertos / Cierre</td>
                 <td class="mono">{{ $hero['shift_count'] }} / {{ $hero['open_count'] }} / {{ $hero['closure_rate'] }}%</td>
                 <td>Tendencia</td>
                 <td class="mono">{{ $trendStart ?? __('panel.common.na') }} -> {{ $trendEnd ?? __('panel.common.na') }}</td>
                 <td>Frente lider</td>
                 <td class="mono">{{ $topFront['front_id'] ?? __('panel.common.na') }}</td>
                 <td>Mezcla del frente lider</td>
-                <td class="mono">{{ $topFront['productions'] ?? 0 }} prod / {{ $topFront['closed'] ?? 0 }} closed / {{ $topFront['evidence_gap'] ?? 0 }} gap</td>
+                <td class="mono">{{ $topFront['productions'] ?? 0 }} prod / {{ $topFront['closed'] ?? 0 }} cerrados / {{ $topFront['evidence_gap'] ?? 0 }} brechas</td>
             </tr>
         </table>
     </div>

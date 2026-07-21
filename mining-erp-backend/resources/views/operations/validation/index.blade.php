@@ -1,5 +1,5 @@
 @extends('layouts.forge', [
-    'pageTitle' => config('app.name', 'Mining ERP') . ' | Validation Console',
+    'pageTitle' => config('app.name', 'Mining ERP') . ' | Validacion',
     'navigation' => $navigation,
     'searchValue' => 'front_id, shift_code, variance...',
 ])
@@ -7,8 +7,8 @@
 @section('content')
     <section class="forge-header">
         <div class="flex flex-col gap-3">
-            <span class="forge-eyebrow">Validation and reconciliation surface</span>
-            <h1 class="forge-title">Operational validation command board</h1>
+            <span class="forge-eyebrow">Validacion y conciliacion</span>
+            <h1 class="forge-title">Tablero de validacion operativa</h1>
             <p class="forge-subtitle">
                 Esta vista deriva un estado de conciliación usando los datos reales que ya existen:
                 producción capturada, incidencias registradas y evidencia disponible por turno.
@@ -44,7 +44,7 @@
     </section>
 
     <section class="forge-grid forge-grid--content">
-        <x-console.panel title="Validation ledger" subtitle="Derived state from the current shift, incident, evidence and production tables">
+        <x-console.panel title="Bitacora de validacion" subtitle="Estado derivado desde turnos, incidencias, evidencias y produccion">
             <x-slot:actions>
                 <x-console.status-pill
                     :tone="$selectedState === 'attention' ? 'warning' : 'success'"
@@ -55,7 +55,7 @@
 
             @if ($rows->isEmpty())
                 <div class="forge-module-item">
-                    <strong>No validation rows for this filter</strong>
+                    <strong>No hay turnos para este filtro</strong>
                     <p class="forge-module-item__detail">
                         Cambia el filtro o captura turnos y producción desde móvil para poblar esta tabla.
                     </p>
@@ -65,16 +65,16 @@
                     <table class="forge-table">
                         <thead>
                             <tr>
-                                <th>Shift</th>
-                                <th>Front</th>
+                                <th>Turno</th>
+                                <th>Frente</th>
                                 <th>Supervisor</th>
-                                <th>Lifecycle</th>
-                                <th>Validation</th>
-                                <th>Review</th>
-                                <th>Incidents</th>
-                                <th>Evidences</th>
-                                <th>Production</th>
-                                <th>Variance</th>
+                                <th>Estado</th>
+                                <th>Validacion</th>
+                                <th>Revision</th>
+                                <th>Incidencias</th>
+                                <th>Evidencias</th>
+                                <th>Produccion</th>
+                                <th>Brecha</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -97,14 +97,14 @@
                                     <td>
                                         <x-console.status-pill
                                             :tone="$row['validation_state'] === 'ready' ? 'success' : ($row['validation_state'] === 'attention' ? 'warning' : 'success')"
-                                            :label="str_replace('_', ' ', $row['validation_state'])"
+                                            :label="['ready' => 'listo', 'attention' => 'atencion', 'in_progress' => 'en proceso'][$row['validation_state']] ?? $row['validation_state']"
                                         />
                                     </td>
                                     <td>
                                         <div class="flex flex-col gap-1">
                                             <x-console.status-pill
                                                 :tone="$row['review_decision'] === 'approved' ? 'success' : 'warning'"
-                                                :label="$row['review_decision']"
+                                                :label="['pending' => 'pendiente', 'approved' => 'aprobado', 'rework' => 'retrabajo'][$row['review_decision']] ?? $row['review_decision']"
                                             />
                                             @if ($row['reviewed_by_name'])
                                                 <span class="forge-health-item__detail forge-mono">
@@ -124,16 +124,16 @@
                                                             <select name="decision" class="forge-input" required>
                                                                 @foreach (['pending', 'approved', 'rework'] as $decision)
                                                                     <option value="{{ $decision }}" @selected($row['review_decision'] === $decision)>
-                                                                        {{ $decision }}
+                                                                        {{ ['pending' => 'pendiente', 'approved' => 'aprobado', 'rework' => 'retrabajo'][$decision] }}
                                                                     </option>
                                                                 @endforeach
                                                             </select>
                                                         </label>
                                                         <label class="forge-field">
-                                                            <span class="forge-field__label">Notes</span>
+                                                            <span class="forge-field__label">Notas</span>
                                                             <textarea name="notes" rows="2" class="forge-input">{{ $row['review_notes'] }}</textarea>
                                                         </label>
-                                                        <button type="submit" class="forge-button forge-button--primary">Save</button>
+                                                        <button type="submit" class="forge-button forge-button--primary">Guardar</button>
                                                     </form>
                                                 @endif
                                             @endauth
@@ -151,10 +151,10 @@
             @endif
         </x-console.panel>
 
-        <x-console.panel title="Front summary" subtitle="Simple aggregation to detect where reconciliation debt is accumulating first">
+        <x-console.panel title="Resumen por frente" subtitle="Agregado simple para detectar donde se acumula primero la deuda de conciliacion">
             @if ($frontSummary->isEmpty())
                 <div class="forge-module-item">
-                    <strong>No front aggregates yet</strong>
+                    <strong>Aun no hay agregados por frente</strong>
                     <p class="forge-module-item__detail">
                         Se llenará en cuanto existan turnos capturados con producción o incidencias.
                     </p>
@@ -169,12 +169,12 @@
                             <div class="flex flex-col gap-1">
                                 <strong>{{ $front['front_id'] }}</strong>
                                 <span class="forge-health-item__detail forge-mono">
-                                    {{ $front['shifts'] }} shifts / {{ $front['production_entries'] }} production entries / {{ $front['ready'] }} ready / {{ $front['approved_reviews'] }} approved
+                                    {{ $front['shifts'] }} turnos / {{ $front['production_entries'] }} registros de produccion / {{ $front['ready'] }} listos / {{ $front['approved_reviews'] }} aprobados
                                 </span>
                             </div>
                             <x-console.status-pill
                                 :tone="$front['attention'] > 0 ? 'warning' : 'success'"
-                                :label="$front['attention'] > 0 ? $front['attention'] . ' attention' : 'stable'"
+                                :label="$front['attention'] > 0 ? $front['attention'] . ' en atencion' : 'estable'"
                             />
                         </article>
                     @endforeach

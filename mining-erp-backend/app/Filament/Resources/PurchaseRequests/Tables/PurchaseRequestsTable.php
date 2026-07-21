@@ -6,6 +6,7 @@ use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -29,10 +30,21 @@ class PurchaseRequestsTable
                 TextColumn::make('item_name')
                     ->label(__('panel.resources.purchases.fields.item_name'))
                     ->searchable(),
+                TextColumn::make('estimated_total')
+                    ->label(__('panel.resources.purchases.fields.estimated_total'))
+                    ->money('MXN'),
+                TextColumn::make('currentBlockerStage')
+                    ->label(__('panel.resources.purchases.fields.workflow_blocker'))
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => __('panel.resources.purchases.blockers.'.$state)),
                 TextColumn::make('status')
                     ->label(__('panel.resources.purchases.fields.status'))
                     ->badge()
-                    ->formatStateUsing(fn (string $state): string => __('panel.resources.purchases.statuses.' . $state)),
+                    ->formatStateUsing(fn (string $state): string => __('panel.resources.purchases.statuses.'.$state)),
+                IconColumn::make('management_approved_at')
+                    ->label(__('panel.resources.purchases.fields.management_approved'))
+                    ->boolean()
+                    ->getStateUsing(fn ($record): bool => filled($record->management_approved_at)),
                 TextColumn::make('buyer.name')
                     ->label(__('panel.resources.purchases.fields.buyer_user'))
                     ->placeholder(__('panel.common.na')),
@@ -53,6 +65,12 @@ class PurchaseRequestsTable
                     ->requiresConfirmation()
                     ->visible(fn ($record): bool => $record->status === 'approved')
                     ->action(fn ($record) => $record->order(auth()->id())),
+                Action::make('approveManagement')
+                    ->label(__('panel.resources.purchases.actions.approve_management'))
+                    ->icon('heroicon-o-shield-check')
+                    ->requiresConfirmation()
+                    ->visible(fn ($record): bool => $record->status === 'approved' && $record->requiresManagementApproval() && blank($record->management_approved_at))
+                    ->action(fn ($record) => $record->approveManagement(auth()->id())),
                 Action::make('receive')
                     ->label(__('panel.resources.purchases.actions.receive'))
                     ->icon('heroicon-o-inbox-arrow-down')
