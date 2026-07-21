@@ -48,7 +48,7 @@ return [
             'pending_payments' => 'Pagos preliminares',
             'pending_payments_copy' => 'Cálculos operativos todavía en borrador o sin autorización final.',
             'supply_chain_queue' => 'Cola de abasto',
-            'supply_chain_queue_copy' => 'Requisiciones y compras que aun requieren atención de almacén o compras.',
+            'supply_chain_queue_copy' => 'Requisiciones y compras que aún requieren atención de almacén o compras.',
             'open_environment_findings' => 'Hallazgos abiertos',
             'open_environment_findings_copy' => 'Casos ambientales que siguen activos o en corrección.',
             'critical_findings' => 'Hallazgos críticos',
@@ -223,15 +223,15 @@ return [
                 'copy' => 'Asignaciones de frente y cuadrilla ya capturadas dentro de los turnos del corte.',
             ],
             'blasting_reports' => [
-                'label' => 'Cierres de barrenacion',
-                'copy' => 'Turnos con cierre tecnico de barrenacion ya registrado.',
+                'label' => 'Cierres de barrenación',
+                'copy' => 'Turnos con cierre técnico de barrenación ya registrado.',
             ],
             'haulage_records' => [
                 'label' => 'Acarreos',
                 'copy' => 'Registros de scooptram y bajo perfil capturados en el rango.',
             ],
             'topography_links' => [
-                'label' => 'Cruces topografia',
+                'label' => 'Cruces topografía',
                 'copy' => 'Ligaduras entre turnos y conciliaciones topográficas ya generadas.',
             ],
         ],
@@ -373,7 +373,7 @@ return [
             'pending_conciliations' => 'Conciliaciones pendientes',
             'conciliated_conciliations' => 'Conciliadas',
             'topography_shift_links' => 'Turnos conciliados',
-            'safety_talks' => 'Platicas de seguridad',
+            'safety_talks' => 'Pláticas de seguridad',
             'onboarding_attendance' => 'Inducciones registradas',
         ],
         'fronts' => [
@@ -386,7 +386,7 @@ return [
         ],
     ],
     'action_center' => [
-        'navigation' => 'Centro de accion',
+        'navigation' => 'Centro de acción',
         'title' => 'Centro de Accion',
         'kicker' => 'Bandeja operativa',
         'description' => 'Cola compacta de pendientes por dominio para aprobadores, compras, almacén y cumplimiento.',
@@ -466,8 +466,8 @@ return [
         ],
     ],
     'audit' => [
-        'navigation' => 'Bitácora de auditoria',
-        'title' => 'Bitácora de Auditoria',
+        'navigation' => 'Bitácora de auditoría',
+        'title' => 'Bitácora de Auditoría',
         'kicker' => 'Observabilidad del sistema',
         'description' => 'Rastrea autenticacion, eventos operativos y actividad sensible desde una sola vista. Los filtros estan pensados para aislar incidentes, revisar actores y encontrar ruido rapido.',
         'meta_entries' => 'entradas visibles',
@@ -500,13 +500,13 @@ return [
             ],
             'warnings' => [
                 'label' => 'Advertencias/errores',
-                'copy' => 'Entradas de mayor senal que conviene revisar primero.',
+                'copy' => 'Entradas de mayor señal que conviene revisar primero.',
             ],
         ],
         'table' => [
             'title' => 'Bitácora estructurada',
             'copy' => 'Fuente operational_events',
-            'empty' => 'No hay entradas de auditoria para el filtro actual.',
+            'empty' => 'No hay entradas de auditoría para el filtro actual.',
             'timestamp' => 'Marca de tiempo',
             'severity' => 'Severidad',
             'module' => 'Módulo',
@@ -566,7 +566,7 @@ return [
         'navigation' => 'Registros del sistema',
         'title' => 'Tablero de Logs del Sistema',
         'kicker' => 'Diagnostico de runtime',
-        'description' => 'Feed de runtime reciente para revisar autenticacion, operaciones y lineas críticas sin salir del panel. Esta pensado para triage rapido, no para lectura eterna de archivo crudo.',
+        'description' => 'Actividad reciente para revisar autenticación, operaciones y líneas críticas sin salir del panel. Está pensada para un diagnóstico rápido, no para leer indefinidamente el archivo completo.',
         'meta_parsed_rows' => 'filas parseadas',
         'meta_operations_events' => 'eventos operativos',
         'meta_critical_rows' => 'lineas críticas',
@@ -730,9 +730,9 @@ return [
             ],
         ],
         'blasting_reports' => [
-            'singular' => 'Cierre de barrenacion',
-            'plural' => 'Cierres de barrenacion',
-            'navigation' => 'Cierres de barrenacion',
+            'singular' => 'Cierre de barrenación',
+            'plural' => 'Cierres de barrenación',
+            'navigation' => 'Cierres de barrenación',
             'fields' => [
                 'shift' => 'Turno',
                 'blast_hole_count' => 'Número de barrenos',
@@ -828,15 +828,15 @@ return [
             ],
             'incident_categories' => [
                 'singular' => 'Categoria de incidencia',
-                'plural' => 'Categorias de incidencia',
-                'navigation' => 'Categorias de incidencia',
+                'plural' => 'Categorías de incidencia',
+                'navigation' => 'Categorías de incidencia',
                 'sensitive' => 'Sensible',
             ],
         ],
         'topography' => [
             'singular' => 'Conciliación topografica',
             'plural' => 'Conciliaciones topográficas',
-            'navigation' => 'Topografia',
+            'navigation' => 'Topografía',
             'fields' => [
                 'shift' => 'Turno',
                 'shifts' => 'Turnos relacionados',
@@ -1171,7 +1171,7 @@ return [
         'supply_items' => [
             'singular' => 'Insumo',
             'plural' => 'Insumos',
-            'navigation' => 'Catalogo de insumos',
+            'navigation' => 'Catálogo de insumos',
             'fields' => [
                 'code' => 'Código',
                 'name' => 'Nombre',
@@ -1235,7 +1235,7 @@ return [
         'employee_documents' => [
             'singular' => 'Documento de empleado',
             'plural' => 'Documentos de empleado',
-            'navigation' => 'Papeleria de empleados',
+            'navigation' => 'Papelería de empleados',
             'fields' => [
                 'employee' => 'Empleado',
                 'document_type' => 'Tipo de documento',
@@ -1254,8 +1254,8 @@ return [
         ],
         'safety_talks' => [
             'singular' => 'Platica de seguridad',
-            'plural' => 'Platicas de seguridad',
-            'navigation' => 'Platicas de seguridad',
+            'plural' => 'Pláticas de seguridad',
+            'navigation' => 'Pláticas de seguridad',
             'fields' => [
                 'talk_date' => 'Fecha',
                 'topic' => 'Tema',
@@ -1310,7 +1310,7 @@ return [
         'title' => 'Perfil y Preferencias',
         'identity_description' => 'Datos base del usuario autenticado en el panel.',
         'preferences_description' => 'Idioma y apariencia persistidos por usuario para que el panel respete sus preferencias al volver a entrar.',
-        'security_description' => 'Actualiza tus credenciales cuando necesites reforzar acceso o rotar password.',
+        'security_description' => 'Actualiza tus credenciales cuando necesites reforzar acceso o cambiar la contraseña.',
         'sections' => [
             'identity' => 'Identidad',
             'preferences' => 'Preferencias',
@@ -1319,14 +1319,14 @@ return [
         'fields' => [
             'preferred_locale' => 'Idioma',
             'preferred_theme' => 'Tema',
-            'workflow_email_enabled' => 'Correos de workflow',
+            'workflow_email_enabled' => 'Avisos por correo del flujo de trabajo',
             'workflow_email_enabled_help' => 'Enviar alertas operativas y de cumplimiento al correo del usuario.',
             'workflow_email_critical_only' => 'Solo alertas críticas',
-            'workflow_email_critical_only_help' => 'Sí esta activo, solo llegaran por correo las alertas de severidad crítica.',
+            'workflow_email_critical_only_help' => 'Si está activo, solo llegarán por correo las alertas de severidad crítica.',
         ],
         'locales' => [
-            'es' => 'Espanol',
-            'en' => 'Ingles',
+            'es' => 'Español',
+            'en' => 'Inglés',
         ],
         'themes' => [
             'light' => 'Claro',

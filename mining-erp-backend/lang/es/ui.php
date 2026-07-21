@@ -28,7 +28,7 @@ return [
         'validation' => 'Validacion',
         'conflicts' => 'Conflictos',
         'audit' => 'Auditoria',
-        'catalogs' => 'Catalogos',
+        'catalogs' => 'Catálogos',
         'reporting' => 'Reporting',
         'security' => 'Seguridad',
         'system_logs' => 'Logs del sistema',

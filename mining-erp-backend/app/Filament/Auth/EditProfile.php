@@ -5,6 +5,7 @@ namespace App\Filament\Auth;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
@@ -110,6 +111,12 @@ class EditProfile extends \Filament\Auth\Pages\EditProfile
             theme: $this->data['preferred_theme'] ?? $this->getUser()->preferredTheme(),
             locale: $this->data['preferred_locale'] ?? $this->getUser()->preferredLocale(),
         );
+    }
+
+    protected function getEmailFormComponent(): Component
+    {
+        return parent::getEmailFormComponent()
+            ->label(__('panel.profile.fields.email'));
     }
 
     protected function getSavedNotification(): ?Notification
